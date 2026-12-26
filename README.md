@@ -36,3 +36,10 @@ final mixer = LocomotionMixer(
 See [the demo controller](https://github.com/redesign3d/scene_lightveil/blob/main/example/lib/player_character.dart) for a
 complete integration. No Atmos dependency or model assets are required by
 this package.
+
+## Development plan
+
+The [implementation backlog](implementation-backlog.md) covers the planned
+animation graph runtime, import pipeline, gameplay layers, character controllers
+and motion matching. Start with [SL-001](implementation-backlog.md#sl-001)
+to preserve the current mixer’s behavior before extending it.
