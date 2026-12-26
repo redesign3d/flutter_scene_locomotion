@@ -1,0 +1,2162 @@
+{
+  "fixture": {
+    "path": "test/fixtures/assets/tiny_character.glb",
+    "byteLength": 31584,
+    "primitives": [
+      {
+        "material": "Body",
+        "vertices": 192
+      },
+      {
+        "material": "Accent",
+        "vertices": 96
+      }
+    ],
+    "inverseBindMatrices": 14
+  },
+  "environment": {
+    "os": "macos",
+    "osVersion": "Version 26.5.2 (Build 25F84)",
+    "dartVersion": "3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on \"macos_arm64\""
+  },
+  "skeleton": {
+    "fingerprint": "skel-v1-266db1391c77eadb",
+    "joints": 14,
+    "palettes": 1
+  },
+  "embeddedClips": [
+    {
+      "id": "Idle",
+      "duration": 2.0,
+      "tracks": 3,
+      "keyCount": 241,
+      "refinedKeys": 0
+    },
+    {
+      "id": "Walk",
+      "duration": 1.0,
+      "tracks": 7,
+      "keyCount": 169,
+      "refinedKeys": 48
+    },
+    {
+      "id": "Run",
+      "duration": 0.6000000238418579,
+      "tracks": 8,
+      "keyCount": 79,
+      "refinedKeys": 5
+    },
+    {
+      "id": "Jump",
+      "duration": 1.5,
+      "tracks": 7,
+      "keyCount": 181,
+      "refinedKeys": 0
+    }
+  ],
+  "renderPath": {
+    "meshPrimitives": 2,
+    "materials": [
+      "PhysicallyBasedMaterial(Body)",
+      "PhysicallyBasedMaterial(Accent)"
+    ],
+    "geometry": [
+      "SkinnedGeometry",
+      "SkinnedGeometry"
+    ],
+    "skinJoints": 14,
+    "skeletonPaletteEntries": 14,
+    "camera": {
+      "fovDegrees": 45,
+      "position": [
+        3.052499771118164,
+        1.149999976158142,
+        3.0900001525878906
+      ],
+      "target": {
+        "x": 0.9524999856948853,
+        "y": 0.800000011920929,
+        "z": -0.550000011920929
+      },
+      "viewport": [
+        1280,
+        720
+      ]
+    }
+  },
+  "characterRootTrs": {
+    "root": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "CharacterRoot": [
+      1.5,
+      0.25,
+      -2.0,
+      0.0,
+      0.25881901383399963,
+      0.0,
+      0.9659259915351868,
+      0.75,
+      0.75,
+      0.75
+    ],
+    "CharacterRoot/RigPivot": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "CharacterRoot/RigPivot/TinyCharacterMesh": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "states": [
+    {
+      "state": "rest_pose",
+      "description": {
+        "A": "rest reference pose, actor yaw 0",
+        "B": "rest reference pose, actor yaw 0, cloned tree"
+      },
+      "artifact": "docs/verification/artifacts/SL-008/01_rest_pose.png",
+      "tick": 0,
+      "renderedAccentComponents": 6,
+      "landmarks": [
+        {
+          "instance": "A",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 356.49224853515625,
+            "top": 316.2607727050781,
+            "right": 381.80718994140625,
+            "bottom": 357.3985595703125
+          },
+          "rendered": {
+            "pixelCount": 924,
+            "left": 356.5,
+            "top": 316.5,
+            "right": 380.5,
+            "bottom": 357.5,
+            "centroidX": 368.12445887445887,
+            "centroidY": 338.3008658008658
+          },
+          "deltasPixels": {
+            "left": 0.00775146484375,
+            "top": 0.239227294921875,
+            "right": 1.30718994140625,
+            "bottom": 0.1014404296875,
+            "max": 1.30718994140625
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 385.580810546875,
+            "top": 490.392333984375,
+            "right": 450.37615966796875,
+            "bottom": 525.5288696289062
+          },
+          "rendered": {
+            "pixelCount": 1758,
+            "left": 385.5,
+            "top": 490.5,
+            "right": 450.5,
+            "bottom": 525.5,
+            "centroidX": 418.30432309442546,
+            "centroidY": 510.94311717861206
+          },
+          "deltasPixels": {
+            "left": 0.080810546875,
+            "top": 0.107666015625,
+            "right": 0.12384033203125,
+            "bottom": 0.02886962890625,
+            "max": 0.12384033203125
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 446.1706848144531,
+            "top": 316.2598876953125,
+            "right": 469.26318359375,
+            "bottom": 357.396240234375
+          },
+          "rendered": {
+            "pixelCount": 927,
+            "left": 446.5,
+            "top": 316.5,
+            "right": 469.5,
+            "bottom": 357.5,
+            "centroidX": 457.9487594390507,
+            "centroidY": 337.853829557713
+          },
+          "deltasPixels": {
+            "left": 0.329315185546875,
+            "top": 0.2401123046875,
+            "right": 0.23681640625,
+            "bottom": 0.103759765625,
+            "max": 0.329315185546875
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 810.752685546875,
+            "top": 316.25604248046875,
+            "right": 833.8519897460938,
+            "bottom": 357.3868408203125
+          },
+          "rendered": {
+            "pixelCount": 928,
+            "left": 810.5,
+            "top": 316.5,
+            "right": 833.5,
+            "bottom": 357.5,
+            "centroidX": 822.0959051724138,
+            "centroidY": 337.8092672413793
+          },
+          "deltasPixels": {
+            "left": 0.252685546875,
+            "top": 0.24395751953125,
+            "right": 0.35198974609375,
+            "bottom": 0.1131591796875,
+            "max": 0.35198974609375
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 829.62109375,
+            "top": 490.36016845703125,
+            "right": 894.4263916015625,
+            "bottom": 525.4892578125
+          },
+          "rendered": {
+            "pixelCount": 1757,
+            "left": 829.5,
+            "top": 490.5,
+            "right": 894.5,
+            "bottom": 525.5,
+            "centroidX": 861.6787137165624,
+            "centroidY": 510.94963005122366
+          },
+          "deltasPixels": {
+            "left": 0.12109375,
+            "top": 0.13983154296875,
+            "right": 0.0736083984375,
+            "bottom": 0.0107421875,
+            "max": 0.13983154296875
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 898.1810913085938,
+            "top": 316.2551574707031,
+            "right": 923.4989013671875,
+            "bottom": 357.3845520019531
+          },
+          "rendered": {
+            "pixelCount": 924,
+            "left": 899.5,
+            "top": 316.5,
+            "right": 923.5,
+            "bottom": 357.5,
+            "centroidX": 911.8495670995671,
+            "centroidY": 338.3279220779221
+          },
+          "deltasPixels": {
+            "left": 1.31890869140625,
+            "top": 0.244842529296875,
+            "right": 0.0010986328125,
+            "bottom": 0.115447998046875,
+            "max": 1.31890869140625
+          },
+          "pass": true
+        }
+      ],
+      "maxDeltaPixels": 1.31890869140625,
+      "tolerancePixels": 2.0,
+      "pass": true,
+      "commitLog": {
+        "A": {
+          "commitCount": 1,
+          "presentedCommitCount": 1,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        },
+        "B": {
+          "commitCount": 1,
+          "presentedCommitCount": 1,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "state": "bent_limb",
+      "description": {
+        "A": "left arm bent forward at shoulder and elbow, head yaw 20 deg",
+        "B": "right arm bent forward at shoulder and elbow, hips raised"
+      },
+      "artifact": "docs/verification/artifacts/SL-008/02_bent_limb.png",
+      "tick": 1,
+      "renderedAccentComponents": 6,
+      "landmarks": [
+        {
+          "instance": "A",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 356.49224853515625,
+            "top": 316.2607727050781,
+            "right": 381.80718994140625,
+            "bottom": 357.3985595703125
+          },
+          "rendered": {
+            "pixelCount": 924,
+            "left": 356.5,
+            "top": 316.5,
+            "right": 380.5,
+            "bottom": 357.5,
+            "centroidX": 368.12445887445887,
+            "centroidY": 338.3008658008658
+          },
+          "deltasPixels": {
+            "left": 0.00775146484375,
+            "top": 0.239227294921875,
+            "right": 1.30718994140625,
+            "bottom": 0.1014404296875,
+            "max": 1.30718994140625
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 385.580810546875,
+            "top": 490.392333984375,
+            "right": 450.37615966796875,
+            "bottom": 525.5288696289062
+          },
+          "rendered": {
+            "pixelCount": 1758,
+            "left": 385.5,
+            "top": 490.5,
+            "right": 450.5,
+            "bottom": 525.5,
+            "centroidX": 418.30432309442546,
+            "centroidY": 510.94311717861206
+          },
+          "deltasPixels": {
+            "left": 0.080810546875,
+            "top": 0.107666015625,
+            "right": 0.12384033203125,
+            "bottom": 0.02886962890625,
+            "max": 0.12384033203125
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 404.2157897949219,
+            "top": 289.7739562988281,
+            "right": 453.24737548828125,
+            "bottom": 324.7197570800781
+          },
+          "rendered": {
+            "pixelCount": 1217,
+            "left": 404.5,
+            "top": 291.5,
+            "right": 453.5,
+            "bottom": 324.5,
+            "centroidX": 428.72432210353327,
+            "centroidY": 307.0456039441249
+          },
+          "deltasPixels": {
+            "left": 0.284210205078125,
+            "top": 1.726043701171875,
+            "right": 0.25262451171875,
+            "bottom": 0.219757080078125,
+            "max": 1.726043701171875
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 826.9723510742188,
+            "top": 280.05206298828125,
+            "right": 876.0599365234375,
+            "bottom": 314.6492919921875
+          },
+          "rendered": {
+            "pixelCount": 1215,
+            "left": 827.5,
+            "top": 281.5,
+            "right": 875.5,
+            "bottom": 314.5,
+            "centroidX": 851.4201646090535,
+            "centroidY": 297.19135802469134
+          },
+          "deltasPixels": {
+            "left": 0.52764892578125,
+            "top": 1.44793701171875,
+            "right": 0.5599365234375,
+            "bottom": 0.1492919921875,
+            "max": 1.44793701171875
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 829.7807006835938,
+            "top": 481.6659240722656,
+            "right": 894.6524658203125,
+            "bottom": 516.3837280273438
+          },
+          "rendered": {
+            "pixelCount": 1762,
+            "left": 829.5,
+            "top": 481.5,
+            "right": 894.5,
+            "bottom": 516.5,
+            "centroidX": 862.0851305334846,
+            "centroidY": 502.022133938706
+          },
+          "deltasPixels": {
+            "left": 0.28070068359375,
+            "top": 0.165924072265625,
+            "right": 0.1524658203125,
+            "bottom": 0.11627197265625,
+            "max": 0.28070068359375
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 898.4067993164062,
+            "top": 307.0587463378906,
+            "right": 923.7530517578125,
+            "bottom": 348.0632019042969
+          },
+          "rendered": {
+            "pixelCount": 917,
+            "left": 899.5,
+            "top": 307.5,
+            "right": 923.5,
+            "bottom": 347.5,
+            "centroidX": 912.0103598691385,
+            "centroidY": 328.51526717557255
+          },
+          "deltasPixels": {
+            "left": 1.09320068359375,
+            "top": 0.441253662109375,
+            "right": 0.2530517578125,
+            "bottom": 0.563201904296875,
+            "max": 1.09320068359375
+          },
+          "pass": true
+        }
+      ],
+      "maxDeltaPixels": 1.726043701171875,
+      "tolerancePixels": 2.0,
+      "pass": true,
+      "commitLog": {
+        "A": {
+          "commitCount": 2,
+          "presentedCommitCount": 2,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "5d22b9dc1657bcfc",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        },
+        "B": {
+          "commitCount": 2,
+          "presentedCommitCount": 2,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "565fba0f459e2042",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "state": "actor_yaw_shared_clip",
+      "description": {
+        "A": "actor yaw +20 deg, shared Walk clip sampled at 0.125 s",
+        "B": "actor yaw 0, shared Walk clip sampled at 0.225 s (own cursor)"
+      },
+      "artifact": "docs/verification/artifacts/SL-008/03_actor_yaw_shared_clip.png",
+      "tick": 2,
+      "renderedAccentComponents": 7,
+      "landmarks": [
+        {
+          "instance": "A",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 312.92413330078125,
+            "top": 307.7763671875,
+            "right": 331.0880126953125,
+            "bottom": 344.9976501464844
+          },
+          "rendered": {
+            "pixelCount": 619,
+            "left": 313.5,
+            "top": 307.5,
+            "right": 330.5,
+            "bottom": 344.5,
+            "centroidX": 321.66155088852986,
+            "centroidY": 327.3885298869144
+          },
+          "deltasPixels": {
+            "left": 0.57586669921875,
+            "top": 0.2763671875,
+            "right": 0.5880126953125,
+            "bottom": 0.497650146484375,
+            "max": 0.5880126953125
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 342.3001708984375,
+            "top": 462.0382080078125,
+            "right": 365.2972412109375,
+            "bottom": 494.74652099609375
+          },
+          "rendered": {
+            "pixelCount": 730,
+            "left": 342.5,
+            "top": 462.5,
+            "right": 365.5,
+            "bottom": 494.5,
+            "centroidX": 353.64246575342463,
+            "centroidY": 478.4109589041096
+          },
+          "deltasPixels": {
+            "left": 0.1998291015625,
+            "top": 0.4617919921875,
+            "right": 0.2027587890625,
+            "bottom": 0.24652099609375,
+            "max": 0.4617919921875
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftFoot"
+          ],
+          "expected": {
+            "left": 367.6328430175781,
+            "top": 455.9984130859375,
+            "right": 390.3738708496094,
+            "bottom": 483.856201171875
+          },
+          "rendered": {
+            "pixelCount": 510,
+            "left": 367.5,
+            "top": 457.5,
+            "right": 390.5,
+            "bottom": 483.5,
+            "centroidX": 378.94313725490196,
+            "centroidY": 472.01372549019607
+          },
+          "deltasPixels": {
+            "left": 0.132843017578125,
+            "top": 1.5015869140625,
+            "right": 0.126129150390625,
+            "bottom": 0.356201171875,
+            "max": 1.5015869140625
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 392.63531494140625,
+            "top": 308.4785461425781,
+            "right": 411.3334655761719,
+            "bottom": 344.251220703125
+          },
+          "rendered": {
+            "pixelCount": 638,
+            "left": 392.5,
+            "top": 308.5,
+            "right": 411.5,
+            "bottom": 344.5,
+            "centroidX": 402.1708463949843,
+            "centroidY": 326.91379310344826
+          },
+          "deltasPixels": {
+            "left": 0.13531494140625,
+            "top": 0.021453857421875,
+            "right": 0.166534423828125,
+            "bottom": 0.248779296875,
+            "max": 0.248779296875
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 810.4420776367188,
+            "top": 309.89276123046875,
+            "right": 833.7486572265625,
+            "bottom": 351.3439636230469
+          },
+          "rendered": {
+            "pixelCount": 926,
+            "left": 810.5,
+            "top": 310.5,
+            "right": 833.5,
+            "bottom": 351.5,
+            "centroidX": 821.7710583153348,
+            "centroidY": 331.68142548596114
+          },
+          "deltasPixels": {
+            "left": 0.05792236328125,
+            "top": 0.60723876953125,
+            "right": 0.2486572265625,
+            "bottom": 0.156036376953125,
+            "max": 0.60723876953125
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 835.5180053710938,
+            "top": 490.4171447753906,
+            "right": 901.9337158203125,
+            "bottom": 522.4686279296875
+          },
+          "rendered": {
+            "pixelCount": 1952,
+            "left": 835.5,
+            "top": 490.5,
+            "right": 901.5,
+            "bottom": 522.5,
+            "centroidX": 868.5753073770492,
+            "centroidY": 506.4928278688525
+          },
+          "deltasPixels": {
+            "left": 0.01800537109375,
+            "top": 0.082855224609375,
+            "right": 0.4337158203125,
+            "bottom": 0.0313720703125,
+            "max": 0.4337158203125
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 898.95068359375,
+            "top": 310.6087341308594,
+            "right": 923.9788208007812,
+            "bottom": 351.2851867675781
+          },
+          "rendered": {
+            "pixelCount": 956,
+            "left": 899.5,
+            "top": 310.5,
+            "right": 923.5,
+            "bottom": 351.5,
+            "centroidX": 912.2050209205021,
+            "centroidY": 332.1422594142259
+          },
+          "deltasPixels": {
+            "left": 0.54931640625,
+            "top": 0.108734130859375,
+            "right": 0.47882080078125,
+            "bottom": 0.214813232421875,
+            "max": 0.54931640625
+          },
+          "pass": true
+        }
+      ],
+      "maxDeltaPixels": 1.5015869140625,
+      "tolerancePixels": 2.0,
+      "pass": true,
+      "commitLog": {
+        "A": {
+          "commitCount": 3,
+          "presentedCommitCount": 3,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "5d22b9dc1657bcfc",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "7a021a0236b27366",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        },
+        "B": {
+          "commitCount": 3,
+          "presentedCommitCount": 3,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "565fba0f459e2042",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "691a3b0b796d1f54",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "state": "hidden_b",
+      "description": {
+        "A": "visible, Walk clip advanced to 0.15 s, actor yaw +20 deg",
+        "B": "hidden (actor.visible=false): commit applied, no presented log"
+      },
+      "artifact": "docs/verification/artifacts/SL-008/04_hidden_b.png",
+      "tick": 3,
+      "renderedAccentComponents": 4,
+      "landmarks": [
+        {
+          "instance": "A",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 312.88916015625,
+            "top": 307.4328308105469,
+            "right": 331.0850830078125,
+            "bottom": 344.4119873046875
+          },
+          "rendered": {
+            "pixelCount": 628,
+            "left": 313.5,
+            "top": 307.5,
+            "right": 330.5,
+            "bottom": 344.5,
+            "centroidX": 321.6496815286624,
+            "centroidY": 327.0031847133758
+          },
+          "deltasPixels": {
+            "left": 0.61083984375,
+            "top": 0.067169189453125,
+            "right": 0.5850830078125,
+            "bottom": 0.0880126953125,
+            "max": 0.61083984375
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 342.21258544921875,
+            "top": 461.7709655761719,
+            "right": 365.13885498046875,
+            "bottom": 493.6562805175781
+          },
+          "rendered": {
+            "pixelCount": 706,
+            "left": 342.5,
+            "top": 461.5,
+            "right": 364.5,
+            "bottom": 493.5,
+            "centroidX": 353.5042492917847,
+            "centroidY": 477.7053824362606
+          },
+          "deltasPixels": {
+            "left": 0.28741455078125,
+            "top": 0.270965576171875,
+            "right": 0.63885498046875,
+            "bottom": 0.156280517578125,
+            "max": 0.63885498046875
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftFoot"
+          ],
+          "expected": {
+            "left": 367.98394775390625,
+            "top": 458.728515625,
+            "right": 390.92315673828125,
+            "bottom": 483.8714904785156
+          },
+          "rendered": {
+            "pixelCount": 506,
+            "left": 368.5,
+            "top": 460.5,
+            "right": 390.5,
+            "bottom": 483.5,
+            "centroidX": 379.4683794466403,
+            "centroidY": 472.3893280632411
+          },
+          "deltasPixels": {
+            "left": 0.51605224609375,
+            "top": 1.771484375,
+            "right": 0.42315673828125,
+            "bottom": 0.371490478515625,
+            "max": 1.771484375
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 392.54974365234375,
+            "top": 307.94708251953125,
+            "right": 411.1535949707031,
+            "bottom": 343.3053283691406
+          },
+          "rendered": {
+            "pixelCount": 620,
+            "left": 392.5,
+            "top": 308.5,
+            "right": 411.5,
+            "bottom": 343.5,
+            "centroidX": 401.9935483870968,
+            "centroidY": 326.3322580645161
+          },
+          "deltasPixels": {
+            "left": 0.04974365234375,
+            "top": 0.55291748046875,
+            "right": 0.346405029296875,
+            "bottom": 0.194671630859375,
+            "max": 0.55291748046875
+          },
+          "pass": true
+        }
+      ],
+      "maxDeltaPixels": 1.771484375,
+      "tolerancePixels": 2.0,
+      "pass": true,
+      "commitLog": {
+        "A": {
+          "commitCount": 4,
+          "presentedCommitCount": 4,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "5d22b9dc1657bcfc",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "7a021a0236b27366",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 3,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "537b1da221f80193",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "state": "tick_without_commit",
+      "description": {
+        "A": "unchanged after scene.update(1/60) and render",
+        "B": "unchanged after scene.update(1/60) and render"
+      },
+      "artifact": "docs/verification/artifacts/SL-008/05_tick_without_commit.png",
+      "tick": 4,
+      "renderedAccentComponents": 7,
+      "landmarks": [
+        {
+          "instance": "A",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 312.88916015625,
+            "top": 307.4328308105469,
+            "right": 331.0850830078125,
+            "bottom": 344.4119873046875
+          },
+          "rendered": {
+            "pixelCount": 628,
+            "left": 313.5,
+            "top": 307.5,
+            "right": 330.5,
+            "bottom": 344.5,
+            "centroidX": 321.6496815286624,
+            "centroidY": 327.0031847133758
+          },
+          "deltasPixels": {
+            "left": 0.61083984375,
+            "top": 0.067169189453125,
+            "right": 0.5850830078125,
+            "bottom": 0.0880126953125,
+            "max": 0.61083984375
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 342.21258544921875,
+            "top": 461.7709655761719,
+            "right": 365.13885498046875,
+            "bottom": 493.6562805175781
+          },
+          "rendered": {
+            "pixelCount": 706,
+            "left": 342.5,
+            "top": 461.5,
+            "right": 364.5,
+            "bottom": 493.5,
+            "centroidX": 353.5042492917847,
+            "centroidY": 477.7053824362606
+          },
+          "deltasPixels": {
+            "left": 0.28741455078125,
+            "top": 0.270965576171875,
+            "right": 0.63885498046875,
+            "bottom": 0.156280517578125,
+            "max": 0.63885498046875
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftFoot"
+          ],
+          "expected": {
+            "left": 367.98394775390625,
+            "top": 458.728515625,
+            "right": 390.92315673828125,
+            "bottom": 483.8714904785156
+          },
+          "rendered": {
+            "pixelCount": 506,
+            "left": 368.5,
+            "top": 460.5,
+            "right": 390.5,
+            "bottom": 483.5,
+            "centroidX": 379.4683794466403,
+            "centroidY": 472.3893280632411
+          },
+          "deltasPixels": {
+            "left": 0.51605224609375,
+            "top": 1.771484375,
+            "right": 0.42315673828125,
+            "bottom": 0.371490478515625,
+            "max": 1.771484375
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 392.54974365234375,
+            "top": 307.94708251953125,
+            "right": 411.1535949707031,
+            "bottom": 343.3053283691406
+          },
+          "rendered": {
+            "pixelCount": 620,
+            "left": 392.5,
+            "top": 308.5,
+            "right": 411.5,
+            "bottom": 343.5,
+            "centroidX": 401.9935483870968,
+            "centroidY": 326.3322580645161
+          },
+          "deltasPixels": {
+            "left": 0.04974365234375,
+            "top": 0.55291748046875,
+            "right": 0.346405029296875,
+            "bottom": 0.194671630859375,
+            "max": 0.55291748046875
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 810.8521728515625,
+            "top": 310.126708984375,
+            "right": 833.9677734375,
+            "bottom": 351.17425537109375
+          },
+          "rendered": {
+            "pixelCount": 929,
+            "left": 810.5,
+            "top": 310.5,
+            "right": 833.5,
+            "bottom": 351.5,
+            "centroidX": 822.2696447793326,
+            "centroidY": 331.54305705059204
+          },
+          "deltasPixels": {
+            "left": 0.3521728515625,
+            "top": 0.373291015625,
+            "right": 0.4677734375,
+            "bottom": 0.32574462890625,
+            "max": 0.4677734375
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 834.6109619140625,
+            "top": 488.9139709472656,
+            "right": 904.7506103515625,
+            "bottom": 523.2427368164062
+          },
+          "rendered": {
+            "pixelCount": 2120,
+            "left": 834.5,
+            "top": 489.5,
+            "right": 904.5,
+            "bottom": 523.5,
+            "centroidX": 870.3556603773585,
+            "centroidY": 506.26650943396226
+          },
+          "deltasPixels": {
+            "left": 0.1109619140625,
+            "top": 0.586029052734375,
+            "right": 0.2506103515625,
+            "bottom": 0.25726318359375,
+            "max": 0.586029052734375
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 898.33154296875,
+            "top": 310.1260070800781,
+            "right": 923.6682739257812,
+            "bottom": 351.1721496582031
+          },
+          "rendered": {
+            "pixelCount": 935,
+            "left": 899.5,
+            "top": 310.5,
+            "right": 923.5,
+            "bottom": 351.5,
+            "centroidX": 911.975935828877,
+            "centroidY": 331.9716577540107
+          },
+          "deltasPixels": {
+            "left": 1.16845703125,
+            "top": 0.373992919921875,
+            "right": 0.16827392578125,
+            "bottom": 0.327850341796875,
+            "max": 1.16845703125
+          },
+          "pass": true
+        }
+      ],
+      "maxDeltaPixels": 1.771484375,
+      "tolerancePixels": 2.0,
+      "pass": true,
+      "commitLog": {
+        "A": {
+          "commitCount": 4,
+          "presentedCommitCount": 4,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "5d22b9dc1657bcfc",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "7a021a0236b27366",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 3,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "537b1da221f80193",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        },
+        "B": {
+          "commitCount": 4,
+          "presentedCommitCount": 3,
+          "hiddenWindowCount": 1,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "565fba0f459e2042",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "691a3b0b796d1f54",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "state": "rebind_model_swap",
+      "description": {
+        "A": "fresh model load swapped in via rebind, shared Walk 0.175 s",
+        "B": "original clone, shared Walk sampled at 0.2417 s"
+      },
+      "artifact": "docs/verification/artifacts/SL-008/06_rebind_model_swap.png",
+      "tick": 5,
+      "renderedAccentComponents": 7,
+      "landmarks": [
+        {
+          "instance": "A",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 312.8553771972656,
+            "top": 307.1296081542969,
+            "right": 331.0824279785156,
+            "bottom": 343.832275390625
+          },
+          "rendered": {
+            "pixelCount": 623,
+            "left": 312.5,
+            "top": 307.5,
+            "right": 330.5,
+            "bottom": 343.5,
+            "centroidX": 321.69101123595505,
+            "centroidY": 326.4406099518459
+          },
+          "deltasPixels": {
+            "left": 0.355377197265625,
+            "top": 0.370391845703125,
+            "right": 0.582427978515625,
+            "bottom": 0.332275390625,
+            "max": 0.582427978515625
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 342.12347412109375,
+            "top": 461.441162109375,
+            "right": 364.9782409667969,
+            "bottom": 492.4990234375
+          },
+          "rendered": {
+            "pixelCount": 688,
+            "left": 342.5,
+            "top": 461.5,
+            "right": 364.5,
+            "bottom": 492.5,
+            "centroidX": 353.35901162790697,
+            "centroidY": 477.01453488372096
+          },
+          "deltasPixels": {
+            "left": 0.37652587890625,
+            "top": 0.058837890625,
+            "right": 0.478240966796875,
+            "bottom": 0.0009765625,
+            "max": 0.478240966796875
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftFoot"
+          ],
+          "expected": {
+            "left": 368.3379211425781,
+            "top": 460.6767883300781,
+            "right": 391.46099853515625,
+            "bottom": 483.3498840332031
+          },
+          "rendered": {
+            "pixelCount": 504,
+            "left": 368.5,
+            "top": 460.5,
+            "right": 391.5,
+            "bottom": 483.5,
+            "centroidX": 379.87103174603175,
+            "centroidY": 472.1845238095238
+          },
+          "deltasPixels": {
+            "left": 0.162078857421875,
+            "top": 0.176788330078125,
+            "right": 0.03900146484375,
+            "bottom": 0.150115966796875,
+            "max": 0.176788330078125
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 392.4656677246094,
+            "top": 307.45599365234375,
+            "right": 410.97357177734375,
+            "bottom": 342.37054443359375
+          },
+          "rendered": {
+            "pixelCount": 616,
+            "left": 392.5,
+            "top": 307.5,
+            "right": 410.5,
+            "bottom": 342.5,
+            "centroidX": 401.94805194805195,
+            "centroidY": 325.6266233766234
+          },
+          "deltasPixels": {
+            "left": 0.034332275390625,
+            "top": 0.04400634765625,
+            "right": 0.47357177734375,
+            "bottom": 0.12945556640625,
+            "max": 0.47357177734375
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 810.7155151367188,
+            "top": 310.0144958496094,
+            "right": 833.8954467773438,
+            "bottom": 351.200439453125
+          },
+          "rendered": {
+            "pixelCount": 935,
+            "left": 810.5,
+            "top": 310.5,
+            "right": 833.5,
+            "bottom": 351.5,
+            "centroidX": 822.1245989304813,
+            "centroidY": 331.62192513368984
+          },
+          "deltasPixels": {
+            "left": 0.21551513671875,
+            "top": 0.485504150390625,
+            "right": 0.39544677734375,
+            "bottom": 0.299560546875,
+            "max": 0.485504150390625
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 834.9127197265625,
+            "top": 489.4370422363281,
+            "right": 903.815185546875,
+            "bottom": 522.4890747070312
+          },
+          "rendered": {
+            "pixelCount": 2090,
+            "left": 835.5,
+            "top": 489.5,
+            "right": 903.5,
+            "bottom": 522.5,
+            "centroidX": 869.7406698564594,
+            "centroidY": 506.2665071770335
+          },
+          "deltasPixels": {
+            "left": 0.5872802734375,
+            "top": 0.062957763671875,
+            "right": 0.315185546875,
+            "bottom": 0.01092529296875,
+            "max": 0.5872802734375
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 898.5380249023438,
+            "top": 310.2751770019531,
+            "right": 923.7728881835938,
+            "bottom": 351.1792297363281
+          },
+          "rendered": {
+            "pixelCount": 943,
+            "left": 899.5,
+            "top": 310.5,
+            "right": 923.5,
+            "bottom": 351.5,
+            "centroidX": 912.0493107104984,
+            "centroidY": 331.97189819724287
+          },
+          "deltasPixels": {
+            "left": 0.96197509765625,
+            "top": 0.224822998046875,
+            "right": 0.27288818359375,
+            "bottom": 0.320770263671875,
+            "max": 0.96197509765625
+          },
+          "pass": true
+        }
+      ],
+      "maxDeltaPixels": 0.96197509765625,
+      "tolerancePixels": 2.0,
+      "pass": true,
+      "commitLog": {
+        "A": {
+          "commitCount": 5,
+          "presentedCommitCount": 5,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "5d22b9dc1657bcfc",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "7a021a0236b27366",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 3,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "537b1da221f80193",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 5,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "3d96b78b3b8868b2",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        },
+        "B": {
+          "commitCount": 5,
+          "presentedCommitCount": 4,
+          "hiddenWindowCount": 1,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "565fba0f459e2042",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "691a3b0b796d1f54",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 5,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "71facad05b249bc2",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "state": "detached_a",
+      "description": {
+        "A": "detached binding restored rest pose; commit throws binding.detached",
+        "B": "attached, Walk sampled at 0.2083 s"
+      },
+      "artifact": "docs/verification/artifacts/SL-008/07_detached_a.png",
+      "tick": 6,
+      "renderedAccentComponents": 7,
+      "landmarks": [
+        {
+          "instance": "A",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 312.951171875,
+            "top": 312.40252685546875,
+            "right": 331.2531433105469,
+            "bottom": 348.1726379394531
+          },
+          "rendered": {
+            "pixelCount": 618,
+            "left": 313.5,
+            "top": 312.5,
+            "right": 331.5,
+            "bottom": 348.5,
+            "centroidX": 321.86407766990294,
+            "centroidY": 330.8883495145631
+          },
+          "deltasPixels": {
+            "left": 0.548828125,
+            "top": 0.09747314453125,
+            "right": 0.246856689453125,
+            "bottom": 0.327362060546875,
+            "max": 0.548828125
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 341.4541015625,
+            "top": 462.43218994140625,
+            "right": 363.80145263671875,
+            "bottom": 492.3247985839844
+          },
+          "rendered": {
+            "pixelCount": 529,
+            "left": 341.5,
+            "top": 462.5,
+            "right": 363.5,
+            "bottom": 492.5,
+            "centroidX": 352.5642722117202,
+            "centroidY": 479.8421550094518
+          },
+          "deltasPixels": {
+            "left": 0.0458984375,
+            "top": 0.06781005859375,
+            "right": 0.30145263671875,
+            "bottom": 0.175201416015625,
+            "max": 0.30145263671875
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftFoot"
+          ],
+          "expected": {
+            "left": 368.19891357421875,
+            "top": 460.70843505859375,
+            "right": 391.187255859375,
+            "bottom": 490.2087707519531
+          },
+          "rendered": {
+            "pixelCount": 519,
+            "left": 368.5,
+            "top": 462.5,
+            "right": 391.5,
+            "bottom": 490.5,
+            "centroidX": 379.480732177264,
+            "centroidY": 478.1377649325626
+          },
+          "deltasPixels": {
+            "left": 0.30108642578125,
+            "top": 1.79156494140625,
+            "right": 0.312744140625,
+            "bottom": 0.291229248046875,
+            "max": 1.79156494140625
+          },
+          "pass": true
+        },
+        {
+          "instance": "A",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 392.3602294921875,
+            "top": 311.684814453125,
+            "right": 410.56195068359375,
+            "bottom": 346.3844909667969
+          },
+          "rendered": {
+            "pixelCount": 615,
+            "left": 392.5,
+            "top": 311.5,
+            "right": 410.5,
+            "bottom": 346.5,
+            "centroidX": 401.7162601626016,
+            "centroidY": 329.7487804878049
+          },
+          "deltasPixels": {
+            "left": 0.1397705078125,
+            "top": 0.184814453125,
+            "right": 0.06195068359375,
+            "bottom": 0.115509033203125,
+            "max": 0.184814453125
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "RightLowerArm"
+          ],
+          "expected": {
+            "left": 810.1690063476562,
+            "top": 309.88970947265625,
+            "right": 833.5993041992188,
+            "bottom": 351.59027099609375
+          },
+          "rendered": {
+            "pixelCount": 925,
+            "left": 810.5,
+            "top": 310.5,
+            "right": 833.5,
+            "bottom": 351.5,
+            "centroidX": 821.5475675675675,
+            "centroidY": 331.70864864864865
+          },
+          "deltasPixels": {
+            "left": 0.33099365234375,
+            "top": 0.61029052734375,
+            "right": 0.09930419921875,
+            "bottom": 0.09027099609375,
+            "max": 0.61029052734375
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftFoot",
+            "RightFoot"
+          ],
+          "expected": {
+            "left": 836.1257934570312,
+            "top": 491.28875732421875,
+            "right": 900.0430908203125,
+            "bottom": 523.4645385742188
+          },
+          "rendered": {
+            "pixelCount": 1835,
+            "left": 836.5,
+            "top": 491.5,
+            "right": 899.5,
+            "bottom": 523.5,
+            "centroidX": 867.3103542234333,
+            "centroidY": 506.7136239782016
+          },
+          "deltasPixels": {
+            "left": 0.37420654296875,
+            "top": 0.21124267578125,
+            "right": 0.5430908203125,
+            "bottom": 0.03546142578125,
+            "max": 0.5430908203125
+          },
+          "pass": true
+        },
+        {
+          "instance": "B",
+          "joints": [
+            "LeftLowerArm"
+          ],
+          "expected": {
+            "left": 899.36328125,
+            "top": 310.7636413574219,
+            "right": 924.1808471679688,
+            "bottom": 351.49560546875
+          },
+          "rendered": {
+            "pixelCount": 964,
+            "left": 899.5,
+            "top": 310.5,
+            "right": 924.5,
+            "bottom": 351.5,
+            "centroidX": 912.2582987551867,
+            "centroidY": 332.21991701244815
+          },
+          "deltasPixels": {
+            "left": 0.13671875,
+            "top": 0.263641357421875,
+            "right": 0.31915283203125,
+            "bottom": 0.00439453125,
+            "max": 0.31915283203125
+          },
+          "pass": true
+        }
+      ],
+      "maxDeltaPixels": 1.79156494140625,
+      "tolerancePixels": 2.0,
+      "pass": true,
+      "commitLog": {
+        "A": {
+          "commitCount": 5,
+          "presentedCommitCount": 5,
+          "hiddenWindowCount": 0,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "5d22b9dc1657bcfc",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "7a021a0236b27366",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 3,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "537b1da221f80193",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 5,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "3d96b78b3b8868b2",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        },
+        "B": {
+          "commitCount": 6,
+          "presentedCommitCount": 5,
+          "hiddenWindowCount": 1,
+          "conflictWindowCount": 0,
+          "log": [
+            {
+              "frame": 0,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "6e8d581c26d9e8da",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 1,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "565fba0f459e2042",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 2,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "691a3b0b796d1f54",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 5,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "71facad05b249bc2",
+              "visible": true,
+              "mounted": true
+            },
+            {
+              "frame": 6,
+              "commitsInWindow": 1,
+              "jointCount": 14,
+              "poseDigest": "7acde31d06d20975",
+              "visible": true,
+              "mounted": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "lifecycle": [
+    {
+      "event": "hidden_commit",
+      "tick": 3,
+      "instance": "B",
+      "commitCount": 4,
+      "presentedCommitCount": 3,
+      "hiddenWindowCount": 1,
+      "logEntries": 3
+    },
+    {
+      "event": "tick_without_commit",
+      "tick": 4,
+      "samplerATime": 0.15,
+      "samplerBTime": 0.24999999999999997
+    },
+    {
+      "event": "rebind",
+      "tick": 5,
+      "modelSwapped": true,
+      "rebindCount": 1,
+      "oldRootNodesPreserved": 14,
+      "modelFingerprint": "1752ecad2ca569ab"
+    },
+    {
+      "event": "detach",
+      "tick": 6,
+      "instance": "A",
+      "isAttached": false,
+      "detachedCommitDiagnostics": [
+        "binding.detached"
+      ],
+      "presentedCommitCount": 5,
+      "hiddenWindowCount": 0
+    },
+    {
+      "event": "engine_clip_conflict",
+      "tick": 7,
+      "instance": "B",
+      "clip": "Idle",
+      "diagnosticCodes": [
+        "binding.external_transform_write",
+        "binding.external_transform_write",
+        "binding.external_transform_write"
+      ],
+      "recoveredAfterStoppingClip": true
+    },
+    {
+      "event": "detach",
+      "tick": 7,
+      "instance": "B",
+      "isAttached": false
+    }
+  ],
+  "tickIsolation": {
+    "samplerATime": 0.15,
+    "samplerBTime": 0.24999999999999997,
+    "bindingACommitCount": 4,
+    "bindingBCommitCount": 4,
+    "bindingALogEntries": 4,
+    "bindingBLogEntries": 3,
+    "jointsCompared": 28
+  },
+  "engineClipConflict": {
+    "clip": "Idle",
+    "diagnosticCodes": [
+      "binding.external_transform_write",
+      "binding.external_transform_write",
+      "binding.external_transform_write"
+    ],
+    "bindingCommitCount": 6
+  },
+  "commitLogs": {
+    "A": [
+      {
+        "frame": 0,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "6e8d581c26d9e8da",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 1,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "5d22b9dc1657bcfc",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 2,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "7a021a0236b27366",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 3,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "537b1da221f80193",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 5,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "3d96b78b3b8868b2",
+        "visible": true,
+        "mounted": true
+      }
+    ],
+    "B": [
+      {
+        "frame": 0,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "6e8d581c26d9e8da",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 1,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "565fba0f459e2042",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 2,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "691a3b0b796d1f54",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 5,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "71facad05b249bc2",
+        "visible": true,
+        "mounted": true
+      },
+      {
+        "frame": 6,
+        "commitsInWindow": 1,
+        "jointCount": 14,
+        "poseDigest": "7acde31d06d20975",
+        "visible": true,
+        "mounted": true
+      }
+    ]
+  },
+  "bindingLifecycle": {
+    "A": {
+      "commitCount": 5,
+      "presentedCommitCount": 5,
+      "hiddenWindowCount": 0,
+      "unmountedWindowCount": 0,
+      "conflictWindowCount": 0,
+      "restResetCount": 0,
+      "rebindCount": 1,
+      "isAttached": false
+    },
+    "B": {
+      "commitCount": 7,
+      "presentedCommitCount": 5,
+      "hiddenWindowCount": 1,
+      "unmountedWindowCount": 0,
+      "conflictWindowCount": 0,
+      "restResetCount": 1,
+      "rebindCount": 0,
+      "isAttached": false
+    }
+  }
+}

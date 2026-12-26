@@ -1,0 +1,233 @@
+{
+  "generator": "test/serialization/tools/generate_fixtures.dart",
+  "skeletonFingerprint": "skel-v1-e8145c54172757c9",
+  "manifest": {
+    "path": "motion_manifest.json",
+    "sha256": "37f7ab1f075c133ae3b2ccfd0aa5006e1f58291f040bcd7df967d7e28aa6b9ea",
+    "byteLength": 764
+  },
+  "clips": [
+    {
+      "id": "walk_rich",
+      "path": "clips/walk_rich.motion",
+      "sha256": "258bddcff78018ae8d633213563914be350f3de07d096a52ea41d85716cca820",
+      "contentId": "777a5cd68a1e0f7a8d0ce63adc0e5d70e4377a20888270a12820aee8d76b73ed",
+      "byteLength": 2928,
+      "duration": 2.0,
+      "sectionBreakdown": {
+        "headerBytes": 72,
+        "sectionTableBytes": 256,
+        "sectionBytes": 2594,
+        "paddedSectionBytes": 2600,
+        "paddingBytes": 6,
+        "totalBytes": 2928,
+        "sections": {
+          "META": {
+            "id": 1,
+            "offset": 328,
+            "length": 748,
+            "paddedLength": 752,
+            "count": 1
+          },
+          "TRACKS": {
+            "id": 2,
+            "offset": 1080,
+            "length": 240,
+            "paddedLength": 240,
+            "count": 5
+          },
+          "CURVES": {
+            "id": 3,
+            "offset": 1320,
+            "length": 80,
+            "paddedLength": 80,
+            "count": 2
+          },
+          "MARKERS": {
+            "id": 4,
+            "offset": 1400,
+            "length": 144,
+            "paddedLength": 144,
+            "count": 3
+          },
+          "CONTACTS": {
+            "id": 5,
+            "offset": 1544,
+            "length": 80,
+            "paddedLength": 80,
+            "count": 2
+          },
+          "ROOT": {
+            "id": 6,
+            "offset": 1624,
+            "length": 48,
+            "paddedLength": 48,
+            "count": 1
+          },
+          "STRINGS": {
+            "id": 7,
+            "offset": 1672,
+            "length": 206,
+            "paddedLength": 208,
+            "count": 206
+          },
+          "DATA": {
+            "id": 8,
+            "offset": 1880,
+            "length": 1048,
+            "paddedLength": 1048,
+            "count": 131
+          }
+        }
+      }
+    },
+    {
+      "id": "idle_simple",
+      "path": "clips/idle_simple.motion",
+      "sha256": "c9930e0c7cc3be4b4516e36a225e222bb989c4e2e1fd415bbe05c4043a565c78",
+      "contentId": "b168d924fe15e36f1e79d5fb2ab2c356915346f454bf6c5a345cf296155b7145",
+      "byteLength": 808,
+      "duration": 1.5,
+      "sectionBreakdown": {
+        "headerBytes": 72,
+        "sectionTableBytes": 256,
+        "sectionBytes": 470,
+        "paddedSectionBytes": 480,
+        "paddingBytes": 10,
+        "totalBytes": 808,
+        "sections": {
+          "META": {
+            "id": 1,
+            "offset": 328,
+            "length": 244,
+            "paddedLength": 248,
+            "count": 1
+          },
+          "TRACKS": {
+            "id": 2,
+            "offset": 576,
+            "length": 48,
+            "paddedLength": 48,
+            "count": 1
+          },
+          "CURVES": {
+            "id": 3,
+            "offset": 624,
+            "length": 0,
+            "paddedLength": 0,
+            "count": 0
+          },
+          "MARKERS": {
+            "id": 4,
+            "offset": 624,
+            "length": 48,
+            "paddedLength": 48,
+            "count": 1
+          },
+          "CONTACTS": {
+            "id": 5,
+            "offset": 672,
+            "length": 0,
+            "paddedLength": 0,
+            "count": 0
+          },
+          "ROOT": {
+            "id": 6,
+            "offset": 672,
+            "length": 0,
+            "paddedLength": 0,
+            "count": 0
+          },
+          "STRINGS": {
+            "id": 7,
+            "offset": 672,
+            "length": 10,
+            "paddedLength": 16,
+            "count": 10
+          },
+          "DATA": {
+            "id": 8,
+            "offset": 688,
+            "length": 120,
+            "paddedLength": 120,
+            "count": 15
+          }
+        }
+      }
+    },
+    {
+      "id": "stance_hold",
+      "path": "clips/stance_hold.motion",
+      "sha256": "e1c2e019cf3f1120363460595d5dd625707dfc1dc1d543c6c3478f0dae2705eb",
+      "contentId": "c6ed9c2dbfcb848a07f5d3773a3ac9138d4d560d4081d74a3604a61ab0cb23e7",
+      "byteLength": 720,
+      "duration": 0.0,
+      "sectionBreakdown": {
+        "headerBytes": 72,
+        "sectionTableBytes": 256,
+        "sectionBytes": 385,
+        "paddedSectionBytes": 392,
+        "paddingBytes": 7,
+        "totalBytes": 720,
+        "sections": {
+          "META": {
+            "id": 1,
+            "offset": 328,
+            "length": 244,
+            "paddedLength": 248,
+            "count": 1
+          },
+          "TRACKS": {
+            "id": 2,
+            "offset": 576,
+            "length": 48,
+            "paddedLength": 48,
+            "count": 1
+          },
+          "CURVES": {
+            "id": 3,
+            "offset": 624,
+            "length": 40,
+            "paddedLength": 40,
+            "count": 1
+          },
+          "MARKERS": {
+            "id": 4,
+            "offset": 664,
+            "length": 0,
+            "paddedLength": 0,
+            "count": 0
+          },
+          "CONTACTS": {
+            "id": 5,
+            "offset": 664,
+            "length": 0,
+            "paddedLength": 0,
+            "count": 0
+          },
+          "ROOT": {
+            "id": 6,
+            "offset": 664,
+            "length": 0,
+            "paddedLength": 0,
+            "count": 0
+          },
+          "STRINGS": {
+            "id": 7,
+            "offset": 664,
+            "length": 5,
+            "paddedLength": 8,
+            "count": 5
+          },
+          "DATA": {
+            "id": 8,
+            "offset": 672,
+            "length": 48,
+            "paddedLength": 48,
+            "count": 6
+          }
+        }
+      }
+    }
+  ]
+}

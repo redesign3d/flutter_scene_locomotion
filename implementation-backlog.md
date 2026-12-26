@@ -217,14 +217,14 @@ Protect current consumers before moving code. Make CPU pose verification indepen
 
 **Work**
 
-- [ ] Add Flutter test tooling, lint/format checks, deterministic fixture generation and a manifest recording source, rights, hash, axes, units, frame rate, duration and expected joints. Keep generated evidence separate from runtime assets.
-- [ ] Author a three-joint chain, a branched non-humanoid, two humanoids with distinct proportions/rest poses, a visible weighted mesh, and analytic motion curves. Include duplicate display names, a transformed ancestor, negative quaternion signs and a malformed input family. Make a tiny GLB with Idle, Walk, Run and Jump, independent of Y Bot.
-- [ ] Record baseline outputs before refactoring. Drive rest → walk → sprint → windup → flight → landing → stop → reset, plus a ledge drop without windup. Cover invalid names, duplicate clip arguments, zero durations, nonfinite values, invalid gait ranges and jump times.
+- [x] Add Flutter test tooling, lint/format checks, deterministic fixture generation and a manifest recording source, rights, hash, axes, units, frame rate, duration and expected joints. Keep generated evidence separate from runtime assets.
+- [x] Author a three-joint chain, a branched non-humanoid, two humanoids with distinct proportions/rest poses, a visible weighted mesh, and analytic motion curves. Include duplicate display names, a transformed ancestor, negative quaternion signs and a malformed input family. Make a tiny GLB with Idle, Walk, Run and Jump, independent of Y Bot.
+- [x] Record baseline outputs before refactoring. Drive rest → walk → sprint → windup → flight → landing → stop → reset, plus a ledge drop without windup. Cover invalid names, duplicate clip arguments, zero durations, nonfinite values, invalid gait ranges and jump times.
 
 **Accept**
 
-- [ ] A clean checkout runs tests without Lightveil. A 30 Hz and 60 Hz render schedule with identical fixed inputs yields identical phase, plant flags and final skeletal transforms. Two mixers on distinct models leave each other's clocks and transforms untouched.
-- [ ] A deliberate half-turn, double sample, swapped left/right marker and changed landing time each fail a named regression. GPU tests bind the actual mesh and skin. CPU-only fixtures may omit uploads but must retain the real hierarchy and tracks.
+- [x] A clean checkout runs tests without Lightveil. A 30 Hz and 60 Hz render schedule with identical fixed inputs yields identical phase, plant flags and final skeletal transforms. Two mixers on distinct models leave each other's clocks and transforms untouched.
+- [x] A deliberate half-turn, double sample, swapped left/right marker and changed landing time each fail a named regression. GPU tests bind the actual mesh and skin. CPU-only fixtures may omit uploads but must retain the real hierarchy and tracks.
 
 **Evidence** — fixture manifest, baseline trace and CI run with separate CPU and GPU labels.
 
@@ -238,14 +238,14 @@ Keep the engine usable from a Flutter app, and the authoring path usable by a co
 
 **Work**
 
-- [ ] Define typed entry points for building a library, compiling a graph against rig and parameter schemas, creating instances, binding, stepping, committing, seeking, resetting, snapshotting and disposing. Keep the legacy imports working. Use direct dependencies for directly imported libraries.
-- [ ] Draw the allowed import graph. Isolate portable data/math and CLI entry points from `dart:ui`, widgets, rendering, Blender and device IO. Keep runtime web-safe. Introduce typed diagnostics containing stage, stable code, severity, resource ID, node or field path and remediation.
-- [ ] Define ownership of borrowed views, immutable data, user callbacks, pending requests and detach/restore semantics. Fail clearly on stepping a disposed instance. Double disposal is safe.
+- [x] Define typed entry points for building a library, compiling a graph against rig and parameter schemas, creating instances, binding, stepping, committing, seeking, resetting, snapshotting and disposing. Keep the legacy imports working. Use direct dependencies for directly imported libraries.
+- [x] Draw the allowed import graph. Isolate portable data/math and CLI entry points from `dart:ui`, widgets, rendering, Blender and device IO. Keep runtime web-safe. Introduce typed diagnostics containing stage, stable code, severity, resource ID, node or field path and remediation.
+- [x] Define ownership of borrowed views, immutable data, user callbacks, pending requests and detach/restore semantics. Fail clearly on stepping a disposed instance. Double disposal is safe.
 
 **Accept**
 
-- [ ] A consumer using only public imports compiles. A CLI smoke command starts in a plain Dart VM using the resolved package configuration. A Flutter web compilation cannot transitively import a desktop process runner.
-- [ ] API tests cover invalid lifecycle sequences, lost binding, independent disposal and safe rebind. A dependency check rejects imports from engine internals or another checkout.
+- [x] A consumer using only public imports compiles. A CLI smoke command starts in a plain Dart VM using the resolved package configuration. A Flutter web compilation cannot transitively import a desktop process runner.
+- [x] API tests cover invalid lifecycle sequences, lost binding, independent disposal and safe rebind. A dependency check rejects imports from engine internals or another checkout.
 
 **Evidence** — runnable minimal consumer, dependency check and lifecycle table.
 
@@ -259,14 +259,14 @@ Give every operation a stable joint identity independent of import order or a pa
 
 **Work**
 
-- [ ] Build immutable parent-first arrays with stable paths, local rest TRS, inverse bind references, children ranges, roots, semantic tags and source-to-runtime index maps. Include transforms between skin joints. Preserve multiple skin palettes and shared joints.
-- [ ] Generate a deterministic compatibility fingerprint from versioned topology, ordered IDs, normalized units and rest data. Separate skeleton identity from mesh/material names. Resolve names once at compile/bind time. Disambiguate duplicates by explicit full paths or indices.
-- [ ] Validate cycles, missing parents, duplicate IDs, out-of-range palette entries, invalid matrices, singular transforms and unsupported shear. Distinguish unrelated scene nodes from required joints.
+- [x] Build immutable parent-first arrays with stable paths, local rest TRS, inverse bind references, children ranges, roots, semantic tags and source-to-runtime index maps. Include transforms between skin joints. Preserve multiple skin palettes and shared joints.
+- [x] Generate a deterministic compatibility fingerprint from versioned topology, ordered IDs, normalized units and rest data. Separate skeleton identity from mesh/material names. Resolve names once at compile/bind time. Disambiguate duplicates by explicit full paths or indices.
+- [x] Validate cycles, missing parents, duplicate IDs, out-of-range palette entries, invalid matrices, singular transforms and unsupported shear. Distinguish unrelated scene nodes from required joints.
 
 **Accept**
 
-- [ ] Reordered equivalent input yields the same normalized mapping and joint poses. Duplicate short names cannot silently select the first node. A changed parent or materially different rest transform fails direct binding and suggests retargeting.
-- [ ] Both humanoid and branched rigs reproduce independent rest-world matrices, including a scaled root and two skin palettes. No humanoid assumption exists in core indexing.
+- [x] Reordered equivalent input yields the same normalized mapping and joint poses. Duplicate short names cannot silently select the first node. A changed parent or materially different rest transform fails direct binding and suggests retargeting.
+- [x] Both humanoid and branched rigs reproduce independent rest-world matrices, including a scaled root and two skin palettes. No humanoid assumption exists in core indexing.
 
 **Evidence** — topology and fingerprint fixtures, rest-world probe and negative diagnostic snapshots.
 
@@ -280,14 +280,14 @@ Represent pose data independently of Flutter Scene so graph nodes can sample and
 
 **Work**
 
-- [ ] Use contiguous typed arrays with fixed layouts for translation, rotation, scale and authored-channel bits. Support reset to reference, copy, partial writes, pose history, dirty ranges and sized instance-owned scratch buffers.
-- [ ] Implement local-to-component and component-to-local conversion, cached ancestor evaluation, stable normalized quaternion operations, safe inverse and shortest-arc interpolation including sign flips, small angles and near-180° rotations.
-- [ ] Specify aliasing rules. Reusing an output slot cannot corrupt a live input. Test nonuniform scale with matrix composition and explicitly diagnose transforms that cannot be represented as TRS.
+- [x] Use contiguous typed arrays with fixed layouts for translation, rotation, scale and authored-channel bits. Support reset to reference, copy, partial writes, pose history, dirty ranges and sized instance-owned scratch buffers.
+- [x] Implement local-to-component and component-to-local conversion, cached ancestor evaluation, stable normalized quaternion operations, safe inverse and shortest-arc interpolation including sign flips, small angles and near-180° rotations.
+- [x] Specify aliasing rules. Reusing an output slot cannot corrupt a live input. Test nonuniform scale with matrix composition and explicitly diagnose transforms that cannot be represented as TRS.
 
 **Accept**
 
-- [ ] A ten-level chain round-trips through component space within the synthetic budgets. Equivalent q and −q interpolate without spinning. Missing tracks start from the defined reference, never stale pool memory.
-- [ ] Repeated evaluation reuses allocated pose arrays. Stress a branch with two simultaneous readers and a zero-length direction. No cross-instance writes, nonfinite output or silent shear loss.
+- [x] A ten-level chain round-trips through component space within the synthetic budgets. Equivalent q and −q interpolate without spinning. Missing tracks start from the defined reference, never stale pool memory.
+- [x] Repeated evaluation reuses allocated pose arrays. Stress a branch with two simultaneous readers and a zero-length direction. No cross-instance writes, nonfinite output or silent shear loss.
 
 **Evidence** — numeric round-trip table, sign-flip fixture and allocation counters.
 
@@ -301,14 +301,14 @@ A MotionClip contains reusable animation data. Each playing node owns its own ti
 
 **Work**
 
-- [ ] Store stable ID, skeleton fingerprint, duration, sorted tracks, interpolation modes, TRS data, scalar control curves, contact windows, markers and optional root track. Validate times, component counts, finite values and target indices.
-- [ ] Support constant, STEP, LINEAR and glTF CUBICSPLINE including time-scaled tangents and normalized rotations. Allow nonuniform keys, omitted channels, trimmed ranges, variable rates, reverse, pause, looping and clamped one-shots. Define single-key behavior.
-- [ ] Use coherent cursor advancement for sequential playback and binary search for discontinuous seeks. Preserve loop count and direction independently of sampled local time. No scene writes.
+- [x] Store stable ID, skeleton fingerprint, duration, sorted tracks, interpolation modes, TRS data, scalar control curves, contact windows, markers and optional root track. Validate times, component counts, finite values and target indices.
+- [x] Support constant, STEP, LINEAR and glTF CUBICSPLINE including time-scaled tangents and normalized rotations. Allow nonuniform keys, omitted channels, trimmed ranges, variable rates, reverse, pause, looping and clamped one-shots. Define single-key behavior.
+- [x] Use coherent cursor advancement for sequential playback and binary search for discontinuous seeks. Preserve loop count and direction independently of sampled local time. No scene writes.
 
 **Accept**
 
-- [ ] An independent oracle matches keys, between-key samples, exact endpoints, large time jumps, multiple loops, negative playback and seek-after-reverse. Sparse channels preserve the reference. Duplicate or invalid times fail deterministically.
-- [ ] One source plays on two nodes at unrelated times and rates without overwriting either cursor. No clip name is used as the player identity.
+- [x] An independent oracle matches keys, between-key samples, exact endpoints, large time jumps, multiple loops, negative playback and seek-after-reverse. Sparse channels preserve the reference. Duplicate or invalid times fail deterministically.
+- [x] One source plays on two nodes at unrelated times and rates without overwriting either cursor. No clip name is used as the player identity.
 
 **Evidence** — sample traces for every interpolation type and boundary fixture.
 
@@ -322,14 +322,14 @@ Make a large library inspectable without decoding its motion data. Allow rebuild
 
 **Work**
 
-- [ ] Specify a versioned UTF-8 manifest and little-endian binary clip payloads. Include magic, major/minor, rig fingerprint, channel descriptors, counts, offsets, lengths, codecs, units, source timebase, root policy, metadata references and deterministic content identifiers. Store mesh, material and texture data only in the character asset.
-- [ ] Validate lengths, alignment, ranges, overflow, finite values, schema versions and fingerprint before constructing buffers. Define migration of known older revisions, safe handling of optional unknown fields and rejection of unsupported required fields.
-- [ ] Provide memory and byte-source decoders, lazy per-clip indexing, stable encode order and a human-readable inspection command. Keep platform paths and run timestamps out of deterministic payloads.
+- [x] Specify a versioned UTF-8 manifest and little-endian binary clip payloads. Include magic, major/minor, rig fingerprint, channel descriptors, counts, offsets, lengths, codecs, units, source timebase, root policy, metadata references and deterministic content identifiers. Store mesh, material and texture data only in the character asset.
+- [x] Validate lengths, alignment, ranges, overflow, finite values, schema versions and fingerprint before constructing buffers. Define migration of known older revisions, safe handling of optional unknown fields and rejection of unsupported required fields.
+- [x] Provide memory and byte-source decoders, lazy per-clip indexing, stable encode order and a human-readable inspection command. Keep platform paths and run timestamps out of deterministic payloads.
 
 **Accept**
 
-- [ ] Round-trip lossless fixtures within SL-004 and SL-005 budgets. Rebuilding an unchanged clip yields identical bytes. Adding one clip leaves the character and unrelated payloads unchanged.
-- [ ] Truncation, invalid ranges, unsupported versions, wrong skeleton, corrupted data and unreasonable declared sizes fail before unbounded allocation. Reading a manifest alone loads zero pose tracks.
+- [x] Round-trip lossless fixtures within SL-004 and SL-005 budgets. Rebuilding an unchanged clip yields identical bytes. Adding one clip leaves the character and unrelated payloads unchanged.
+- [x] Truncation, invalid ranges, unsupported versions, wrong skeleton, corrupted data and unreasonable declared sizes fail before unbounded allocation. Reading a manifest alone loads zero pose tracks.
 
 **Evidence** — annotated binary layout, stable fixtures, corruption tests and size breakdown.
 
@@ -343,14 +343,14 @@ Separate a catalog of available motions from the small set contributing to a cha
 
 **Work**
 
-- [ ] Support Flutter asset bundles, in-memory sources and a caller-provided async byte source. Add IDs, tags, aliases with collision checks, lookup without decoding, preload groups, cancellation, retry and reference-counted leases.
-- [ ] Implement configurable byte-budgeted LRU eviction. Pin active transitions, montages and selected poses until their last reader releases. Account for decoder scratch, resident payloads and in-flight requests separately. Return explicit pressure when pins exceed budget.
-- [ ] Coalesce identical requests. On late completion after graph change, reset or disposal, check generation and ownership. Publish completed loads only at a simulation boundary. Pending content holds the last valid state or an explicitly configured substitute, never a silent bind pose.
+- [x] Support Flutter asset bundles, in-memory sources and a caller-provided async byte source. Add IDs, tags, aliases with collision checks, lookup without decoding, preload groups, cancellation, retry and reference-counted leases.
+- [x] Implement configurable byte-budgeted LRU eviction. Pin active transitions, montages and selected poses until their last reader releases. Account for decoder scratch, resident payloads and in-flight requests separately. Return explicit pressure when pins exceed budget.
+- [x] Coalesce identical requests. On late completion after graph change, reset or disposal, check generation and ownership. Publish completed loads only at a simulation boundary. Pending content holds the last valid state or an explicitly configured substitute, never a silent bind pose.
 
 **Accept**
 
-- [ ] Ten simultaneous requests for one clip perform one read. Cancelling one caller does not cancel other leases. A failed read is recoverable. Disposal during a read leaves no callback into a dead instance.
-- [ ] With 500 entries, three loaded players and a forced small budget, no inactive track is sampled. Released data becomes evictable, active data survives and the budget recovers after release. Two instances share decoded bytes and have independent state.
+- [x] Ten simultaneous requests for one clip perform one read. Cancelling one caller does not cancel other leases. A failed read is recoverable. Disposal during a read leaves no callback into a dead instance.
+- [x] With 500 entries, three loaded players and a forced small budget, no inactive track is sampled. Released data becomes evictable, active data survives and the budget recovers after release. Two instances share decoded bytes and have independent state.
 
 **Evidence** — deterministic fake-source trace, memory counters and an eviction/retry timeline.
 
@@ -364,15 +364,15 @@ Bridge the graph to production renderer nodes. Support existing GLB animation us
 
 **Work**
 
-- [ ] Bind a loaded model instance to indexed joints once. Save original local transforms and handle non-skeletal parents. Preserve scales, palettes and inverse bind matrices. Apply final transforms through supported node setters with correct invalidation. Do not overwrite model placement, sockets outside the rig, materials or unrelated animations.
-- [ ] Specify exclusive ownership of controlled transforms. Detect conflicting bindings within the package, require hosts to stop overlapping engine clips, and release cleanly. Support cloned models, hot rebind by fingerprint, reset and restoring the original pose.
-- [ ] Support embedded GLB/glTF takes through a public conversion adapter. Use the SL-001 embedded fixture here. SL-016 repeats the check with CLI output. Keep direct four-clip Node playback available. Do not scrape private engine resolvers or bind every available clip on the visible node.
-- [ ] Render an articulated two-material mesh under a translated, rotated and scaled parent using the actual Flutter Scene GPU path. Include two independently posed instances that share source data.
+- [x] Bind a loaded model instance to indexed joints once. Save original local transforms and handle non-skeletal parents. Preserve scales, palettes and inverse bind matrices. Apply final transforms through supported node setters with correct invalidation. Do not overwrite model placement, sockets outside the rig, materials or unrelated animations.
+- [x] Specify exclusive ownership of controlled transforms. Detect conflicting bindings within the package, require hosts to stop overlapping engine clips, and release cleanly. Support cloned models, hot rebind by fingerprint, reset and restoring the original pose.
+- [x] Support embedded GLB/glTF takes through a public conversion adapter. Use the SL-001 embedded fixture here. SL-016 repeats the check with CLI output. Keep direct four-clip Node playback available. Do not scrape private engine resolvers or bind every available clip on the visible node.
+- [x] Render an articulated two-material mesh under a translated, rotated and scaled parent using the actual Flutter Scene GPU path. Include two independently posed instances that share source data.
 
 **Accept**
 
-- [ ] Compare CPU-calculated skin landmarks to projected rendered landmarks within 2 pixels at 1280×720 on a fixed camera. Show the rest pose, a bent limb and a nonzero actor yaw. Confirm a subsequent scene tick cannot overwrite or double-advance the graph.
-- [ ] Log one final commit per visible instance per presented frame. Hidden and detached cases have defined behavior. Rebinding after a model swap cannot write stale nodes. A clone's skin follows its own joint tree.
+- [x] Compare CPU-calculated skin landmarks to projected rendered landmarks within 2 pixels at 1280×720 on a fixed camera. Show the rest pose, a bent limb and a nonzero actor yaw. Confirm a subsequent scene tick cannot overwrite or double-advance the graph.
+- [x] Log one final commit per visible instance per presented frame. Hidden and detached cases have defined behavior. Rebinding after a model swap cannot write stale nodes. A clone's skin follows its own joint tree.
 
 **Evidence** — rendered before/after frames, landmark measurements, draw path and binding lifecycle test.
 

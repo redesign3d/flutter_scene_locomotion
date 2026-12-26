@@ -1,0 +1,225 @@
+{
+  "id": "duplicate_names",
+  "description": "Three branches with display name \"Joint\"; one unique name; full paths disambiguate.",
+  "joints": [
+    {
+      "id": "middle",
+      "name": "Joint",
+      "path": "Rig/Root/Middle/Joint",
+      "parentId": "root",
+      "restTranslation": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "restRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "restScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tags": []
+    },
+    {
+      "id": "root",
+      "name": "Root",
+      "path": "Rig/Root",
+      "parentId": null,
+      "restTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "restRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "restScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tags": []
+    },
+    {
+      "id": "left_unique",
+      "name": "Unique",
+      "path": "Rig/Root/Left/Joint/Unique",
+      "parentId": "left",
+      "restTranslation": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "restRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "restScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tags": []
+    },
+    {
+      "id": "right",
+      "name": "Joint",
+      "path": "Rig/Root/Right/Joint",
+      "parentId": "root",
+      "restTranslation": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "restRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "restScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tags": []
+    },
+    {
+      "id": "left",
+      "name": "Joint",
+      "path": "Rig/Root/Left/Joint",
+      "parentId": "root",
+      "restTranslation": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "restRotation": [
+        0.0,
+        0.0,
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "restScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "tags": []
+    }
+  ],
+  "skinPalettes": [
+    {
+      "name": "all",
+      "jointIds": [
+        "root",
+        "left",
+        "left_unique",
+        "middle",
+        "right"
+      ],
+      "inverseBindMatrices": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -0.0,
+          -0.0,
+          -0.0,
+          1.0
+        ],
+        [
+          -2.220446049250312e-16,
+          -0.9999999999999998,
+          0.0,
+          0.0,
+          0.9999999999999998,
+          -2.220446049250312e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          2.220446049250312e-16,
+          0.9999999999999998,
+          -0.0,
+          1.0
+        ],
+        [
+          -2.220446049250312e-16,
+          -0.9999999999999998,
+          0.0,
+          0.0,
+          0.9999999999999998,
+          -2.220446049250312e-16,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          2.220446049250312e-16,
+          0.7999999999999997,
+          -0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -0.0,
+          -1.0,
+          -0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          -0.0,
+          -0.0,
+          -1.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}

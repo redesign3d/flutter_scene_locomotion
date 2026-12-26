@@ -1,0 +1,1 @@
+{"id":"duplicate_id","joints":[{"id":"j","name":"First","path":"A/j","parentId":null,"restTranslation":[0,0,0],"restRotation":[0,0,0,1],"restScale":[1,1,1]},{"id":"j","name":"Second","path":"B/j","parentId":null,"restTranslation":[0,0,0],"restRotation":[0,0,0,1],"restScale":[1,1,1]}]}
