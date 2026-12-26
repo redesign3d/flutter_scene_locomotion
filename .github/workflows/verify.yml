@@ -1,0 +1,75 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+# CPU verification is labelled `cpu` and runs headless on a hosted runner.
+# GPU verification is labelled `gpu` and runs on a Metal-capable macOS runner.
+# The GPU job is deliberately separate so CPU-only jobs never claim
+# skinned-mesh or rendered GPU evidence.
+jobs:
+  cpu:
+    name: cpu · format, analyze, tests, CLI, JS
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Format check (lib test tool bin integration_test)
+        run: >-
+          dart format --output=none --set-exit-if-changed
+          lib test tool bin integration_test
+      - name: Analyze
+        run: flutter analyze
+      - name: Full unit tests
+        run: flutter test --no-pub --exclude-tags gpu
+      - name: Plain Dart CLI smoke (tool/smoke.dart)
+        run: dart run tool/smoke.dart
+      - name: Portable JS compile check
+        run: |
+          mkdir -p build
+          dart compile js -o build/web_compile_check.js \
+            test/api/web_compile_check.dart
+          node build/web_compile_check.js
+
+  gpu:
+    name: gpu · SL-001 fixture and SL-008 macOS render binding
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: SL-001 GPU fixture mesh/skin check
+        run: >-
+          flutter test --no-pub --enable-impeller --enable-flutter-gpu
+          test/fixtures/gpu_fixture_check.dart
+      # Local verification uses the fvm-pinned toolchain instead of the
+      # action-installed Flutter 3.50.4:
+      #   fvm flutter test --no-pub integration_test/binding_gpu_test.dart
+      #     -d macos
+      - name: SL-008 macOS GPU integration test (real skinning)
+        run: >-
+          flutter test --no-pub integration_test/binding_gpu_test.dart
+          -d macos
+      - name: Upload SL-008 GPU artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SL-008-gpu-artifacts
+          path: docs/verification/artifacts/SL-008/
+          if-no-files-found: error

@@ -1,0 +1,1 @@
+{"clipId":"nonfinite","duration":1.0,"tracks":[{"jointIndex":0,"channel":"translation","interpolation":"LINEAR","times":[0.0,0.5,1.0],"values":[0.0,0.0,0.0,1e400,0.0,0.0,0.0,0.0,0.0]}]}

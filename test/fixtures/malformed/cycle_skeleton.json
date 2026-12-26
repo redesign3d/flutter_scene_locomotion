@@ -1,0 +1,1 @@
+{"id":"cycle","joints":[{"id":"a","name":"A","path":"A","parentId":"b","restTranslation":[0,0,0],"restRotation":[0,0,0,1],"restScale":[1,1,1]},{"id":"b","name":"B","path":"B","parentId":"a","restTranslation":[0,0,0],"restRotation":[0,0,0,1],"restScale":[1,1,1]}]}

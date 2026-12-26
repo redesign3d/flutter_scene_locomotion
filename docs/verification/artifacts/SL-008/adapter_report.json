@@ -1,0 +1,132 @@
+{
+  "fixture": {
+    "id": "tiny_character_cpu",
+    "path": "test/fixtures/assets/tiny_character_cpu.glb",
+    "sha256": "03929bfaf5bcd76d39e0b7042ef83d9d51d4b0c67f5d6aa28417146f8c4ff32f"
+  },
+  "skeletonFingerprint": "skel-v1-266db1391c77eadb",
+  "sampleRateHz": 120,
+  "clips": [
+    {
+      "id": "Idle",
+      "duration": 2.0,
+      "tracks": 3,
+      "keyCount": 241,
+      "refinedKeys": 0,
+      "gridSampleCount": 241,
+      "denseSampleCount": 97,
+      "worstGrid": {
+        "translationMetres": 0.0,
+        "rotationRadians": 2.9802322387695312e-8,
+        "rotationDegrees": 0.0000017075472925031877,
+        "scale": 0.0,
+        "detail": "joint LeftUpperArm rot [0.0, 0.0, -0.6087610125541687, 0.7933530211448669] vs [0.0, 0.0, -0.6087613210240592, 0.7933534231507684]"
+      },
+      "worstDense": {
+        "translationMetres": 5.960464477539063e-8,
+        "rotationRadians": 4.2146848510894035e-8,
+        "rotationDegrees": 0.0000024148365394514667,
+        "scale": 0.0,
+        "detail": "joint Head rot [0.0, 0.010416445322334766, 0.0, 0.9999457597732544] vs [0.0, 0.010416444254019202, 0.0, 0.9999457473728777]"
+      },
+      "budgets": {
+        "translationMetres": 0.0001,
+        "rotationRadians": 0.0008726646259971648,
+        "rotationDegrees": 0.05,
+        "scale": 0.0001
+      },
+      "pass": true
+    },
+    {
+      "id": "Walk",
+      "duration": 1.0,
+      "tracks": 7,
+      "keyCount": 169,
+      "refinedKeys": 48,
+      "gridSampleCount": 169,
+      "denseSampleCount": 97,
+      "worstGrid": {
+        "translationMetres": 0.0,
+        "rotationRadians": 5.16191365590357e-8,
+        "rotationDegrees": 0.0000029575586669421963,
+        "scale": 0.0,
+        "detail": "joint LeftUpperArm rot [-0.005950088147073984, -0.004565663635730743, -0.6087441444396973, 0.7933311462402344] vs [-0.005950087935262609, -0.0045656637544441514, -0.6087441701974868, 0.7933311328938358]"
+      },
+      "worstDense": {
+        "translationMetres": 0.000016629695892333984,
+        "rotationRadians": 1.632340423778195e-7,
+        "rotationDegrees": 0.000009352621701108683,
+        "scale": 0.0,
+        "detail": "joint LeftUpperArm rot [-0.054499998688697815, -0.04181932657957077, -0.6073230504989624, 0.7914788722991943] vs [-0.05450001793825893, -0.04181933960294197, -0.6073232290349161, 0.7914792393705006]"
+      },
+      "budgets": {
+        "translationMetres": 0.0001,
+        "rotationRadians": 0.0008726646259971648,
+        "rotationDegrees": 0.05,
+        "scale": 0.0001
+      },
+      "pass": true
+    },
+    {
+      "id": "Run",
+      "duration": 0.6000000238418579,
+      "tracks": 8,
+      "keyCount": 79,
+      "refinedKeys": 5,
+      "gridSampleCount": 79,
+      "denseSampleCount": 97,
+      "worstGrid": {
+        "translationMetres": 0.0,
+        "rotationRadians": 7.300048299977715e-8,
+        "rotationDegrees": 0.000004182619578303746,
+        "scale": 0.0,
+        "detail": "joint LeftUpperArm rot [-0.03178001940250397, -0.02438565343618393, -0.6082726716995239, 0.7927166819572449] vs [-0.03178001903801148, -0.024385654281461677, -0.6082726998164389, 0.7927166536116351]"
+      },
+      "worstDense": {
+        "translationMetres": 1.1548399925231934e-7,
+        "rotationRadians": 1.4600096599955432e-7,
+        "rotationDegrees": 0.000008365239156607494,
+        "scale": 0.0,
+        "detail": "joint LeftUpperArm rot [0.021484017372131348, 0.01648525707423687, -0.608538031578064, 0.7930625081062317] vs [0.02148401669517706, 0.016485257674309094, -0.6085380901120332, 0.7930624604587282]"
+      },
+      "budgets": {
+        "translationMetres": 0.0001,
+        "rotationRadians": 0.0008726646259971648,
+        "rotationDegrees": 0.05,
+        "scale": 0.0001
+      },
+      "pass": true
+    },
+    {
+      "id": "Jump",
+      "duration": 1.5,
+      "tracks": 7,
+      "keyCount": 181,
+      "refinedKeys": 0,
+      "gridSampleCount": 181,
+      "denseSampleCount": 97,
+      "worstGrid": {
+        "translationMetres": 0.0,
+        "rotationRadians": 7.300048299977715e-8,
+        "rotationDegrees": 0.000004182619578303746,
+        "scale": 0.0,
+        "detail": "joint LeftUpperArm rot [0.02353581041097641, 0.018059542402625084, -0.6084932684898376, 0.7930043339729309] vs [0.02353581093778023, 0.018059542935911325, -0.6084932959226713, 0.7930043047358644]"
+      },
+      "worstDense": {
+        "translationMetres": 7.450580596923828e-8,
+        "rotationRadians": 1.632340423778195e-7,
+        "rotationDegrees": 0.000009352621701108683,
+        "scale": 0.0,
+        "detail": "joint LeftUpperArm rot [0.022065214812755585, 0.016931122168898582, -0.608525812625885, 0.7930465340614319] vs [0.02206521458575993, 0.01693112204048621, -0.6085257463686763, 0.7930465808628016]"
+      },
+      "budgets": {
+        "translationMetres": 0.0001,
+        "rotationRadians": 0.0008726646259971648,
+        "rotationDegrees": 0.05,
+        "scale": 0.0001
+      },
+      "pass": true
+    }
+  ],
+  "allPassed": true
+}

@@ -2,6 +2,19 @@ import 'dart:math' as math;
 
 import 'package:flutter_scene/scene.dart';
 
+export 'src/animation/motion_clip.dart';
+export 'src/animation/motion_library.dart';
+export 'src/animation/pose_buffer.dart';
+export 'src/animation/pose_math.dart';
+export 'src/core/diagnostics.dart';
+export 'src/core/lifecycle.dart';
+export 'src/flutter_scene/asset_source.dart';
+export 'src/flutter_scene/embedded_animation_adapter.dart';
+export 'src/flutter_scene/flutter_scene_binding.dart';
+export 'src/serialization/motion_clip_codec.dart';
+export 'src/serialization/motion_manifest.dart';
+export 'src/skeleton/skeleton_definition.dart';
+
 /// A full two-step cycle. Start both cycles on left heel strike.
 typedef Gait = ({String name, double strideMetres, double stanceFraction});
 
