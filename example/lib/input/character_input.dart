@@ -6,7 +6,8 @@ class CharacterDevices {
   final keys = <LogicalKeyboardKey>{};
   V3 stick = V3.zero;
   double yaw = 0;
-  bool crouched = false;
+  bool crouched = false, sprint = false, strafe = false, jump = false;
+  double turn = 0;
   void key(KeyEvent event) {
     final key = event.logicalKey;
     if (event is KeyUpEvent) {
@@ -34,7 +35,8 @@ class CharacterDevices {
 
   void reset() {
     focus(false);
-    yaw = 0;
+    yaw = turn = 0;
+    strafe = sprint = jump = false;
   }
 
   CharacterInput read() {
@@ -48,9 +50,12 @@ class CharacterDevices {
       move: (keyboard + stick).limit(1),
       camera: yaw,
       look: yaw,
-      aim: keys.contains(LogicalKeyboardKey.keyQ),
-      sprint: keys.contains(LogicalKeyboardKey.shiftLeft),
-      jump: keys.contains(LogicalKeyboardKey.space),
+      turn:
+          turn +
+          (held(LogicalKeyboardKey.keyE) - held(LogicalKeyboardKey.keyZ)) * 2,
+      aim: strafe || keys.contains(LogicalKeyboardKey.keyQ),
+      sprint: sprint || keys.contains(LogicalKeyboardKey.shiftLeft),
+      jump: jump || keys.contains(LogicalKeyboardKey.space),
       crouch: crouched,
     );
   }

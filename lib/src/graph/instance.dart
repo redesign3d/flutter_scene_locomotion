@@ -2,11 +2,13 @@ part of '../core/lifecycle.dart';
 
 class _State {
   GraphData data = {};
+  TrajectoryHistory? trajectory;
   Map<String, double> links = {};
   List<double>? anchors;
   PoseExtension? ext;
   final cursor = [0];
   PoseBuffer? last, previous, held;
+  _RollbackPose? savedLast, savedPrevious, savedHeld;
   InertialDecay? decay;
   double interval = 0;
   void invalidateHistory() {
@@ -49,7 +51,11 @@ class _Runtime {
     input.snapshot = ParameterSnapshot._(p, input.values);
   }
   final _Plan p;
+  CharacterQuality? quality;
+  AnimationDebugger? recorder;
+  int sampledTracks = 0, sampledJoints = 0;
   final _Inputs input;
+  final matchers = <String, PoseSearch>{};
   final List<PoseBuffer> pool;
   final PoseBuffer rest, aux, reference;
   final _Layers layers;
@@ -69,6 +75,9 @@ class _Runtime {
     return _joint(p.rig, bone);
   });
   final samplers = <String, ClipSampler>{};
+  // Reuse a player's cursor while its immutable clip is resident. Weak keys
+  // let the library evict the clip without an inactive player pinning it.
+  final _cursors = Expando<Map<String, ClipSampler>>();
   final leases = <String, MotionClipLease>{};
   final loading = <String, PlaybackLoad>{};
   final used = <String>{};
@@ -151,9 +160,20 @@ class _Runtime {
     final c = take(clip);
     var sampler = samplers[player];
     if (sampler == null || !identical(sampler.clip, c)) {
-      samplers[player] = sampler = ClipSampler(c, skeleton: p.rig);
+      final cursors = _cursors[c] ??= <String, ClipSampler>{};
+      samplers[player] = sampler = cursors[player] ??= ClipSampler(
+        c,
+        skeleton: p.rig,
+      );
     }
-    sampler.sampleAt(out, time);
+    final q = quality;
+    if (q == null) {
+      sampler.sampleAt(out, time);
+    } else {
+      q._sample(sampler, out, time);
+    }
+    sampledTracks += sampler.sampledTracks;
+    sampledJoints += sampler.sampledJoints;
     samples[player] = (samples[player] ?? 0) + 1;
     return sampler;
   }
@@ -238,26 +258,32 @@ class _Runtime {
     double to,
     double dt, {
     bool leader = true,
+    MotionClip? selected,
+    bool mirror = false,
+    bool? repeat,
   }) {
-    final d = n.d, s = state(n).data, loop = (d['mode'] ?? 'loop') == 'loop';
-    final c = take(d['clip']);
+    final d = n.d,
+        s = state(n).data,
+        loop = repeat ?? ((d['mode'] ?? 'loop') == 'loop');
+    final c = selected ?? take(d['clip']),
+        length = selected?.duration ?? n.length;
     if (!loop) {
       final requested = to - from;
-      to = to.clamp(0.0, n.length);
-      from = from.clamp(0.0, n.length);
+      to = to.clamp(0.0, length);
+      from = from.clamp(0.0, length);
       if (requested != 0) dt *= ((to - from) / requested).clamp(0.0, 1.0);
-      if (s['complete'] != true &&
-          (to != from && (to == 0 || to == n.length))) {
+      if (s['complete'] != true && (to != from && (to == 0 || to == length))) {
         s['complete'] = true;
         signal(n.id, c.id, 'complete', offset: dt);
       }
     }
-    final local = loop ? to % n.length : to;
+    recorder?._interval(n.id, c.id, from, to, leader);
+    final local = loop ? to % length : to;
     s.addAll({
       'clock': to,
       'local': local + n.start,
-      'phase': local / n.length,
-      'cycle': loop ? (to / n.length).floor() : 0,
+      'phase': local / length,
+      'cycle': loop ? (to / length).floor() : 0,
       'leader': leader,
     });
     if ((roots[n.i * 3] + roots[n.i * 3 + 1] + roots[n.i * 3 + 2]) > 0 &&
@@ -266,12 +292,14 @@ class _Runtime {
       proposal =
           proposal +
           _weightedRoot(
-            _rootDelta(c, n.start, n.length, from, to),
+            _mirrorRoot(_rootDelta(c, n.start, length, from, to), mirror),
             roots,
             n.i * 3,
           );
     }
-    if (leader && weights[n.i] >= (d['threshold'] ?? 0)) {
+    if (leader &&
+        weights[n.i] >= (d['threshold'] ?? 0) &&
+        (c.markers.isNotEmpty || (d['events'] as List?)?.isNotEmpty == true)) {
       final start = events.queue.length;
       events.scan(
         node: n.id,
@@ -280,10 +308,14 @@ class _Runtime {
         to: to,
         at: now,
         dt: dt,
-        length: n.length,
+        length: length,
         loop: loop,
         authority: d['sync'],
-        events: [..._markers(c, n.start, n.length), ...?d['events']],
+        events: [
+          for (final e in _markers(c, n.start, length))
+            if (mirror) _reflectMarker(n, e) else e,
+          ...?d['events'],
+        ],
         weight: (bone) => influence(n, bone),
       );
       for (final h in events.queue.skip(start)) {
@@ -299,10 +331,8 @@ class _Runtime {
               (window.endTime > c.duration &&
                   t < window.endTime - c.duration)) &&
           window.loaded) {
-        contacts[window.side] = min(
-          1.0,
-          (contacts[window.side] ?? 0.0) + weights[n.i],
-        );
+        final side = mirror ? _flipSide(window.side) : window.side;
+        contacts[side] = min(1.0, (contacts[side] ?? 0.0) + weights[n.i]);
       }
     }
   }
@@ -310,6 +340,8 @@ class _Runtime {
   Map<String, double> links(_Node n, double dt) {
     final d = n.d, s = state(n), m = s.data;
     switch (n.type) {
+      case 'motionMatch':
+        return m['playing'] == null ? {d['fallback'] as String: 1.0} : {};
       case 'clip':
         return {};
       case 'machine':
@@ -379,6 +411,8 @@ class _Runtime {
   void compose(_Node n, double dt) {
     final s = state(n), d = n.d, out = pose(n);
     switch (n.type) {
+      case 'motionMatch':
+        _playMatch(n, dt, out);
       case 'clip':
         if (d['mode'] == 'once' &&
             s.data['complete'] == true &&
@@ -482,6 +516,7 @@ class _Runtime {
           weights[n.machine!.source(m['from']).i] = 1;
         }
       } else if (n.refs.isNotEmpty) {
+        if (n.type == 'motionMatch') _selectMatch(n);
         if (n.type == 'select' || n.mesh != null || n.line != null) {
           saved[s] = ({...s.data}, s.links);
         }
@@ -562,7 +597,7 @@ class _Runtime {
   void run(double dt, double travel, PoseBuffer output) {
     input.begin();
     proposal = const RootMotionDelta();
-    _composed = _eventVisits = _lookups = 0;
+    _composed = _eventVisits = _lookups = sampledTracks = sampledJoints = 0;
     samples.clear();
     used.clear();
     actions.resolve();

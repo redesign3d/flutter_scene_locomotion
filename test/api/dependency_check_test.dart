@@ -53,6 +53,7 @@ bool _isPortablePath(String path) {
     'controllers',
     'ik',
     'physics',
+    'motion_matching',
     'motion_warping',
     'retargeting',
     'root_motion',

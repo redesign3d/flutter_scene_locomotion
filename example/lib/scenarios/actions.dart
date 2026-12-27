@@ -20,11 +20,16 @@ final roles = [
     for (final dir in LocomotionGraph.directions) '$gait.$dir',
 ];
 
-AnimationGraph makeGraph() {
+AnimationGraph makeGraph({
+  double moveThreshold = .08,
+  double turnThreshold = 1.2,
+}) {
   final base = LocomotionGraph.build(
     takes: {for (final role in roles) role: role},
     speeds: speeds,
     strides: strides,
+    moveThreshold: moveThreshold,
+    turnThreshold: turnThreshold,
   );
   return AnimationGraph(
     id: 'workshop',

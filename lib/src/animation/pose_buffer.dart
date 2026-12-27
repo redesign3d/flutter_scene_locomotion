@@ -170,12 +170,7 @@ final class PoseBuffer {
   /// Resets every joint to the skeleton's local rest TRS and clears authored
   /// channel bits.
   void resetToReference() {
-    for (var j = 0; j < jointCount; j++) {
-      final joint = skeleton[j];
-      translations.setAll(j * 3, joint.restTranslation);
-      rotations.setAll(j * 4, joint.restRotation);
-      scales.setAll(j * 3, joint.restScale);
-    }
+    skeleton.copyRestInto(translations, rotations, scales);
     authoredChannels.fillRange(0, jointCount, 0);
     _markAllDirty();
   }

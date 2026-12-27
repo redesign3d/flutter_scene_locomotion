@@ -19,6 +19,10 @@
 
 ### Agent handoff
 
+See the [P2 release review](docs/verification/release.md). Epic E follow-up issues remain open.
+
+[SL-036](https://github.com/redesign3d/scene_locomotion/issues/1) · [SL-037](https://github.com/redesign3d/scene_locomotion/issues/2) · [SL-038](https://github.com/redesign3d/scene_locomotion/issues/3) · [SL-039](https://github.com/redesign3d/scene_locomotion/issues/4) · [SL-040](https://github.com/redesign3d/scene_locomotion/issues/5) · [SL-041](https://github.com/redesign3d/scene_locomotion/issues/6) · [SL-042](https://github.com/redesign3d/scene_locomotion/issues/7) · [SL-043](https://github.com/redesign3d/scene_locomotion/issues/8) · [SL-044](https://github.com/redesign3d/scene_locomotion/issues/9) · [SL-045](https://github.com/redesign3d/scene_locomotion/issues/10)
+
 The [P1 world report](docs/verification/P1.md) covers SL-036–045, including replay results, fixture provenance and outstanding checks. Read it alongside the relevant story before promoting any items. The manual workflow has not been dispatched for Epic E.
 
 See [local verification through SL-035](docs/verification/P0.md) for reproduction, test results and outstanding gates. The [earlier A and B review](docs/verification/epics-a-b-review.md) explains the original failures. The new implementation reaches the graph and gameplay example. The local CPU suite, native renderer and clean consumer passed. The Linux CPU and macOS GPU jobs both passed at `e63ed7d` in [hosted run 52115442158](https://github.com/redesign3d/scene_locomotion/actions/runs/52115442158). Subsequent verification workflows are manual only. SL-029 remains **Blocked** on temporal review. Epic D is in **Review** pending that gate and the remaining acceptance checks.

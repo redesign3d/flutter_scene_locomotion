@@ -156,6 +156,7 @@ class ActionHandle {
     if (v is String && !_owner.r.p.actions[name]!.sections.containsKey(v)) {
       _bad(name, 'unknown section $v');
     }
+    _owner.r.recorder?._command({'op': k, 'id': id, 'value': v});
     _m[k] = v;
   }
 
@@ -206,6 +207,19 @@ class _Actions {
       'loop': 0,
       'weight': 0.0,
     };
+    r.recorder?._command({
+      'op': 'play',
+      'id': next,
+      'name': name,
+      'priority': priority,
+      'rate': rate,
+      'interruptible': interruptible,
+      'exclusive': exclusive,
+      'queue': queue,
+      'mask': mask,
+      'in': blendIn,
+      'out': blendOut,
+    });
     return live[next] = ActionHandle._(this, state);
   }
 

@@ -112,6 +112,11 @@ class Playground {
   final effects = SurfaceConsumer();
   final soles = <String, Sole>{};
   final inputs = MovementInputs();
+  bool ikEnabled = true, strideEnabled = true, warpOwnsRoot = true;
+
+  /// The host can submit trajectory intent after collision, before evaluation.
+  void Function(MotorFrame frame)? beforePose;
+  void Function(MotorFrame frame, PoseBuffer pose)? animatedPose;
   final stride = StrideWarp(stride: 1.77, duration: 1.18);
   late final ProceduralPose procedural;
   late final FootPlacement feet;
@@ -134,6 +139,7 @@ class Playground {
     interaction = null;
     handle = null;
     instance.reset();
+    instance.quality?.teleport();
     inputs.restore(MovementInputs().checkpoint());
     last.resetToReference();
     previous.resetToReference();
@@ -230,7 +236,7 @@ class Playground {
                 dt,
                 input,
                 motion: root,
-                authority: active
+                authority: active && warpOwnsRoot
                     ? const RootAuthority(
                         horizontal: MotionOwner.controller,
                         yaw: MotionOwner.controller,
@@ -238,6 +244,7 @@ class Playground {
                     : const RootAuthority(),
               );
     frame.publish(instance, inputs, dt, aiming: input.aim);
+    beforePose?.call(frame);
     final travel = owned ? 0.0 : frame.actual.horizontal;
     stride.update(
       dt,
@@ -245,7 +252,9 @@ class Playground {
       strafe: input.aim,
       authoredHeading: input.aim ? frame.local.heading : 0,
     );
-    if (stride.decision == GaitDecision.play) {
+    if (!strideEnabled) {
+      instance.set('strideScale', 1.0);
+    } else if (stride.decision == GaitDecision.play) {
       instance.set('strideScale', stride.spatial);
     }
     final token = instance.propose(dt, distance: travel)!;
@@ -255,27 +264,30 @@ class Playground {
       actual: frame.actual,
       suppressAuthoredEvents: owned,
       correct: (pose) {
+        animatedPose?.call(frame, pose);
         if (!owned) {
           // Apply the exit decay before locking the feet. Once the solved
           // point is published no later pass may move the ankle.
           if (physics.mode == PhysicalMode.animated) {
             actor = physics.apply(pose, actor, dt);
           }
-          stride.orient(pose, rig, strafe: input.aim);
+          if (strideEnabled) stride.orient(pose, rig, strafe: input.aim);
           procedural.apply(pose, dt, {
             'lean': PoseTarget(Placement(V3(frame.local.x * .04, 0, 0))),
           }, parent: actor);
           final weights = frame.velocity.flat.length < .05
               ? const {'left': 1.0, 'right': 1.0}
               : instance.contacts;
-          contacts = feet.solve(
-            pose,
-            actor,
-            dt,
-            weights,
-            grounded: frame.collision.grounded,
-            stride: stride,
-          );
+          contacts = !ikEnabled
+              ? []
+              : feet.solve(
+                  pose,
+                  actor,
+                  dt,
+                  weights,
+                  grounded: frame.collision.grounded,
+                  stride: strideEnabled ? stride : null,
+                );
           if (active) {
             warp.resolve(
               actor,
@@ -292,6 +304,17 @@ class Playground {
         }
         if (!owned) instance.publishContacts(contacts);
         instance.placeActor(actor);
+        instance.debugger?.host('actor', [
+          ...actor.position.xyz,
+          ...actor.rotation.xyzw,
+        ]);
+        instance.debugger?.host('ik', [for (final c in contacts) c.toJson()]);
+        instance.debugger?.host('collision', {
+          'floor': frame.collision.floor?.id,
+          'blocked': frame.collision.blocked,
+          'ceiling': frame.collision.ceiling,
+          'physics': physics.mode.name,
+        });
         previous.copyFrom(last);
         last.copyFrom(pose);
       },

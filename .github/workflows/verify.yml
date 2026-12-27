@@ -27,7 +27,7 @@ jobs:
       - name: Format check (lib test tool bin integration_test example/lib)
         run: >-
           dart format --output=none --set-exit-if-changed
-          lib test tool bin integration_test example/lib
+          lib test tool bin integration_test example/lib benchmarks
       - name: Analyze
         run: flutter analyze
       - name: Install pinned Blender builds for the FBX version matrix
@@ -52,12 +52,17 @@ jobs:
           echo "BLENDER_53_BIN=$RUNNER_TEMP/blender-5.3.0-linux-x64/blender" >> "$GITHUB_ENV"
       - name: Full unit tests
         run: flutter test --no-pub --exclude-tags gpu
+      - name: Check bounded playback counters and pose parity
+        run: dart run benchmarks/runtime/native.dart --bounded > build/counters.json
       - name: Upload graph traces
         uses: actions/upload-artifact@v4
         with:
           name: graph-traces
           path: |
             build/graph-evidence/
+            build/quality/
+            build/counters.json
+            build/fg/*.json
             build/world-evidence/
           if-no-files-found: error
       - name: Plain Dart CLI smoke (tool/smoke.dart)

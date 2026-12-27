@@ -22,7 +22,8 @@ void _mix(PoseBuffer out, List<_Weighted> sources, {bool full = false}) {
         tw = 0,
         sw = 0;
     Float64List? ref;
-    for (final (p, a) in sources) {
+    for (int i = 0; i < sources.length; i++) {
+      final (p, a) = sources[i];
       if (a <= 0) continue;
       final m = full ? 7 : p.authoredChannels[j];
       if (m & 1 != 0) {

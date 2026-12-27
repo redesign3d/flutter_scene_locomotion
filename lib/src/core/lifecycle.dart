@@ -12,6 +12,8 @@ import '../animation/pose_buffer.dart';
 import '../skeleton/skeleton_definition.dart';
 import 'diagnostics.dart';
 
+part '../controllers/quality.dart';
+part '../graph/debug.dart';
 part '../graph/parameters.dart';
 part '../graph/nodes.dart';
 part '../graph/compiler.dart';
@@ -37,6 +39,10 @@ part '../motion_warping/stride.dart';
 part '../ik/foot_placement.dart';
 part '../motion_warping/target.dart';
 part '../physics/physical_animation.dart';
+part '../motion_matching/trajectory.dart';
+part '../motion_matching/database.dart';
+part '../motion_matching/search.dart';
+part '../graph/nodes/motion_matching.dart';
 
 const String _lifecycleStage = 'lifecycle';
 const String _graphStage = 'graph';
@@ -384,6 +390,27 @@ final class AnimationInstance {
   MotionProposal? _pending;
   List<double>? _actor;
   RootMotionDelta lastMotion = const RootMotionDelta();
+
+  /// Work performed by the last graph evaluation. A joint is counted once per
+  /// sample, even when translation, rotation and scale are all authored.
+  int get sampledTracks => _r.sampledTracks;
+  int get sampledJoints => _r.sampledJoints;
+
+  /// Compiled liveness-recycled graph pool, excluding instance history.
+  int get poseBufferCount => _r.pool.length;
+
+  /// Optional per-actor quality policy. Null preserves normal evaluation.
+  CharacterQuality? get quality => _r.quality;
+  set quality(CharacterQuality? value) {
+    _idle('quality');
+    if (identical(value, quality)) return;
+    value?._bind(this);
+    quality?._owner = null;
+    _r.quality = value;
+  }
+
+  /// Inspection is opt-in. No recorder is attached at construction.
+  AnimationDebugger? get debugger => _r.recorder;
   int get activeActions => _r.actions.active.length;
   ActionHandle? action(int id) => _r.actions.live[id];
   List<MotionEvent> get events => _lastEvents;
@@ -470,7 +497,7 @@ final class AnimationInstance {
     }
   }
 
-  void _deliver({bool reverse = false}) {
+  void _deliver({bool reverse = false, bool capture = false}) {
     _lastEvents = _r.events.flush(
       id,
       _stepCount,
@@ -480,6 +507,7 @@ final class AnimationInstance {
       boneIndex: _r.boneIndex,
       reverse: reverse,
     );
+    if (capture) debugger?._finish();
     _dispatch = true;
     try {
       for (final e in _lastEvents) {
@@ -518,6 +546,8 @@ final class AnimationInstance {
     _num(distance, 'distance');
     final p = _graph._plan;
     p.library?.publishPending();
+    quality?._begin();
+    debugger?._begin(dt, distance);
     final saved =
         predictive ||
             (p.library != null &&
@@ -528,6 +558,8 @@ final class AnimationInstance {
       _r.run(dt, distance, _candidate);
       return _pending = MotionProposal._(dt, distance, _r.proposal, saved);
     } on _Pending {
+      quality?.teleport();
+      debugger?._miss();
       _r.load(saved!, rollback: true);
       return null;
     } catch (error) {
@@ -555,6 +587,7 @@ final class AnimationInstance {
           proposal.distance != actual.horizontal &&
           _graph._plan.groups.values.any((g) => g['distance'] == true)) {
         _r.load(proposal._saved!, rollback: true);
+        debugger?._retry();
         _r.run(proposal.dt, actual.horizontal, _candidate);
       }
       if (suppressAuthoredEvents) {
@@ -562,6 +595,7 @@ final class AnimationInstance {
         _r.events.windows.removeWhere((_, e) => e['clip'] != null);
         _r.contacts.clear();
       }
+      debugger?._beforeHost(_candidate, suppressAuthoredEvents);
       correct?.call(_candidate);
       _previous.copyFrom(_stepCount == 0 ? _candidate : _pose);
       _pose.copyFrom(_candidate);
@@ -575,7 +609,8 @@ final class AnimationInstance {
     } finally {
       _pending = null;
     }
-    _deliver();
+    quality?._finish();
+    _deliver(capture: true);
   }
 
   void step(
@@ -685,6 +720,7 @@ final class AnimationInstance {
     }
     final next = _Runtime(graph._plan);
     try {
+      next.matchers.addAll(_r.matchers);
       next.load(d['runtime']);
       next.pinRestored();
       final pose = _unpack(graph.skeleton, d['pose']),
@@ -708,8 +744,12 @@ final class AnimationInstance {
       );
       if (compatible) _closeWindows('replacement');
       _r.dispose();
+      next.recorder = debugger;
+      next.quality = quality;
       _r = next;
       _graph = graph;
+      quality?._bind(this);
+      debugger?.clear();
       _pose.copyFrom(pose);
       _previous.copyFrom(previous);
       _lastEvents = const [];
@@ -762,6 +802,8 @@ final class AnimationInstance {
       ], message: 'Invalid seek time $seconds');
     }
     _idle('seek');
+    quality?.teleport();
+    debugger?.clear();
     final p = _graph._plan;
     final delta = seconds - _elapsedSeconds;
     _r.events.queue.clear();
@@ -820,7 +862,13 @@ final class AnimationInstance {
       s.ext?.reset();
     }
     _r.dispose();
-    _r = _Runtime(_graph._plan);
+    final q = quality, d = debugger;
+    _r = _Runtime(_graph._plan)
+      ..matchers.addAll(_r.matchers)
+      ..quality = q
+      ..recorder = d;
+    q?._bind(this);
+    d?.clear();
     _previous.resetToReference();
     _backlog = 0;
     _lastEvents = const [];
@@ -868,6 +916,8 @@ final class AnimationInstance {
       _binding = null;
       return false;
     }
+    final q = quality;
+    if (q != null) return q._commit(current, alpha);
     if (alpha == 1) {
       current.commitPose(_pose);
     } else {
@@ -891,6 +941,9 @@ final class AnimationInstance {
     if (_disposed) return;
     final current = _binding;
     _binding = null;
+    debugger?.dispose();
+    quality?._owner = null;
+    _r.quality = null;
     _disposed = true;
     _r.dispose();
     for (final key in _r.events.windows.keys.toList()) {

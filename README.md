@@ -1,24 +1,55 @@
 # scene_locomotion
 
-A Flutter Scene animation package with a four-clip character mixer and a
-separate [motion import pipeline](doc/import.md) for GLB, glTF, BVH and FBX.
-The [library API](doc/api.md#opening-an-imported-character) loads named clips
-on demand and binds a sampled pose to a model. The [pose graph API](doc/formats/graph.md) adds typed inputs, state
-machines, blend spaces, layered actions, fixed steps and checkpoints.
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-315478)](pubspec.yaml)
+[![Manual verification](https://github.com/redesign3d/scene_locomotion/actions/workflows/verify.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/redesign3d/scene_locomotion/actions/workflows/verify.yml)
 
-[Character movement and world interaction](doc/world.md) covers retargeting,
-collision, terrain contacts, stride and interaction warps, physical animation
-and recovery. [P1 verification](docs/verification/P1.md) records the current
-coverage. The verification workflow is manual only.
+Build animated characters and props for Flutter Scene with skeletal animation
+graphs, motion matching, layered actions, collision-aware movement and foot IK.
+Use the four-clip mixer for a simple character or compose a custom graph.
 
-## Motion workshop
+**Development preview** · [Release status](docs/verification/release.md) ·
+[Performance](docs/performance.md) · [API](doc/api.md)
 
-The [interactive example](example/lib/main.dart) reads a serialized graph
-and uses the articulated test model authored in this repository. Its
-synthetic keyframe tracks are independent of any external capture library.
-Follow the [example instructions](example/README.md) to switch between
-scripted and interactive playback or inspect an action at quarter speed.
-See the [verification record](docs/verification/P0.md) for gate status.
+## Run the workshop
+
+Use Flutter 3.50.4 on macOS with Xcode. The launcher creates a disposable
+host with Flutter GPU enabled and bundled character assets.
+
+```sh
+flutter pub get
+bash tool/verify_consumer.sh --demo
+```
+
+Start with **Guided run**. Select **Direction changes** and press **M** to
+compare search against authored blends. In **Free movement**, use WASD,
+Shift and Space. Drag to orbit. Press P to pause, period to step and V to
+inspect. Select **Blend lab** to experiment with the action layers.
+
+## Install from Git
+
+Access to the private repository is required. Pin a reviewed commit in
+place of main for reproducible builds. The package uses Flutter Scene ^0.25.0.
+
+```yaml
+dependencies:
+  scene_locomotion:
+    git:
+      url: https://github.com/redesign3d/scene_locomotion.git
+      ref: main
+```
+
+## Build your own controller
+
+1. [Import clips](doc/import.md) and [bind a character](doc/api.md#opening-an-imported-character).
+2. Start with [runnable Dart recipes](example/lib/recipes.dart) for playback,
+   a prop state machine, a tail or layered motion matching. See the
+   [graph format](doc/formats/graph.md) for serialization.
+3. [Bake a pose database](doc/formats/pose_database.md) for trajectory search.
+   Keep the authored gait as fallback.
+4. Connect [movement and contacts](doc/world.md). The [example session](example/lib/scenarios/session.dart)
+   shows per-character quality, history and debugging.
+5. Run `flutter test test/consumer/recipes_test.dart` to check the recipes.
+   Hosted verification is manual only.
 
 ## Four-clip character mixer
 
@@ -54,12 +85,8 @@ final mixer = LocomotionMixer(
 3. Use `planted(left: true)` and `planted(left: false)` to gate foot IK or
    effects. Call `reset()` and `apply()` on respawn.
 
-See [the demo controller](https://github.com/redesign3d/scene_lightveil/blob/main/example/lib/player_character.dart) for a
-complete integration. The mixer has no Lightveil dependency.
+To migrate gradually, register the same takes in a library and build the
+graph alongside the mixer. Transfer pose ownership to the graph once the
+new controller drives the character. Keep proprietary motion files local.
 
-## Development plan
-
-The [implementation backlog](implementation-backlog.md) tracks the graph
-runtime, gameplay layers, controllers and motion matching. See the
-[runtime and import review](docs/verification/epics-a-b-review.md) for
-which results have evidence and which still need verification.
+[Implementation backlog](implementation-backlog.md) · [Verification workflow](.github/workflows/verify.yml)

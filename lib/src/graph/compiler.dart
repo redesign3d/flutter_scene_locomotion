@@ -127,14 +127,16 @@ class _Plan {
     count = ends.length;
     // Include the four presentation poses, composition scratch, and worst-case
     // retained history. Each PoseBuffer also owns its decomposition scratch.
+    // Charge one extra full pose per history node for the three compact
+    // transaction copies (3 * 81 bytes/joint, no decomposition scratch).
     final history = order.fold<int>(
       0,
       (sum, n) =>
           sum +
-          (n.machine != null
-              ? 6
+          (n.machine != null || n.type == 'motionMatch'
+              ? 7
               : n.type == 'slot'
-              ? 3
+              ? 4
               : 0),
     );
     if ((count + 8 + history) * (rig.jointCount * 384 + 640) + extensionBytes >
@@ -214,6 +216,8 @@ class _Plan {
     final d = s.data, k = s.id;
     Iterable<String> names(dynamic a) => _list(a, k).map((v) => _id(v, k));
     switch (s.type) {
+      case 'motionMatch':
+        yield _id(d['fallback'], k);
       case 'clip':
         break;
       case 'blend':
@@ -251,6 +255,34 @@ class _Plan {
     }
     void fields(String s) => _fields(d, s, k);
     switch (n.type) {
+      case 'motionMatch':
+        fields(
+          'fallback interval horizon hold threshold cooldown reward inertia tags exclude subsets root weights',
+        );
+        for (final name in [
+          'interval',
+          'horizon',
+          'hold',
+          'threshold',
+          'cooldown',
+          'reward',
+          'inertia',
+        ]) {
+          _positive(d[name], k, zero: name != 'interval' && name != 'horizon');
+        }
+        for (final key in ['tags', 'exclude', 'subsets']) {
+          if (d[key] != null) {
+            for (final v in _list(d[key], k)) {
+              _id(v, k);
+            }
+          }
+        }
+        for (final e in _map(d['weights'], k).entries) {
+          if (!FeatureSchema.groups.contains(e.key)) {
+            _bad(k, 'unknown cost term');
+          }
+          _positive(e.value, k, zero: true);
+        }
       case 'clip':
         fields(
           'clip start end phase mode rate inactive sync stride events threshold root',

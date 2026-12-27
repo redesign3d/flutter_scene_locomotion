@@ -226,6 +226,11 @@ final class ClipSampler {
   ClipSampler(this.clip, {SkeletonDefinition? skeleton})
     : _cursors = Int32List(clip.tracks.length) {
     validateMotionClip(clip, skeleton: skeleton);
+    int prior = -1;
+    for (final t in clip.tracks) {
+      if (prior != t.jointIndex) _jointTotal++;
+      prior = t.jointIndex;
+    }
     _invalidateCursors();
   }
 
@@ -234,6 +239,11 @@ final class ClipSampler {
 
   final MotionClip clip;
   final Int32List _cursors;
+  int _jointTotal = 0, _sampledTracks = 0, _sampledJoints = 0;
+
+  /// Distinct authored joints and channels evaluated by the latest pose sample.
+  int get sampledJoints => _sampledJoints;
+  int get sampledTracks => _sampledTracks;
   final Float64List _q0 = Float64List(4);
   final Float64List _q1 = Float64List(4);
   final Float64List _hermite = Float64List(4);
@@ -392,10 +402,34 @@ final class ClipSampler {
   /// Times inside `[0, duration]` are sampled directly (exact endpoints
   /// included); other finite times wrap modulo `duration`. Sequential calls
   /// advance the cached per-track cursor; discontinuous jumps binary search.
-  void sampleAt(PoseBuffer output, double localTime) {
+  ///
+  /// With [enabledJoints], update only nonzero joint indices in a previous
+  /// sample of the same clip. The other channels and authored bits are held.
+  void sampleAt(
+    PoseBuffer output,
+    double localTime, {
+    Uint8List? enabledJoints,
+  }) {
     _requireFinite(localTime, 'localTime', 'sampler.invalid_time');
     _checkOutput(output);
-    _samplePose(output, _resolveSampleTime(localTime));
+    final time = _resolveSampleTime(localTime);
+    if (enabledJoints == null) {
+      _samplePose(output, time);
+      return;
+    }
+    if (enabledJoints.length != output.jointCount) {
+      throw ArgumentError('Expected a flag per joint');
+    }
+    _sampledTracks = _sampledJoints = 0;
+    int prior = -1;
+    for (int i = 0; i < clip.tracks.length; i++) {
+      final track = clip.tracks[i];
+      if (enabledJoints[track.jointIndex] == 0) continue;
+      _sampleTrack(track, i, output, time);
+      _sampledTracks++;
+      if (prior != track.jointIndex) _sampledJoints++;
+      prior = track.jointIndex;
+    }
   }
 
   /// Samples one [track] channel into [output] at [localTime] without changing
@@ -548,6 +582,8 @@ final class ClipSampler {
   }
 
   void _samplePose(PoseBuffer output, double time) {
+    _sampledTracks = clip.tracks.length;
+    _sampledJoints = _jointTotal;
     output.resetToReference();
     final tracks = clip.tracks;
     for (var i = 0; i < tracks.length; i++) {

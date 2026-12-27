@@ -725,6 +725,36 @@ final class SkeletonDefinition {
 
   int get jointCount => joints.length;
 
+  // One lazy, read-only copy of the canonical values shared by every pose
+  // on this rig. No per-joint Iterable copies in the sampler's reset path.
+  late final _restTranslations = Float64List.fromList([
+    for (final joint in joints) ...joint.restTranslation,
+  ]);
+  late final _restRotations = Float64List.fromList([
+    for (final joint in joints) ...joint.restRotation,
+  ]);
+  late final _restScales = Float64List.fromList([
+    for (final joint in joints) ...joint.restScale,
+  ]);
+
+  /// Copies local reference transforms in runtime order. The three
+  /// destinations require at least 3N, 4N and 3N elements respectively.
+  /// The packed reference costs 80 bytes per joint once per skeleton.
+  void copyRestInto(
+    Float64List translations,
+    Float64List rotations,
+    Float64List scales,
+  ) {
+    if (translations.length < 3 * jointCount ||
+        rotations.length < 4 * jointCount ||
+        scales.length < 3 * jointCount) {
+      throw ArgumentError('short rest pose destination');
+    }
+    translations.setRange(0, 3 * jointCount, _restTranslations);
+    rotations.setRange(0, 4 * jointCount, _restRotations);
+    scales.setRange(0, 3 * jointCount, _restScales);
+  }
+
   int? indexOfId(String id) => _idIndex[id];
 
   int? indexOfPath(String path) => _pathIndex[path];
