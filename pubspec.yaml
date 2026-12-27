@@ -1,7 +1,7 @@
 name: scene_locomotion
 description: Skeletal animation graphs, motion matching, character movement and inverse kinematics for Flutter Scene.
 repository: https://github.com/redesign3d/scene_locomotion
-version: 0.1.0
+version: 0.0.0
 publish_to: none
 environment:
   sdk: '>=3.10.0 <4.0.0'
