@@ -97,6 +97,37 @@ AnimationGraph _decodeGraph(GraphData json, GraphRegistry registry) {
   );
 }
 
+// An instance has at most one unresolved proposal. Preserve the mutable
+// history in reusable typed storage for its lifetime, without flattening
+// every joint twice into the public JSON checkpoint format each tick.
+final class _RollbackPose {
+  _RollbackPose(int count)
+    : translations = Float64List(3 * count),
+      rotations = Float64List(4 * count),
+      scales = Float64List(3 * count),
+      channels = Uint8List(count);
+
+  final Float64List translations, rotations, scales;
+  final Uint8List channels;
+
+  _RollbackPose capture(PoseBuffer value) {
+    translations.setAll(0, value.translations);
+    rotations.setAll(0, value.rotations);
+    scales.setAll(0, value.scales);
+    channels.setAll(0, value.authoredChannels);
+    return this;
+  }
+
+  PoseBuffer restore(SkeletonDefinition rig, PoseBuffer? reuse) {
+    final result = reuse ?? PoseBuffer(rig);
+    result.translations.setAll(0, translations);
+    result.rotations.setAll(0, rotations);
+    result.scales.setAll(0, scales);
+    result.authoredChannels.setAll(0, channels);
+    return result;
+  }
+}
+
 extension _RuntimeSave on _Runtime {
   // Local rollback also preserves the identity of issued handles. Serialized
   // checkpoints never include object references.
@@ -112,22 +143,37 @@ extension _RuntimeSave on _Runtime {
           'events': events.windows,
           'watermark': events.watermark,
           'crossed': {for (final e in crossed.entries) e.key: e.value.toList()},
-          'states': {for (final n in p.order) n.id: _stateSave(n)},
+          'states': {for (final n in p.order) n.id: _stateSave(n, transaction)},
         })
         as GraphData),
   };
-  GraphData _stateSave(_Node n) {
+  GraphData _stateSave(_Node n, bool transaction) {
     final s = state(n);
     return {
       'type': n.type,
-      'data': s.data,
+      // Keep ring contents out of the hot rollback and trace paths.
+      // Host observation is read-only during graph evaluation.
+      'data': !transaction && s.trajectory != null
+          ? {...s.data, 'recordedHistory': s.trajectory!.save()}
+          : s.data,
       'links': s.links,
       'interval': s.interval,
       'weight': weights[n.i],
       if (s.ext != null) 'ext': s.ext!.save(),
-      if (s.last != null) 'last': _pack(s.last!),
-      if (s.previous != null) 'previous': _pack(s.previous!),
-      if (s.held != null) 'held': _pack(s.held!),
+      if (s.last != null)
+        'last': transaction
+            ? (s.savedLast ??= _RollbackPose(p.rig.jointCount)).capture(s.last!)
+            : _pack(s.last!),
+      if (s.previous != null)
+        'previous': transaction
+            ? (s.savedPrevious ??= _RollbackPose(
+                p.rig.jointCount,
+              )).capture(s.previous!)
+            : _pack(s.previous!),
+      if (s.held != null)
+        'held': transaction
+            ? (s.savedHeld ??= _RollbackPose(p.rig.jointCount)).capture(s.held!)
+            : _pack(s.held!),
       if (s.decay != null) 'decay': s.decay!.save(),
     };
   }
@@ -191,6 +237,15 @@ extension _RuntimeSave on _Runtime {
       if (n.type != a['type']) _bad(n.id, 'incompatible node');
       s.data = _map(a['data'], n.id);
       s.links = Map<String, double>.from(a['links']);
+      if (n.type == 'motionMatch' && s.data['database'] != null) {
+        final db = matchers[n.id]?.database;
+        if (db == null ||
+            s.data['database'] != db.fingerprint ||
+            s.data['playing'] != null &&
+                db._byId[s.data['playing']]?[s.data['flip']] == null) {
+          _bad(n.id, 'incompatible database');
+        }
+      }
       if (!rollback) {
         _fields(
           a,
@@ -243,21 +298,35 @@ extension _RuntimeSave on _Runtime {
       if (n.type == 'clip' && s.data['clock'] != null) {
         _num(s.data['clock'], n.id);
       }
-      PoseBuffer? read(String key) =>
-          a[key] == null ? null : _unpack(p.rig, a[key]);
-      s.last = read('last');
-      s.previous = read('previous');
-      s.held = read('held');
+      PoseBuffer? read(String key, PoseBuffer? reuse) {
+        final value = a[key];
+        if (value == null) return null;
+        if (rollback && value is _RollbackPose) {
+          return value.restore(p.rig, reuse);
+        }
+        return _unpack(p.rig, value);
+      }
+
+      s.last = read('last', s.last);
+      s.previous = read('previous', s.previous);
+      s.held = read('held', s.held);
       s.ext?.restore(a['ext']);
       s.decay = null;
       if (a['decay'] != null) {
         final d = a['decay'];
-        final decay = n.machine!.decay(
-          n.machine!.edges[s.data['edge']]!,
-          _unpack(p.rig, d['source']),
-          d['previous'] == null ? null : _unpack(p.rig, d['previous']),
-          d['interval'],
-        );
+        final decay = n.type == 'motionMatch'
+            ? InertialDecay(
+                _unpack(p.rig, d['source']),
+                d['previous'] == null ? null : _unpack(p.rig, d['previous']),
+                d['interval'],
+                _num(n.d['inertia'], n.id),
+              )
+            : n.machine!.decay(
+                n.machine!.edges[s.data['edge']]!,
+                _unpack(p.rig, d['source']),
+                d['previous'] == null ? null : _unpack(p.rig, d['previous']),
+                d['interval'],
+              );
         decay._velocityReady = d['ready'];
         if (d['start'] != null) decay._start = _unpack(p.rig, d['start']);
         decay.velocity.setAll(0, List<double>.from(d['velocity']));
@@ -271,6 +340,9 @@ extension _RuntimeSave on _Runtime {
     for (final n in p.order) {
       if (weights[n.i] <= 0) continue;
       if (n.type == 'clip') take(n.d['clip']);
+      if (n.type == 'motionMatch' && state(n).data['playing'] != null) {
+        take(state(n).data['playing']);
+      }
       if (n.type == 'layers') {
         for (final l in n.d['layers']) {
           if (![null, 'rest', 'delta'].contains(l['reference'])) {

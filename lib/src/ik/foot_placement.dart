@@ -325,6 +325,7 @@ extension ContactDelivery on AnimationInstance {
       throw StateError('contacts require a motion proposal');
     }
     for (final f in feet) {
+      debugger?._anchor(f);
       if (!f.down) continue;
       _r.events.queue.add({
         'at': _r.now,

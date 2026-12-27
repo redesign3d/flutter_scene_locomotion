@@ -182,21 +182,25 @@ class _Machine {
         // edges require a better rank during the fade. Destination edges
         // remain independently interruptible.
         if (old != null && from == old.d['from'] && e.rank > old.rank) {
+          r.recorder?._guard(n.id, e.id, current, 'rank');
           continue;
         }
         if ((m['cool'][e.id] ?? -1) > r.now ||
             (leaf(d['to'], m) == current && d['self'] != true)) {
+          r.recorder?._guard(n.id, e.id, current, 'cooldownOrSelf');
           continue;
         }
         if (time + 1e-10 < (d['minTime'] ?? 0) ||
             (d['exit'] != null && phase + 1e-10 < d['exit']) ||
             (d['remaining'] != null &&
                 ctx.remaining > d['remaining'] + 1e-10)) {
+          r.recorder?._guard(n.id, e.id, current, 'time');
           continue;
         }
         final used = <int>{};
         final queued = (m['queue'][e.id] ?? -1) >= r.now;
         if (!queued && !e.guard(r.input, ctx, used)) {
+          r.recorder?._guard(n.id, e.id, current, 'false');
           continue;
         }
         if (old != null &&
@@ -204,11 +208,20 @@ class _Machine {
             (mode == 'locked' ||
                 (mode == 'source' && !outgoing) ||
                 (mode == 'destination' && !local))) {
+          r.recorder?._guard(n.id, e.id, current, 'locked', queued: queued);
           if (!queued && (d['queue'] ?? 0) > 0) {
             m['queue'][e.id] = r.now + d['queue'];
           }
           continue;
         }
+        r.recorder?._guard(
+          n.id,
+          e.id,
+          current,
+          'won',
+          queued: queued,
+          interrupted: old?.id,
+        );
         winner = e;
         tokens = used;
         break;

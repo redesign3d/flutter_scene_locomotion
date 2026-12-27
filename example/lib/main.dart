@@ -1,376 +1,779 @@
-import 'dart:convert';
 import 'dart:math';
-
-import 'package:material_ui/material_ui.dart' hide Animation, Clip;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_scene/scene.dart' as fs;
+import 'package:material_ui/material_ui.dart' hide Animation, Clip;
 import 'package:scene_locomotion/scene_locomotion.dart';
-import 'package:vector_math/vector_math.dart' show Vector3;
-import 'actor.dart';
-import 'input/character_input.dart';
+
+import 'debug/inspector.dart';
 import 'scenarios/gameplay.dart';
-import 'scenarios/actions.dart';
+import 'scenarios/session.dart';
+import 'scenarios/showcase.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   fs.FlutterScene.ensureInitialized();
-  final scene = fs.Scene();
-  await fs.Scene.initializeStaticResources();
-  final asset = await rootBundle.load('assets/actor.glb');
-  final root = await fs.Node.fromGlbBytes(
-    asset.buffer.asUint8List(asset.offsetInBytes, asset.lengthInBytes),
-  );
-  final rig = actorRig(
-    root,
-    List<String>.from(
-      jsonDecode(await rootBundle.loadString('assets/joints.json')),
-    ),
-  );
-  final graph = AnimationGraph.fromJson(
-    jsonDecode(await rootBundle.loadString('assets/graphs/workshop.json')),
-  );
-  final binding = FlutterSceneBinding.bind(
-    modelRoot: root,
-    skeleton: rig,
-    scene: scene,
-  );
-  scene.add(root);
-  final instance = graph
-      .compile(skeleton: rig, clips: workshopTakes(rig))
-      .createInstance(binding: binding);
   runApp(
     MaterialApp(
-      theme: ThemeData.dark(useMaterial3: true),
-      home: Studio(scene, Workshop(instance), root),
+      title: 'Motion workshop',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xff46d8c4),
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+      ),
+      home: const WorkshopHost(),
     ),
   );
 }
 
+class WorkshopHost extends StatefulWidget {
+  const WorkshopHost({super.key});
+  @override
+  State<WorkshopHost> createState() => _Host();
+}
+
+class _Host extends State<WorkshopHost> {
+  late Future<Showcase> pending;
+  Body selected = const bool.fromEnvironment('LOCAL_MOTION')
+      ? Body.private
+      : Body.standard;
+  double move = .08, turn = 1.2;
+  @override
+  void initState() {
+    super.initState();
+    pending = load();
+  }
+
+  Future<Showcase> load() async {
+    await fs.Scene.initializeStaticResources();
+    return Showcase.load(body: selected, move: move, turn: turn);
+  }
+
+  void reload(Body body, double start, double rotation) {
+    setState(() {
+      selected = body;
+      move = start;
+      turn = rotation;
+      pending = load();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Showcase>(
+    future: pending,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+      if (snapshot.hasError) {
+        return Scaffold(
+          body: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Could not load ${selected.label}',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    selected == Body.private
+                        ? 'Generate the local walking bundle first. Run bash tool/verify_consumer.sh --demo-local from the checkout.'
+                        : 'Check the actor and graph files in assets, enable Flutter GPU and restart.',
+                  ),
+                  const SizedBox(height: 12),
+                  SelectableText(snapshot.error.toString()),
+                  FilledButton(
+                    onPressed: () => reload(Body.standard, .08, 1.2),
+                    child: const Text('Use bundled rig'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      }
+      return Studio(
+        snapshot.requireData,
+        reload,
+        move,
+        turn,
+        key: ObjectKey(snapshot.requireData),
+      );
+    },
+  );
+}
+
 class Studio extends StatefulWidget {
-  const Studio(this.scene, this.workshop, this.model, {super.key});
-  final fs.Node model;
-  final fs.Scene scene;
-  final Workshop workshop;
+  const Studio(this.show, this.reload, this.move, this.turn, {super.key});
+  final Showcase show;
+  final void Function(Body, double, double) reload;
+  final double move, turn;
   @override
   State<Studio> createState() => _StudioState();
 }
 
 class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
+  late final s = Session(widget.show);
   late final Ticker ticker;
-  final devices = CharacterDevices();
   final focus = FocusNode();
-  late final arena = Playground(w.instance, practiceWorld());
-  bool playing = false;
-  void changeMode(bool next) {
-    devices.reset();
-    checkpoint = null;
-    arena.teleport(const Placement());
-    playing = next;
-    if (playing) focus.requestFocus();
-    final r = widget.model.rotation..setValues(0, 0, 0, 1);
-    widget.model.rotation = r;
-    widget.model.position = Vector3.zero();
-    w.movement.restore(MovementInputs().checkpoint());
-    w.action = null;
+  late double move = widget.move, turn = widget.turn;
+  final layers = {
+    OverlayLayer.skeleton,
+    OverlayLayer.contacts,
+    OverlayLayer.trajectory,
+  };
+  bool paused = false;
+  bool breakOnEvent = false, breakOnTransition = false;
+  int? scrub;
+  double rate = 1, carry = 0;
+  Duration? previous;
+  Placement actor = const Placement();
+  GraphData? saved;
+  String? failure;
+  InspectionFrame? get frame {
+    final d = s.player.debugger;
+    if (d == null || d.length == 0) return null;
+    return d[min(scrub ?? d.length - 1, d.length - 1)];
   }
 
-  Duration? previous;
-  double speed = 1.5, heading = 0, aim = 0, pitch = 0, carry = 0;
-  bool scripted = true, slow = false, crouch = false, paused = false;
-  Map<String, dynamic>? checkpoint;
-  int jumpTicks = -1;
-  late ({
-    bool scripted,
-    bool crouch,
-    double speed,
-    double heading,
-    double aim,
-    double pitch,
-    int jumpTicks,
-    double carry,
-  })
-  saved;
-  Workshop get w => widget.workshop;
-  final camera = fs.PerspectiveCamera(
-    fovRadiansY: .72,
-    position: Vector3(3.1, 1.35, .8),
-    target: Vector3(1.5, 1.04, -2),
-  );
   @override
   void initState() {
     super.initState();
     ticker = createTicker((now) {
-      final dt = (now - (previous ?? now)).inMicroseconds / 1e6;
+      final dt = min(.25, (now - (previous ?? now)).inMicroseconds / 1e6);
       previous = now;
       if (paused) return;
-      carry += dt * (slow ? 0.25 : 1);
-      for (int i = 0; i < 32 && carry >= 1 / 120; i++) {
-        if (playing) {
-          arena.advance(devices.read());
-          final q = arena.actor.rotation;
-          // The fixture includes a translated, scaled 30-degree model pivot.
-          final pivot = const V3(1.5, .25, -2);
-          final offset =
-              pivot - q.rotate(pivot) + V3.up * (arena.actor.position.y * .75);
-          widget.model.position = Vector3(offset.x, offset.y, offset.z);
-          final r = widget.model.rotation..setValues(q.x, q.y, q.z, q.w);
-          widget.model.rotation = r;
-        } else if (scripted) {
-          w.script(w.instance.stepCount % 1200);
-        } else {
-          final airborne = jumpTicks >= 28 && jumpTicks < 116;
-          w.step(
-            speed,
-            heading,
-            aim: aim,
-            pitch: pitch,
-            crouch: crouch,
-            jump: jumpTicks == 0,
-            grounded: !airborne,
-            vertical: airborne ? 3.6 - (jumpTicks - 28) * 9.81 / 120 : 0,
-          );
-          if (jumpTicks >= 0 && ++jumpTicks >= 120) jumpTicks = -1;
+      carry += dt * rate;
+      try {
+        while (carry >= Playground.dt) {
+          s.step();
+          carry -= Playground.dt;
+          if ((breakOnEvent && s.player.events.isNotEmpty) ||
+              (breakOnTransition &&
+                  s.player.events.any((e) => e.kind == 'enter'))) {
+            paused = true;
+            break;
+          }
         }
-        carry -= 1 / 120;
+        draw(dt);
+      } catch (e) {
+        setState(() {
+          failure = e.toString();
+          paused = true;
+        });
       }
-      w.instance.apply();
-      setState(() {});
     })..start();
+  }
+
+  void draw([double dt = 0]) {
+    final f = frame;
+    actor = s.present(dt, frame: scrub != null || s.source ? f : null);
+    f?.copyPose(s.inspectionPose, source: s.source);
+    setState(() {});
+  }
+
+  void update(VoidCallback command) {
+    command();
+    draw();
+  }
+
+  void select(Course course) {
+    paused = false;
+    breakOnEvent = breakOnTransition = false;
+    scrub = null;
+    carry = 0;
+    rate = 1;
+    saved = null;
+    failure = null;
+    s.reset(course);
+    if (!s.lab) focus.requestFocus();
+  }
+
+  void singleStep() {
+    paused = true;
+    carry = 0;
+    scrub = null;
+    s.step();
+    draw();
   }
 
   @override
   void dispose() {
     ticker.dispose();
     focus.dispose();
-    w.detach();
-    arena.dispose();
-    widget.scene.dispose();
+    s.dispose();
     super.dispose();
   }
 
+  Widget title(String text) => Padding(
+    padding: const EdgeInsets.only(top: 16, bottom: 8),
+    child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+  );
+  Widget button(String text, VoidCallback? onTap) => TextButton(
+    onPressed: onTap == null ? null : () => update(onTap),
+    child: Text(text),
+  );
+  Widget toggle(String label, bool value, ValueChanged<bool> change) =>
+      FilterChip(
+        label: Text(label),
+        selected: value,
+        onSelected: (v) => update(() => change(v)),
+      );
   Widget slider(
-    String name,
-    double v,
-    double min,
-    double max,
-    ValueChanged<double> set,
+    String label,
+    double value,
+    double low,
+    double high,
+    ValueChanged<double> change,
   ) => Row(
     children: [
-      SizedBox(width: 78, child: Text(name)),
+      SizedBox(width: 90, child: Text(label)),
       Expanded(
         child: Slider(
-          value: v,
-          min: min,
-          max: max,
-          onChanged: (v) => setState(() {
-            scripted = false;
-            set(v);
-          }),
+          value: value,
+          min: low,
+          max: high,
+          onChanged: (n) => update(() => change(n)),
         ),
       ),
-      Text(v.toStringAsFixed(2)),
+      SizedBox(
+        width: 45,
+        child: Text(value.toStringAsFixed(2), textAlign: TextAlign.end),
+      ),
     ],
   );
-  @override
-  Widget build(BuildContext context) {
-    final h = w.action;
-    final controls = ListView(
-      padding: const EdgeInsets.all(18),
+  Widget hold(
+    IconData icon,
+    String name,
+    VoidCallback begin,
+    VoidCallback end,
+  ) => Semantics(
+    label: name,
+    button: true,
+    child: Listener(
+      onPointerDown: (_) {
+        focus.requestFocus();
+        begin();
+      },
+      onPointerUp: (_) => end(),
+      onPointerCancel: (_) => end(),
+      child: Container(
+        width: 50,
+        height: 42,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(9),
+          color: Colors.white12,
+        ),
+        child: Icon(icon),
+      ),
+    ),
+  );
+  Widget arrows() {
+    final d = s.devices;
+    Widget move(IconData icon, String name, V3 direction) =>
+        hold(icon, name, () => d.stick = direction, () => d.stick = V3.zero);
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 4,
+          children: [
+            hold(
+              Icons.rotate_left,
+              'Turn left',
+              () => d.turn = -2,
+              () => d.turn = 0,
+            ),
+            move(Icons.arrow_upward, 'Forward', V3.forward),
+            hold(
+              Icons.rotate_right,
+              'Turn right',
+              () => d.turn = 2,
+              () => d.turn = 0,
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 4,
+          children: [
+            move(Icons.arrow_back, 'Left', -V3.right),
+            move(Icons.arrow_downward, 'Backward', -V3.forward),
+            move(Icons.arrow_forward, 'Right', V3.right),
+            hold(
+              Icons.vertical_align_top,
+              'Jump',
+              () => d.jump = true,
+              () => d.jump = false,
+            ),
+          ],
+        ),
+        Wrap(
+          spacing: 4,
+          children: [
+            toggle('Sprint', d.sprint, (v) => d.sprint = v),
+            toggle('Strafe', d.strafe, (v) => d.strafe = v),
+            toggle('Crouch', d.crouched, (v) => d.crouched = v),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget blend() {
+    return Column(
+      children: [
+        toggle('Scripted sequence', s.autoBlend, (v) => s.autoBlend = v),
+        slider('Speed', s.speed, 0, 8, (v) {
+          s.autoBlend = false;
+          s.speed = v;
+        }),
+        slider('Heading', s.heading, -pi, pi, (v) {
+          s.autoBlend = false;
+          s.heading = v;
+        }),
+        Wrap(
+          spacing: 4,
+          children: [
+            toggle('Crouch', s.crouched, (v) {
+              s.autoBlend = false;
+              s.crouched = v;
+            }),
+            button(
+              'Jump',
+              s.jumpTicks >= 0
+                  ? null
+                  : () {
+                      s.autoBlend = false;
+                      s.jumpTicks = 0;
+                    },
+            ),
+            button('Save', () {
+              saved = {
+                'workshop': s.workshop.checkpoint(),
+                'step': s.tick,
+                'auto': s.autoBlend,
+                'jump': s.jumpTicks,
+                'speed': s.speed,
+                'heading': s.heading,
+                'aim': s.aim,
+                'pitch': s.pitch,
+                'crouch': s.crouched,
+                'carry': carry,
+              };
+            }),
+            button(
+              'Restore',
+              saved == null
+                  ? null
+                  : () {
+                      final c = saved!;
+                      scrub = null;
+                      s.workshop.restore(c['workshop']);
+                      s.tick = c['step'];
+                      s.autoBlend = c['auto'];
+                      s.jumpTicks = c['jump'];
+                      s.speed = c['speed'];
+                      s.heading = c['heading'];
+                      s.aim = c['aim'];
+                      s.pitch = c['pitch'];
+                      s.crouched = c['crouch'];
+                      carry = c['carry'];
+                      s.cut = true;
+                    },
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget controls() {
+    final w = s.workshop, a = s.arena, h = w.action;
+    final q = s.player.quality;
+    final match = s.player.matchStatus('search');
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(19, 18, 19, 32),
       children: [
         Text(
           'Motion workshop',
           style: Theme.of(context).textTheme.headlineSmall,
         ),
-        SwitchListTile(
-          title: const Text('Character controls'),
-          value: playing,
-          onChanged: (v) => setState(() => changeMode(v)),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final course in Course.values)
+              ChoiceChip(
+                label: Text(course.title),
+                selected: course == s.course,
+                onSelected: (_) => update(() => select(course)),
+              ),
+          ],
         ),
-        if (playing) ...[
-          const Text(
-            'Drag the view to turn. Move with WASD, hold Shift to sprint or Q to strafe. Space jumps and C toggles crouch.',
-          ),
+        if (failure != null)
           Text(
-            '${arena.physics.mode.name}   ${arena.motor.velocity.flat.length.toStringAsFixed(2)} m/s   ${arena.effects.marks.length} footfalls',
+            failure!,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 4,
+          runSpacing: 4,
+          children: [
+            FilledButton.tonal(
+              onPressed: () => update(() {
+                paused = !paused;
+                scrub = null;
+              }),
+              child: Text(paused ? 'Resume' : 'Pause'),
+            ),
+            TextButton(onPressed: singleStep, child: const Text('Step')),
+            button('Reset', () => select(s.course)),
+            for (final n in [.25, .5, 1.0])
+              ChoiceChip(
+                label: Text(
+                  '${n == 1
+                      ? '1'
+                      : n == .5
+                      ? '½'
+                      : '¼'}×',
+                ),
+                selected: n == rate,
+                onSelected: (_) => update(() => rate = n),
+              ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        if (s.course == Course.clips) ...[
+          title('Motion library'),
+          DropdownButton<String>(
+            value: s.clip,
+            isExpanded: true,
+            items: [
+              for (final clip in widget.show.clips)
+                DropdownMenuItem(
+                  value: clip.id,
+                  child: Text(
+                    '${clip.id}  ·  ${clip.duration.toStringAsFixed(2)} s',
+                  ),
+                ),
+            ],
+            onChanged: (v) => update(() => s.clip = v!),
+          ),
+        ] else if (s.lab)
+          blend()
+        else ...[
+          if (s.course == Course.tour)
+            const Text(
+              'A 13-second loop with a jump, wall collision, layers, moving support, interaction, fall and recovery.',
+            )
+          else if (s.course == Course.changes)
+            const Text(
+              'Replay a start, S-turn, strafe, 90° turn, reversals and braking. Toggle motion matching to compare the same inputs.',
+            )
+          else ...[
+            const Text(
+              'Drag to orbit. WASD to move, Shift to sprint, Q to strafe, Space to jump, C to crouch and Z/E to turn.',
+            ),
+            const SizedBox(height: 8),
+            arrows(),
+          ],
+          title('Locomotion'),
           Wrap(
+            spacing: 5,
             children: [
-              TextButton(
-                onPressed: arena.free
-                    ? () {
-                        arena.fall(const V3(0, 0, 5));
-                        focus.requestFocus();
-                      }
-                    : null,
-                child: const Text('Fall'),
-              ),
-              TextButton(
-                onPressed: arena.physics.mode == PhysicalMode.resting
-                    ? () {
-                        arena.physics.beginRecovery(
-                          arena.world,
-                          arena.actor,
-                          arena.motor.hull(false),
-                        );
-                        focus.requestFocus();
-                      }
-                    : null,
-                child: const Text('Get up'),
-              ),
-              TextButton(
-                onPressed: () => changeMode(true),
-                child: const Text('Respawn'),
-              ),
+              toggle('Motion matching', s.useSearch, (v) => s.useSearch = v),
+              toggle('Foot IK', a.ikEnabled, (v) {
+                a.feet.reset();
+                a.ikEnabled = v;
+              }),
+              toggle('Stride', a.strideEnabled, (v) {
+                a.stride.reset();
+                a.strideEnabled = v;
+              }),
             ],
           ),
-        ] else ...[
-          SwitchListTile(
-            title: const Text('Scripted sequence'),
-            value: scripted,
-            onChanged: (v) => setState(() => scripted = v),
-          ),
-          slider('Speed', speed, 0, 8, (v) => speed = v),
-          slider('Heading', heading, -pi, pi, (v) => heading = v),
-          slider('Aim yaw', aim, -1, 1, (v) => aim = v),
-          slider('Aim pitch', pitch, -.7, .7, (v) => pitch = v),
+          if (s.useSearch)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                "${match['clip'] ?? 'Authored'}  ·  ${match['reason'] ?? 'Waiting for motion'}  ·  ${match['switches'] ?? 0} ${match['switches'] == 1 ? 'switch' : 'switches'}",
+              ),
+            ),
+          if (s.useSearch && match['candidates'] != null)
+            ExpansionTile(
+              title: const Text('Candidate costs'),
+              children: [
+                for (final candidate in match['candidates'])
+                  ListTile(
+                    dense: true,
+                    title: Text(
+                      "${candidate['clip']}  ·  ${candidate['time'].toStringAsFixed(2)} s",
+                    ),
+                    trailing: Text(candidate['cost'].toStringAsFixed(2)),
+                    subtitle: Text(
+                      [
+                        for (final term in (candidate['terms'] as Map).entries)
+                          if (term.value.abs() >= .01)
+                            '${term.key} ${term.value.toStringAsFixed(2)}',
+                      ].join('  ·  '),
+                    ),
+                  ),
+              ],
+            ),
+          if (s.course != Course.tour) ...[
+            Wrap(
+              spacing: 4,
+              children: [
+                button('Fall', a.free ? s.fall : null),
+                button(
+                  'Get up',
+                  a.physics.mode == PhysicalMode.resting ? s.recover : null,
+                ),
+                button('Reach switch', a.free ? s.reach : null),
+              ],
+            ),
+            toggle(
+              'Warp owns horizontal root and yaw',
+              a.warpOwnsRoot,
+              (v) => a.warpOwnsRoot = v,
+            ),
+            slider('Target (m)', s.warpDistance, .38, 1.3, (v) {
+              s.warpDistance = v;
+              s.socket = s.target;
+            }),
+          ],
+        ],
+        if (s.course != Course.clips) ...[
+          title('Action slots'),
           Wrap(
-            spacing: 6,
+            spacing: 4,
             children: [
               for (final k in ['wave', 'carry', 'nod', 'hit', 'interact'])
-                FilledButton.tonal(onPressed: () => w.play(k), child: Text(k)),
-              TextButton(
-                onPressed: () => h?.cancel(),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: jumpTicks >= 0
-                    ? null
-                    : () => setState(() {
-                        scripted = false;
-                        jumpTicks = 0;
-                      }),
-                child: const Text('Jump'),
-              ),
-              TextButton(
-                onPressed: () => h?.release(),
-                child: const Text('Release'),
-              ),
-              TextButton(
-                onPressed: () => setState(() {
-                  crouch = !crouch;
-                  scripted = false;
-                }),
-                child: Text(crouch ? 'Stand' : 'Crouch'),
-              ),
-              TextButton(
-                onPressed: () => setState(() => slow = !slow),
-                child: Text(slow ? '1×' : '¼×'),
-              ),
-              TextButton(
-                onPressed: () => setState(() => paused = !paused),
-                child: Text(paused ? 'Resume' : 'Pause'),
-              ),
-              TextButton(
-                onPressed: () => setState(() {
-                  checkpoint = w.checkpoint();
-                  saved = (
-                    scripted: scripted,
-                    crouch: crouch,
-                    speed: speed,
-                    heading: heading,
-                    aim: aim,
-                    pitch: pitch,
-                    jumpTicks: jumpTicks,
-                    carry: carry,
-                  );
-                }),
-                child: const Text('Save'),
-              ),
-              TextButton(
-                onPressed: checkpoint == null
-                    ? null
-                    : () => setState(() {
-                        w.restore(checkpoint!);
-                        scripted = saved.scripted;
-                        crouch = saved.crouch;
-                        speed = saved.speed;
-                        heading = saved.heading;
-                        aim = saved.aim;
-                        pitch = saved.pitch;
-                        jumpTicks = saved.jumpTicks;
-                        carry = saved.carry;
-                        w.instance.apply();
-                      }),
-                child: const Text('Restore'),
-              ),
+                button(k, () => w.play(k)),
+              button('Cancel', h == null ? null : () => h.cancel()),
+              button('Release', h == null ? null : () => h.release()),
             ],
           ),
-        ],
-        const Divider(),
-        Text(
-          '${h?.name ?? "No action"}  ${h?.section ?? ""}  ${h?.status.name ?? ""}  ${((h?.weight ?? 0) * 100).round()}%',
-        ),
-        Text(
-          'Event  ${w.last}  ${w.location?.map((e) => e.toStringAsFixed(2)).join(", ") ?? ""}',
-        ),
-        Text(
-          'Prop activations  ${w.activations}',
-          style: TextStyle(
-            color: w.activations.isOdd ? Colors.amber : Colors.grey,
+          Text(
+            '${h?.name ?? 'No action'}  ${h?.section ?? ''}  ${h?.status.name ?? ''}',
           ),
+          slider('Aim yaw', s.aim, -1, 1, (v) {
+            s.autoBlend = false;
+            s.aim = v;
+          }),
+          slider('Aim pitch', s.pitch, -.7, .7, (v) {
+            s.autoBlend = false;
+            s.pitch = v;
+          }),
+        ],
+        title('View'),
+        Wrap(
+          children: [
+            for (final pair in [('Front', pi), ('Side', pi / 2), ('Rear', 0.0)])
+              button(pair.$1, () {
+                s.orbit.yaw = s.devices.yaw =
+                    a.actor.rotation.heading + pair.$2;
+              }),
+          ],
+        ),
+        slider('Distance', s.orbit.radius, 2, 24, (v) => s.orbit.radius = v),
+        toggle(
+          'Distance LOD',
+          q != null,
+          (v) => s.player.quality = v ? s.quality : null,
+        ),
+        if (q != null)
+          Text(
+            '${q.tier.name} · ${q.statistics['joints']} samples · ${q.commits} commits',
+          ),
+        title('Inspection'),
+        Wrap(
+          spacing: 5,
+          children: [
+            toggle('Record', s.recording, (v) {
+              scrub = null;
+              s.debug(v);
+            }),
+            toggle('Break on event', breakOnEvent, (v) => breakOnEvent = v),
+            toggle(
+              'Break on transition',
+              breakOnTransition,
+              (v) => breakOnTransition = v,
+            ),
+          ],
+        ),
+        if (s.recording)
+          Inspector(
+            s,
+            frame,
+            scrub,
+            (i) => update(() {
+              scrub = i;
+              paused = i != null;
+            }),
+            layers,
+            () => draw(),
+          ),
+        title('Profile and transitions'),
+        Wrap(
+          spacing: 4,
+          children: [
+            for (final body in Body.values)
+              ChoiceChip(
+                label: Text(body.label),
+                selected: body == widget.show.body,
+                onSelected: (_) => widget.reload(body, move, turn),
+              ),
+          ],
+        ),
+        slider('Move (m/s)', move, .01, 1, (v) => move = v),
+        slider('Turn (rad)', turn, .2, pi, (v) => turn = v),
+        OutlinedButton(
+          onPressed: () => widget.reload(widget.show.body, move, turn),
+          child: const Text('Rebuild graph and reset'),
         ),
       ],
     );
-    final view = Stack(
+  }
+
+  Widget viewport() {
+    final d = s.devices, a = s.arena, f = frame;
+    return Stack(
       fit: StackFit.expand,
       children: [
         Focus(
           focusNode: focus,
-          onFocusChange: devices.focus,
+          autofocus: true,
+          onFocusChange: d.focus,
           onKeyEvent: (_, event) {
-            if (!playing) return KeyEventResult.ignored;
-            devices.key(event);
+            if (event is KeyDownEvent) {
+              switch (event.logicalKey) {
+                case LogicalKeyboardKey.keyP:
+                  update(() {
+                    paused = !paused;
+                    scrub = null;
+                  });
+                  return KeyEventResult.handled;
+                case LogicalKeyboardKey.period:
+                  singleStep();
+                  return KeyEventResult.handled;
+                case LogicalKeyboardKey.keyR:
+                  update(() => select(s.course));
+                  return KeyEventResult.handled;
+                case LogicalKeyboardKey.keyF:
+                  if (!s.lab) s.fall();
+                  return KeyEventResult.handled;
+                case LogicalKeyboardKey.keyG:
+                  if (!s.lab) s.recover();
+                  return KeyEventResult.handled;
+                case LogicalKeyboardKey.keyI:
+                  if (!s.lab && a.free) s.reach();
+                  return KeyEventResult.handled;
+                case LogicalKeyboardKey.keyM:
+                  update(() => s.useSearch = !s.useSearch);
+                  return KeyEventResult.handled;
+                case LogicalKeyboardKey.keyV:
+                  update(() {
+                    scrub = null;
+                    s.debug(!s.recording);
+                  });
+                  return KeyEventResult.handled;
+              }
+            }
+            if (s.lab ||
+                s.course == Course.tour ||
+                s.course == Course.changes) {
+              return KeyEventResult.ignored;
+            }
+            d.key(event);
             return KeyEventResult.handled;
           },
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => focus.requestFocus(),
-            onPanUpdate: (d) => devices.pointer(d.delta.dx),
-            child: CustomPaint(painter: _View(widget.scene, camera)),
+            onTap: focus.requestFocus,
+            onPanUpdate: (delta) => update(() {
+              d.pointer(delta.delta.dx);
+              s.orbit.yaw = d.yaw;
+              s.orbit.tilt = (s.orbit.tilt + delta.delta.dy * .006).clamp(
+                -.1,
+                1.32,
+              );
+            }),
+            child: ColoredBox(
+              color: const Color(0xff1a2738),
+              child: CustomPaint(
+                painter: _View(widget.show.scene, s.orbit.camera),
+                foregroundPainter: f == null
+                    ? null
+                    : OverlayPainter(s, f, actor, layers),
+              ),
+            ),
           ),
         ),
-        if (w.instance.elapsedSeconds - w.footTime < .18)
-          Align(
-            alignment: Alignment(w.foot == 'left' ? -.14 : .14, .78),
-            child: const Icon(Icons.circle, size: 14, color: Colors.amber),
-          ),
         Positioned(
-          left: 22,
-          bottom: 22,
-          child: Icon(
-            Icons.inventory_2,
-            color: w.activations.isOdd ? Colors.amber : Colors.grey,
-            size: 36,
+          top: 16,
+          left: 16,
+          right: 16,
+          child: IgnorePointer(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                  child: Text(
+                    '${s.course.title}   ·   ${s.arena.physics.mode.name}   ·   ${a.motor.velocity.flat.length.toStringAsFixed(2)} m/s\n'
+                    '${a.motor.collision.floor?.id ?? 'Air'}   ·   ${a.effects.marks.length} footfalls   ·   ${s.workshop.activations} activations',
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
+        if (s.player.quality?.tier == QualityTier.offscreen)
+          const IgnorePointer(
+            child: Center(
+              child: Text(
+                'Offscreen policy active. Zoom in to restore presentation.',
+              ),
+            ),
+          ),
       ],
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final narrow = MediaQuery.sizeOf(context).width < 760;
     return Scaffold(
       body: SafeArea(
-        child: MediaQuery.sizeOf(context).width < 720
-            ? Column(
-                children: [
-                  Expanded(child: view),
-                  Expanded(child: controls),
-                ],
-              )
-            : Row(
-                children: [
-                  Expanded(child: view),
-                  SizedBox(width: 352, child: controls),
-                ],
-              ),
+        child: Flex(
+          direction: narrow ? Axis.vertical : Axis.horizontal,
+          children: [
+            Expanded(child: viewport()),
+            if (narrow)
+              Expanded(child: controls())
+            else
+              SizedBox(width: 368, child: controls()),
+          ],
+        ),
       ),
     );
   }
@@ -382,7 +785,9 @@ class _View extends CustomPainter {
   final fs.PerspectiveCamera camera;
   @override
   void paint(Canvas canvas, Size size) {
-    scene.render(camera, canvas, viewport: Offset.zero & size, pixelRatio: 1);
+    if (!size.isEmpty) {
+      scene.render(camera, canvas, viewport: Offset.zero & size, pixelRatio: 1);
+    }
   }
 
   @override

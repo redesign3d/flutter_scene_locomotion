@@ -20,8 +20,9 @@ final class TwoBoneIK {
   }) {
     final u = (b - a).length, v = (c - b).length;
     if (min(u, v) < 1e-8) throw ArgumentError('degenerate chain');
-    if (!margin.isFinite || margin < 0 || margin >= min(u, v))
+    if (!margin.isFinite || margin < 0 || margin >= min(u, v)) {
       throw ArgumentError.value(margin);
+    }
     final d = target - a, dir = d.unit((c - a).unit((b - a).unit()));
     final reach = d.length
         .clamp(max(1e-8, (u - v).abs() + margin), u + v - margin)

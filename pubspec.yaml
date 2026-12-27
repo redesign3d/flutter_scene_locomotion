@@ -1,5 +1,6 @@
 name: scene_locomotion
-description: Phase-aligned humanoid animation blending for Flutter Scene.
+description: Skeletal animation graphs, motion matching, character movement and inverse kinematics for Flutter Scene.
+repository: https://github.com/redesign3d/scene_locomotion
 version: 0.1.0
 publish_to: none
 environment:

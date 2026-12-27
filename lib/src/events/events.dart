@@ -83,6 +83,7 @@ void _validateEvents(
 class _Events {
   final queue = <GraphData>[], windows = <String, GraphData>{};
   final seen = <String>{};
+  final _hits = <GraphData>[];
   int watermark = 0;
   void close(String key, String reason, double at) {
     final e = windows.remove(key);
@@ -112,16 +113,15 @@ class _Events {
     int? action,
     String? authority,
   }) {
-    if (from == to) return;
+    if (from == to || (events is List && events.isEmpty)) return;
     final forward = to > from;
-    final hits = <GraphData>[];
+    final hits = _hits..clear();
     for (final raw in events) {
-      final e = _map(raw, node);
+      final e = raw is GraphData ? raw : _map(raw, node);
       final bone = e['bone'] as String?;
       final w = weight(bone);
       if (w <= 0 || w < (e['threshold'] ?? 0)) continue;
       final factor = e['normalized'] == true ? length : 1.0;
-      final key = '$node/$action/$clip/${e["id"]}';
       void hit(double t, String kind) {
         final lo = loop ? ((min(from, to) - t) / length - 1e-10).ceil() : 0;
         final hi = loop ? ((max(from, to) - t) / length + 1e-10).floor() : 0;
@@ -142,7 +142,7 @@ class _Events {
           }
           hits.add({
             ...e,
-            'key': key,
+            'key': '$node/$action/$clip/${e["id"]}',
             'node': node,
             'clip': clip,
             'action': action,
@@ -156,7 +156,7 @@ class _Events {
       }
 
       hit(
-        _num(e['time'], key) * factor,
+        _num(e['time'], node) * factor,
         e['end'] == null
             ? 'point'
             : forward
@@ -164,9 +164,10 @@ class _Events {
             : 'end',
       );
       if (e['end'] != null) {
-        hit(_num(e['end'], key) * factor, forward ? 'end' : 'begin');
+        hit(_num(e['end'], node) * factor, forward ? 'end' : 'begin');
       }
     }
+    if (hits.isEmpty) return;
     hits.sort(_eventOrder);
     for (final h in hits) {
       final key = h['key'] as String;
@@ -174,6 +175,7 @@ class _Events {
       if (h['kind'] == 'end' && windows.remove(key) == null) continue;
       queue.add(h);
     }
+    hits.clear();
   }
 
   List<MotionEvent> flush(
@@ -185,6 +187,10 @@ class _Events {
     required int Function(String) boneIndex,
     bool reverse = false,
   }) {
+    if (queue.isEmpty && windows.isEmpty) {
+      seen.clear();
+      return const [];
+    }
     for (final w in windows.values) {
       queue.add({...w, 'at': at, 'kind': 'windowUpdate'});
     }
