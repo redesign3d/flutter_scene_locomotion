@@ -134,3 +134,17 @@ Object? decodeMotionJsonString(
     );
   }
 }
+
+/// Freeze validated JSON before sharing it between library clients.
+/// Wrapping just the outer map would leave tags, aliases and marker data
+/// mutable through another lease.
+Map<String, Object?> freezeMotionMetadata(Map<String, Object?> value) =>
+    Map<String, Object?>.unmodifiable({
+      for (final entry in value.entries) entry.key: _freezeValue(entry.value),
+    });
+
+Object? _freezeValue(Object? value) {
+  if (value is List) return List<Object?>.unmodifiable(value.map(_freezeValue));
+  if (value is Map) return freezeMotionMetadata(value.cast<String, Object?>());
+  return value;
+}

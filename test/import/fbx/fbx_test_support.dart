@@ -24,8 +24,14 @@ final String referenceScriptPath =
 final String artifactsDirectory =
     '$repositoryRoot/docs/verification/artifacts/SL-010';
 
-const String blender42Path = '/Applications/Blender.app/Contents/MacOS/Blender';
-const String blender53Path =
+// The cross-version suite needs two real, specific Blender distributions.
+// BLENDER_BIN also selects the primary binary for single-version CLI tests.
+final String blender42Path =
+    Platform.environment['BLENDER_42_BIN'] ??
+    Platform.environment['BLENDER_BIN'] ??
+    '/Applications/Blender.app/Contents/MacOS/Blender';
+final String blender53Path =
+    Platform.environment['BLENDER_53_BIN'] ??
     '/Applications/Blender 2.app/Contents/MacOS/Blender';
 
 /// Fails clearly when a required real local Blender binary is absent.
@@ -33,8 +39,7 @@ void requireBlenderBinary(String path) {
   if (!File(path).existsSync()) {
     fail(
       'SL-010 tests require a real local Blender binary at "$path". '
-      'Install Blender 4.2 LTS / 5.x or set BLENDER_BIN; fake Blender '
-      'substitutes are not accepted.',
+      'Set BLENDER_42_BIN to Blender 4.2.2 and BLENDER_53_BIN to 5.3.0.',
     );
   }
 }

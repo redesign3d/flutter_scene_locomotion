@@ -510,3 +510,15 @@ fvm dart run bin/inspect_motion.dart <clip.motion | manifest.json> [--json]
   catalog metadata plus per-clip id/path/contentId/byteLength/duration. It does
   not open any clip payload, so running it on a manifest decodes zero tracks.
 - Invalid files exit non-zero with the diagnostic code and message.
+
+## Imported bundle references
+
+For imported bundles, the optional manifest metadata strings
+`skeletonPath` and `characterPath` resolve relative to the manifest using the
+same path restrictions as clips. Defaults are `skeleton.json` and
+`character.glb`. During a publish the old manifest can point to immutable
+copies under `.import-objects/`. A normal completed import needs no extra
+files or schema migration. Consumers should start with
+[`MotionLibrary.openImported`](../api.md#opening-an-imported-character).
+Use `MotionClipCodec.decode(expectedEntry: ...)` to bind a standalone decode
+to an entry. Library loads always perform that check.

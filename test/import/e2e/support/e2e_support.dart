@@ -227,26 +227,27 @@ final class LoadedImport {
 /// without loading the character GLB into Flutter Scene (no GPU required).
 Future<({SkeletonDefinition skeleton, MotionLibrary library})>
 openMotionLibrary(String outputDirectory) async {
-  final skeletonJson =
-      jsonDecode(File('$outputDirectory/skeleton.json').readAsStringSync())
-          as Map<String, Object?>;
-  final skeleton = SkeletonDefinition.fromJson(skeletonJson);
-  final library = await MotionLibrary.open(
-    skeleton: skeleton,
+  final library = await MotionLibrary.openImported(
     source: FileMotionByteSource(outputDirectory),
-    manifestPath: '$outputDirectory/library.json',
+    manifestPath: 'library.json',
   );
-  return (skeleton: skeleton, library: library);
+  return (skeleton: library.skeleton, library: library);
 }
 
-Future<LoadedImport> loadImportedLibrary(String outputDirectory) async {
+Future<LoadedImport> loadImportedLibrary(
+  String outputDirectory, {
+  Scene? scene,
+}) async {
   final opened = await openMotionLibrary(outputDirectory);
   final model = await Node.fromGlbBytes(
-    File('$outputDirectory/character.glb').readAsBytesSync(),
+    await FileMotionByteSource(
+      outputDirectory,
+    ).load(opened.library.characterAssetPath),
   );
   final binding = FlutterSceneBinding.bind(
     modelRoot: model,
     skeleton: opened.skeleton,
+    scene: scene,
   );
   return LoadedImport(
     skeleton: opened.skeleton,

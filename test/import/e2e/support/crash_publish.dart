@@ -4,6 +4,7 @@
 /// Usage: `dart run crash_publish.dart OUTPUT_DIR MODE SPEC_JSON [ARG]`
 ///   mode = staging   -> stages files and exits without publishing
 ///   mode = payload   -> exits during the payload rename of ARG
+///   mode = manifest  -> exits after all payloads, just before commit
 ///   mode = metadata  -> exits right after the manifest publish event
 library;
 
@@ -53,6 +54,9 @@ Future<void> main(List<String> args) async {
       if (mode == 'payload' &&
           event.phase == ImportPublishPhase.payload &&
           event.path == arg) {
+        exit(137);
+      }
+      if (mode == 'manifest' && event.phase == ImportPublishPhase.manifest) {
         exit(137);
       }
       if (mode == 'metadata' && event.phase == ImportPublishPhase.metadata) {

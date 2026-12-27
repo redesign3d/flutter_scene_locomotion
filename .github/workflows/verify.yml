@@ -3,6 +3,7 @@ name: verify
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 # CPU verification is labelled `cpu` and runs headless on a hosted runner.
 # GPU verification is labelled `gpu` and runs on a Metal-capable macOS runner.
@@ -14,15 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.4'
           channel: stable
           cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Install dependencies
         run: flutter pub get
       - name: Format check (lib test tool bin integration_test)
@@ -31,6 +32,26 @@ jobs:
           lib test tool bin integration_test
       - name: Analyze
         run: flutter analyze
+      - name: Install pinned Blender builds for the FBX version matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          install_blender() {
+            local version="$1" digest="$2"
+            local base="blender-$version-linux-x64"
+            curl --fail --location --retry 3 --output "$base.tar.xz" \
+              "https://download.blender.org/release/Blender${version%.*}/$base.tar.xz"
+            echo "$digest  $base.tar.xz" | sha256sum --check
+            tar -xf "$base.tar.xz"
+            rm "$base.tar.xz"
+            "./$base/blender" --version
+          }
+          install_blender 4.2.2 443c5fcbb929a54afad339c8f445b2620b00c2be173d68158ccb4f62f81ca9d7
+          install_blender 5.3.0 dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender-4.2.2-linux-x64/blender" >> "$GITHUB_ENV"
+          echo "BLENDER_42_BIN=$RUNNER_TEMP/blender-4.2.2-linux-x64/blender" >> "$GITHUB_ENV"
+          echo "BLENDER_53_BIN=$RUNNER_TEMP/blender-5.3.0-linux-x64/blender" >> "$GITHUB_ENV"
       - name: Full unit tests
         run: flutter test --no-pub --exclude-tags gpu
       - name: Plain Dart CLI smoke (tool/smoke.dart)
@@ -42,12 +63,18 @@ jobs:
             test/api/web_compile_check.dart
           node build/web_compile_check.js
 
+      - name: Public surface against minimum Flutter Scene
+        run: |
+          flutter pub add flutter_scene:0.25.0
+          dart pub deps --json | jq -e '.packages[] | select(.name == "flutter_scene" and .version == "0.25.0")'
+          flutter test --no-pub test/api/public_surface_test.dart
+
   gpu:
-    name: gpu · SL-001 fixture and SL-008 macOS render binding
+    name: gpu · fixtures, skinning and imported actions
     runs-on: macos-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.4'
@@ -67,6 +94,38 @@ jobs:
         run: >-
           flutter test --no-pub integration_test/binding_gpu_test.dart
           -d macos
+      - name: Install Blender for the imported character render check
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          case "$(uname -m)" in
+            arm64) arch=arm64; digest=8f06801af51ce135b6b396c1105ae34392da01ac0a096095c4c8be607cfa3723 ;;
+            x86_64) arch=x64; digest=71fa17d47f8091695b8e0ff3e2a91a0d0ec062c1fde6415a173274217f9eb950 ;;
+            *) exit 1 ;;
+          esac
+          curl --fail --location --retry 3 --output blender.dmg \
+            "https://download.blender.org/release/Blender4.2/blender-4.2.2-macos-$arch.dmg"
+          echo "$digest  blender.dmg" | shasum -a 256 --check
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/blender-volume" blender.dmg
+          ditto "$RUNNER_TEMP/blender-volume/Blender.app" "$RUNNER_TEMP/Blender.app"
+          hdiutil detach "$RUNNER_TEMP/blender-volume"
+          echo "BLENDER_BIN=$RUNNER_TEMP/Blender.app/Contents/MacOS/Blender" >> "$GITHUB_ENV"
+      - name: SL-016 imported GLB and FBX action readbacks
+        env:
+          SL016_FRAME_DIR: build/action-frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$SL016_FRAME_DIR"
+          flutter test --no-pub --enable-impeller --enable-flutter-gpu \
+            test/import/e2e/renderer_load_check.dart | tee "$SL016_FRAME_DIR/readback.log"
+      - name: Upload SL-016 rendered actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: SL-016-action-frames
+          path: build/action-frames/
+          if-no-files-found: error
       - name: Upload SL-008 GPU artifacts
         uses: actions/upload-artifact@v4
         with:

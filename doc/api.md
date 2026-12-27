@@ -170,3 +170,57 @@ Stable diagnostic codes (all `severity: error`):
 
 See `docs/verification/SL-002.md` for commands, measured outputs, import-graph
 evidence, CLI smoke output and the Flutter web compilation check.
+
+## Opening an imported character
+
+Read the manifest first. This keeps the character, skeleton and motion paths
+together even when a previous import stopped just before publishing its new
+manifest. `MotionLibrary.open` remains available for an existing compatible rig.
+
+```dart
+final source = FlutterAssetMotionByteSource();
+final library = await MotionLibrary.openImported(
+  source: source,
+  manifestPath: 'assets/motion/library.json',
+);
+final model = await Node.fromGlbBytes(
+  await source.load(library.characterAssetPath),
+);
+final binding = FlutterSceneBinding.bind(
+  modelRoot: model,
+  skeleton: library.skeleton,
+);
+final lease = await library.acquire('walk');
+try {
+  final pose = PoseBuffer(library.skeleton);
+  ClipSampler(lease.clip, skeleton: library.skeleton).sampleAt(pose, 0.25);
+  binding.commitPose(pose);
+} finally {
+  lease.release();
+}
+```
+
+Add the model to your Flutter Scene. Detach the binding and dispose the library
+when their respective owners shut down. Deploy a stable bundle with all the
+paths referenced by its manifest. Avoid concurrent directory replacement while
+a live reader loads assets.
+
+### Fixed-step consumers
+
+Pass `options: const MotionLibraryOptions(deferPublication: true)` to
+`openImported` or `open`. Request a clip ahead of time. Call
+`library.publishPending()` once at the beginning of each simulation tick,
+including during preload. Keep using the last valid lease until the replacement
+future resolves. A future continuation runs after the synchronous tick, so
+queue the switch for the next input snapshot. Waiting on a pending acquire
+inside the only tick loop would prevent publication. Cancellation, disposal,
+read errors and reset resolve failures independently of the clock. Standalone
+tools default to immediate publication and can await directly.
+
+The library rejects a stale or substituted clip with
+`motion.manifest_mismatch`. ID, embedded content ID, duration and encoded byte
+length must all match the catalog. Aliases resolve to the underlying ID.
+Decoded tracks, curves, root arrays and nested metadata are read-only. Copy
+them before editing. The per-clip cache charge is the larger of the encoded
+length and decoded numeric array size. VM object overhead and allocator
+behavior are outside the budget. The scratch figure is a configured allowance.

@@ -739,8 +739,8 @@ MotionTrack _materializeTrack(_BodyTrack track) {
     jointIndex: track.jointIndex,
     channel: track.channel,
     interpolation: track.interpolation,
-    times: times,
-    values: values,
+    times: times.asUnmodifiableView(),
+    values: values.asUnmodifiableView(),
   );
 }
 

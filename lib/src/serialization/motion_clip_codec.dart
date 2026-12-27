@@ -8,6 +8,7 @@ import 'motion_diagnostics.dart';
 import 'motion_hash.dart';
 import 'motion_json.dart';
 import 'motion_limits.dart';
+import 'motion_manifest.dart';
 
 /// Magic bytes identifying a clip payload: ASCII `SLMOTION`.
 const List<int> _magic = <int>[0x53, 0x4c, 0x4d, 0x4f, 0x54, 0x49, 0x4f, 0x4e];
@@ -555,11 +556,24 @@ final class MotionClipCodec {
   }
 
   /// Decodes and validates [bytes], then constructs a [MotionClip] bound to
-  /// [skeleton]'s fingerprint and joint indices.
+  /// [skeleton]'s fingerprint and joint indices. When loading from a catalog,
+  /// pass [expectedEntry] to reject stale or swapped well-formed payloads.
   static MotionClip decode(
     Uint8List bytes, {
     required SkeletonDefinition skeleton,
+    MotionClipEntry? expectedEntry,
   }) {
+    Never mismatch(String field) => throwMotionFormatError(
+      'motion.manifest_mismatch',
+      'Clip payload does not match the manifest entry ($field).',
+      fieldPath: field,
+      resourceId: expectedEntry?.id,
+      remediation: 'Load the manifest and clip from the same import.',
+    );
+
+    if (expectedEntry != null && bytes.length != expectedEntry.byteLength) {
+      mismatch('byteLength');
+    }
     final parsed = _parsePayload(bytes);
     if (parsed.skeletonFingerprint != skeleton.fingerprint) {
       throwMotionFormatError(
@@ -569,6 +583,11 @@ final class MotionClipCodec {
         resourceId: parsed.id,
         remediation: 'Load motion authored for this skeleton or retarget it.',
       );
+    }
+    if (expectedEntry != null) {
+      if (parsed.id != expectedEntry.id) mismatch('id');
+      if (parsed.duration != expectedEntry.duration) mismatch('duration');
+      if (parsed.contentId != expectedEntry.contentId) mismatch('contentId');
     }
     final jointCount = skeleton.jointCount;
     if (parsed.compressedBody == null) {
@@ -630,7 +649,7 @@ final class MotionClipCodec {
           bone: marker.bone,
           side: marker.side,
           confidence: marker.confidence,
-          metadata: marker.metadata,
+          metadata: freezeMotionMetadata(marker.metadata),
         ),
     ];
     final contacts = <ContactWindow>[
@@ -1265,7 +1284,7 @@ Float64List _readFloat64s(ByteData view, int offset, int count) {
   for (var i = 0; i < count; i++) {
     out[i] = view.getFloat64(offset + i * 8, Endian.little);
   }
-  return out;
+  return out.asUnmodifiableView();
 }
 
 void _writeOptionalString(
@@ -2774,40 +2793,21 @@ Map<String, Object?> _parseUnits(Object? raw) {
 Map<String, Object?> _parseSourceTimebase(Object? raw) {
   final map = _asStringKeyedMap(raw, r'$.meta.sourceTimebase');
   _validateSourceTimebase(map, r'$.meta.sourceTimebase');
-  return _toObjectMap(map);
+  return freezeMotionMetadata(map);
 }
 
 Map<String, Object?> _parseMetadataReferences(Object? raw) {
   if (raw == null) return const <String, Object?>{};
   final map = _asStringKeyedMap(raw, r'$.meta.metadataReferences');
   _validateMetadataReferences(map, r'$.meta.metadataReferences');
-  return _toObjectMap(map);
+  return freezeMotionMetadata(map);
 }
 
 Map<String, Object?> _parseMetadata(Object? raw) {
   if (raw == null) return const <String, Object?>{};
   final map = _asStringKeyedMap(raw, r'$.meta.metadata');
   validateMotionJsonValue(map, fieldPath: r'$.meta.metadata');
-  return _toObjectMap(map);
-}
-
-Map<String, Object?> _toObjectMap(Map<String, Object?> raw) {
-  return <String, Object?>{
-    for (final entry in raw.entries) entry.key: _toObjectValue(entry.value),
-  };
-}
-
-Object? _toObjectValue(Object? value) {
-  if (value is Map) {
-    return <String, Object?>{
-      for (final entry in value.entries)
-        entry.key as String: _toObjectValue(entry.value),
-    };
-  }
-  if (value is List) {
-    return <Object?>[for (final item in value) _toObjectValue(item)];
-  }
-  return value;
+  return freezeMotionMetadata(map);
 }
 
 void _validateMetaConsistency(
