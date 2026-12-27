@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "testedVersions": [
+    "4.2.2",
+    "5.3.0"
+  ],
+  "supportedRange": "4.2.0 <= version < 6.0.0",
+  "versions": [
+    {
+      "version": "4.2.2",
+      "executable": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "skinnedGlbBytes": 22308,
+      "skinnedGlbSha256": "5fc6bea81935e9c51abdad192b1dab9a6618e9aacb9eaf4e96e413bc5bc7e926",
+      "skeletonJoints": 14,
+      "takes": [
+        {
+          "id": "SkinnedWave",
+          "frameCount": 31,
+          "sourceFps": 30.0,
+          "duration": 1.0,
+          "tracks": 42
+        },
+        {
+          "id": "PlainMarch",
+          "frameCount": 46,
+          "sourceFps": 30.0,
+          "duration": 1.5,
+          "tracks": 42
+        },
+        {
+          "id": "FractionalSprint",
+          "frameCount": 49,
+          "sourceFps": 29.970028570928392,
+          "duration": 1.6016000747680665,
+          "tracks": 42
+        },
+        {
+          "id": "PrePostTake",
+          "frameCount": 11,
+          "sourceFps": 30.0,
+          "duration": 0.3333333333333333,
+          "tracks": 9
+        },
+        {
+          "id": "ObjectAndBoneTake",
+          "frameCount": 13,
+          "sourceFps": 24.0,
+          "duration": 0.5,
+          "tracks": 9
+        }
+      ]
+    },
+    {
+      "version": "5.3.0",
+      "executable": "/Applications/Blender 2.app/Contents/MacOS/Blender",
+      "skinnedGlbBytes": 22308,
+      "skinnedGlbSha256": "21bb96b22dda76da02a3c89f2132d15e8287f78c0f1e6b0d2553387e40739e50",
+      "skeletonJoints": 14,
+      "takes": [
+        {
+          "id": "SkinnedWave",
+          "frameCount": 31,
+          "sourceFps": 30.0,
+          "duration": 1.0,
+          "tracks": 42
+        },
+        {
+          "id": "PlainMarch",
+          "frameCount": 46,
+          "sourceFps": 30.0,
+          "duration": 1.5,
+          "tracks": 42
+        },
+        {
+          "id": "FractionalSprint",
+          "frameCount": 49,
+          "sourceFps": 29.970028570928392,
+          "duration": 1.6016000747680665,
+          "tracks": 42
+        },
+        {
+          "id": "PrePostTake",
+          "frameCount": 11,
+          "sourceFps": 30.0,
+          "duration": 0.3333333333333333,
+          "tracks": 9
+        },
+        {
+          "id": "ObjectAndBoneTake",
+          "frameCount": 13,
+          "sourceFps": 24.0,
+          "duration": 0.5,
+          "tracks": 9
+        }
+      ]
+    }
+  ],
+  "crossVersionComparison": {
+    "maxRestTranslationDeltaMetres": 0.0,
+    "maxSampleValueDelta": 2.220446049250313e-16,
+    "jointIdsIdentical": true,
+    "frameCountsIdentical": true,
+    "fpsAndDurationIdentical": true,
+    "glbMaterialAndSkinNamesIdentical": true
+  }
+}

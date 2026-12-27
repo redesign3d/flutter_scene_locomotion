@@ -1,0 +1,1616 @@
+{
+  "issue": "SL-011",
+  "fixtureHashesSha256": {
+    "equivalent_glb.glb": "ea0f8bf2cec031dfa0f9409333a41b554f2355d808ed067d49d6f30ed20e7192",
+    "equivalent_external.gltf": "36c7264db1e63ab9e85906388d687069a31843abc32ca17f1b157b4417fb8deb",
+    "equivalent_external.bin": "f7cb57e8f0e8fbeccb0c09151dc9e347d828ed78acba0ca03ee8c5f6376ae842",
+    "equivalent_data_uri.gltf": "399da35ca3cd91a37816f8cdc1f05b6921e3d184ca37969dcc8f069abd3af213",
+    "malformed_buffer.glb": "3931a608d76857f4760fcdf0a1b5af19f7b2008cf1b6d18d94a872061943c836",
+    "unknown_required_extension.glb": "882b447bc4ac710cb9c6189e5c9f91f2d72fae0b0c15f61051f882b2cade17b1",
+    "broken_hierarchy.glb": "4f665ae451a978dc831387fe3862fc821dd95fa6c36453f584cf337b0bd6ab1c",
+    "short_frames.glb": "d92bbbd2dc1702f950704bbbf32853ecbe17ceccf91d7d128001c86d3064d531",
+    "mixed_sample_counts.glb": "ba653d2182138b9147bc6c5cead93705ad41d3c83681fb3f94271c10721c6f19",
+    "unsupported_interpolation.glb": "993395f9bc63d57a282a680a6a332703596045b97095f0f5fbe0cff0754a1ac9",
+    "bvh_known.bvh": "c375caa032ad2bc2d6c9c0a3cca6d78b10d34e2951e5439a2508f7c7ce298e00",
+    "bvh_order_zxy.bvh": "7d36ada247f8c133bc499ac2c79dd2601c39cf76c68d4376358f312bfb379c0d",
+    "bvh_order_xyz.bvh": "e5491904e8634f694901fd36dd2214e2d1857bcb27f48edf5084db15fcef595f",
+    "bvh_malformed_hierarchy.bvh": "8bc849f7ec3e6c6255076f6b14c832cfd16efe0666497325d1331af266d2ff67",
+    "bvh_unsupported_channel.bvh": "a91f2fa3ed9e81c7a8aeac182c89a97ce0c637fd541271dac426f4b867d45785",
+    "bvh_short_frame.bvh": "79ce77c62031476d360c8198d8533321a9261818f6444ff0386fbc4f35631c46",
+    "bvh_frame_count_mismatch.bvh": "7a1a58c9cdbca6fbe30bed784af9b5835d552f378c381f5c0febf8bfafb489ac",
+    "bvh_missing_motion.bvh": "50624ecc2b86f200af45afb602c7fb4f4abcc97c09aff2d3b50a48e0f2c48ff2",
+    "bvh_invalid_frame_time.bvh": "d03e507de4bc89b015e4a8c2128ac3ec8291223f655c2a0a25aa3940a6a2eb7b"
+  },
+  "gltf": {
+    "maxEquivalentTrackDiff": 0.0,
+    "cubic": {
+      "probeTimesSeconds": [
+        0.0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1.0
+      ],
+      "maxOracleTranslationError": 5.960464455334602e-9,
+      "maxOracleRotationAngleRadians": 2.9802322387695312e-8,
+      "maxRuntimeTranslationError": 5.960464455334602e-9,
+      "maxRuntimeRotationAngleRadians": 2.9802322387695312e-8,
+      "samples": [
+        {
+          "variant": "glb",
+          "timeSeconds": 0.0,
+          "expectedTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "runtimeTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslationError": 0.0,
+          "runtimeTranslationError": 0.0,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 0.125,
+          "expectedTranslation": [
+            0.08984375,
+            1.03203125,
+            0.0625
+          ],
+          "oracleTranslation": [
+            0.08984375017462298,
+            1.0320312497206032,
+            0.06250000093132257
+          ],
+          "runtimeTranslation": [
+            0.08984375017462298,
+            1.0320312497206032,
+            0.06250000093132257
+          ],
+          "oracleTranslationError": 9.313225746154785e-10,
+          "runtimeTranslationError": 9.313225746154785e-10,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.1920225228765374,
+            0.9813905189618094
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.19202252532504901,
+            0.9813905184827245
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.19202252532504901,
+            0.9813905184827246
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 0.25,
+          "expectedTranslation": [
+            0.25625000000000003,
+            1.10625,
+            0.2
+          ],
+          "oracleTranslation": [
+            0.25625000009313226,
+            1.106249999254942,
+            0.20000000298023224
+          ],
+          "runtimeTranslation": [
+            0.25625000009313226,
+            1.106249999254942,
+            0.20000000298023224
+          ],
+          "oracleTranslationError": 2.980232227667301e-9,
+          "runtimeTranslationError": 2.980232227667301e-9,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.3826834323650898,
+            0.9238795325112867
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.3826834370613368,
+            0.9238795305660374
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.38268343706133684,
+            0.9238795305660376
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 0.375,
+          "expectedTranslation": [
+            0.41953125,
+            1.18984375,
+            0.3375
+          ],
+          "oracleTranslation": [
+            0.4195312499650754,
+            1.1898437491618097,
+            0.3375000050291419
+          ],
+          "runtimeTranslation": [
+            0.4195312499650754,
+            1.1898437491618097,
+            0.3375000050291419
+          ],
+          "oracleTranslationError": 5.0291418807191235e-9,
+          "runtimeTranslationError": 5.0291418807191235e-9,
+          "expectedRotation": [
+            -0.004813169043136425,
+            0.08743923761697837,
+            0.33154560899655156,
+            0.9393661279202213
+          ],
+          "oracleRotation": [
+            -0.004813169118302722,
+            0.08743923886698439,
+            0.331545613302508,
+            0.939366126283711
+          ],
+          "runtimeRotation": [
+            -0.004813169118302722,
+            0.0874392388669844,
+            0.331545613302508,
+            0.939366126283711
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 0.5,
+          "expectedTranslation": [
+            0.5,
+            1.25,
+            0.4
+          ],
+          "oracleTranslation": [
+            0.5,
+            1.25,
+            0.4000000059604645
+          ],
+          "runtimeTranslation": [
+            0.5,
+            1.25,
+            0.4000000059604645
+          ],
+          "oracleTranslationError": 5.960464455334602e-9,
+          "runtimeTranslationError": 5.960464455334602e-9,
+          "expectedRotation": [
+            -0.013151543564132909,
+            0.2696066430647246,
+            0.2013151132808555,
+            0.9416005098139908
+          ],
+          "oracleRotation": [
+            -0.013151543778616444,
+            0.26960664708287596,
+            0.2013151160347143,
+            0.9416005080717077
+          ],
+          "runtimeRotation": [
+            -0.013151543778616446,
+            0.26960664708287596,
+            0.20131511603471433,
+            0.9416005080717078
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 0.625,
+          "expectedTranslation": [
+            0.56640625,
+            1.225,
+            0.35859375000000004
+          ],
+          "oracleTranslation": [
+            0.566406249825377,
+            1.2250000002095476,
+            0.3585937558673322
+          ],
+          "runtimeTranslation": [
+            0.566406249825377,
+            1.2250000002095476,
+            0.3585937558673322
+          ],
+          "oracleTranslationError": 5.867332175668594e-9,
+          "runtimeTranslationError": 5.867332175668594e-9,
+          "expectedRotation": [
+            -0.014431819445900858,
+            0.4353598866180091,
+            0.06136464667589543,
+            0.898046698034004
+          ],
+          "oracleRotation": [
+            -0.014431819671049393,
+            0.43535989278654086,
+            0.061364647471890986,
+            0.8980466949855807
+          ],
+          "runtimeRotation": [
+            -0.014431819671049392,
+            0.43535989278654075,
+            0.06136464747189098,
+            0.8980466949855805
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 0.75,
+          "expectedTranslation": [
+            0.7312500000000001,
+            1.1375,
+            0.21875
+          ],
+          "oracleTranslation": [
+            0.7312499997206032,
+            1.1375000001862645,
+            0.2187500037252903
+          ],
+          "runtimeTranslation": [
+            0.7312499997206032,
+            1.1375000001862645,
+            0.2187500037252903
+          ],
+          "oracleTranslationError": 3.725290298461914e-9,
+          "runtimeTranslationError": 3.725290298461914e-9,
+          "expectedRotation": [
+            0.0,
+            0.49999999999999994,
+            0.0,
+            0.8660254037844387
+          ],
+          "oracleRotation": [
+            0.0,
+            0.5000000067305869,
+            0.0,
+            0.8660253998985324
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.5000000067305869,
+            0.0,
+            0.8660253998985324
+          ],
+          "oracleRotationAngleRadians": 2.9802322387695312e-8,
+          "runtimeRotationAngleRadians": 2.9802322387695312e-8
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 0.875,
+          "expectedTranslation": [
+            0.90546875,
+            1.04375,
+            0.06953125
+          ],
+          "oracleTranslation": [
+            0.9054687497555278,
+            1.0437500000698492,
+            0.06953125121071935
+          ],
+          "runtimeTranslation": [
+            0.9054687497555278,
+            1.0437500000698492,
+            0.06953125121071935
+          ],
+          "oracleTranslationError": 1.2107193442245645e-9,
+          "runtimeTranslationError": 1.2107193442245645e-9,
+          "expectedRotation": [
+            0.0,
+            0.2782430191721616,
+            0.395234070218734,
+            0.8754260974064533
+          ],
+          "oracleRotation": [
+            0.0,
+            0.27824302315155053,
+            0.39523407057690996,
+            0.8754260959799474
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.2782430231515505,
+            0.39523407057690985,
+            0.8754260959799472
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "glb",
+          "timeSeconds": 1.0,
+          "expectedTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "runtimeTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslationError": 0.0,
+          "runtimeTranslationError": 0.0,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865476
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.0,
+          "expectedTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "runtimeTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslationError": 0.0,
+          "runtimeTranslationError": 0.0,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.125,
+          "expectedTranslation": [
+            0.08984375,
+            1.03203125,
+            0.0625
+          ],
+          "oracleTranslation": [
+            0.08984375017462298,
+            1.0320312497206032,
+            0.06250000093132257
+          ],
+          "runtimeTranslation": [
+            0.08984375017462298,
+            1.0320312497206032,
+            0.06250000093132257
+          ],
+          "oracleTranslationError": 9.313225746154785e-10,
+          "runtimeTranslationError": 9.313225746154785e-10,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.1920225228765374,
+            0.9813905189618094
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.19202252532504901,
+            0.9813905184827245
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.19202252532504901,
+            0.9813905184827246
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.25,
+          "expectedTranslation": [
+            0.25625000000000003,
+            1.10625,
+            0.2
+          ],
+          "oracleTranslation": [
+            0.25625000009313226,
+            1.106249999254942,
+            0.20000000298023224
+          ],
+          "runtimeTranslation": [
+            0.25625000009313226,
+            1.106249999254942,
+            0.20000000298023224
+          ],
+          "oracleTranslationError": 2.980232227667301e-9,
+          "runtimeTranslationError": 2.980232227667301e-9,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.3826834323650898,
+            0.9238795325112867
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.3826834370613368,
+            0.9238795305660374
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.38268343706133684,
+            0.9238795305660376
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.375,
+          "expectedTranslation": [
+            0.41953125,
+            1.18984375,
+            0.3375
+          ],
+          "oracleTranslation": [
+            0.4195312499650754,
+            1.1898437491618097,
+            0.3375000050291419
+          ],
+          "runtimeTranslation": [
+            0.4195312499650754,
+            1.1898437491618097,
+            0.3375000050291419
+          ],
+          "oracleTranslationError": 5.0291418807191235e-9,
+          "runtimeTranslationError": 5.0291418807191235e-9,
+          "expectedRotation": [
+            -0.004813169043136425,
+            0.08743923761697837,
+            0.33154560899655156,
+            0.9393661279202213
+          ],
+          "oracleRotation": [
+            -0.004813169118302722,
+            0.08743923886698439,
+            0.331545613302508,
+            0.939366126283711
+          ],
+          "runtimeRotation": [
+            -0.004813169118302722,
+            0.0874392388669844,
+            0.331545613302508,
+            0.939366126283711
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.5,
+          "expectedTranslation": [
+            0.5,
+            1.25,
+            0.4
+          ],
+          "oracleTranslation": [
+            0.5,
+            1.25,
+            0.4000000059604645
+          ],
+          "runtimeTranslation": [
+            0.5,
+            1.25,
+            0.4000000059604645
+          ],
+          "oracleTranslationError": 5.960464455334602e-9,
+          "runtimeTranslationError": 5.960464455334602e-9,
+          "expectedRotation": [
+            -0.013151543564132909,
+            0.2696066430647246,
+            0.2013151132808555,
+            0.9416005098139908
+          ],
+          "oracleRotation": [
+            -0.013151543778616444,
+            0.26960664708287596,
+            0.2013151160347143,
+            0.9416005080717077
+          ],
+          "runtimeRotation": [
+            -0.013151543778616446,
+            0.26960664708287596,
+            0.20131511603471433,
+            0.9416005080717078
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.625,
+          "expectedTranslation": [
+            0.56640625,
+            1.225,
+            0.35859375000000004
+          ],
+          "oracleTranslation": [
+            0.566406249825377,
+            1.2250000002095476,
+            0.3585937558673322
+          ],
+          "runtimeTranslation": [
+            0.566406249825377,
+            1.2250000002095476,
+            0.3585937558673322
+          ],
+          "oracleTranslationError": 5.867332175668594e-9,
+          "runtimeTranslationError": 5.867332175668594e-9,
+          "expectedRotation": [
+            -0.014431819445900858,
+            0.4353598866180091,
+            0.06136464667589543,
+            0.898046698034004
+          ],
+          "oracleRotation": [
+            -0.014431819671049393,
+            0.43535989278654086,
+            0.061364647471890986,
+            0.8980466949855807
+          ],
+          "runtimeRotation": [
+            -0.014431819671049392,
+            0.43535989278654075,
+            0.06136464747189098,
+            0.8980466949855805
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.75,
+          "expectedTranslation": [
+            0.7312500000000001,
+            1.1375,
+            0.21875
+          ],
+          "oracleTranslation": [
+            0.7312499997206032,
+            1.1375000001862645,
+            0.2187500037252903
+          ],
+          "runtimeTranslation": [
+            0.7312499997206032,
+            1.1375000001862645,
+            0.2187500037252903
+          ],
+          "oracleTranslationError": 3.725290298461914e-9,
+          "runtimeTranslationError": 3.725290298461914e-9,
+          "expectedRotation": [
+            0.0,
+            0.49999999999999994,
+            0.0,
+            0.8660254037844387
+          ],
+          "oracleRotation": [
+            0.0,
+            0.5000000067305869,
+            0.0,
+            0.8660253998985324
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.5000000067305869,
+            0.0,
+            0.8660253998985324
+          ],
+          "oracleRotationAngleRadians": 2.9802322387695312e-8,
+          "runtimeRotationAngleRadians": 2.9802322387695312e-8
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 0.875,
+          "expectedTranslation": [
+            0.90546875,
+            1.04375,
+            0.06953125
+          ],
+          "oracleTranslation": [
+            0.9054687497555278,
+            1.0437500000698492,
+            0.06953125121071935
+          ],
+          "runtimeTranslation": [
+            0.9054687497555278,
+            1.0437500000698492,
+            0.06953125121071935
+          ],
+          "oracleTranslationError": 1.2107193442245645e-9,
+          "runtimeTranslationError": 1.2107193442245645e-9,
+          "expectedRotation": [
+            0.0,
+            0.2782430191721616,
+            0.395234070218734,
+            0.8754260974064533
+          ],
+          "oracleRotation": [
+            0.0,
+            0.27824302315155053,
+            0.39523407057690996,
+            0.8754260959799474
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.2782430231515505,
+            0.39523407057690985,
+            0.8754260959799472
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "external_gltf",
+          "timeSeconds": 1.0,
+          "expectedTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "runtimeTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslationError": 0.0,
+          "runtimeTranslationError": 0.0,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865476
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.0,
+          "expectedTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "runtimeTranslation": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslationError": 0.0,
+          "runtimeTranslationError": 0.0,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.125,
+          "expectedTranslation": [
+            0.08984375,
+            1.03203125,
+            0.0625
+          ],
+          "oracleTranslation": [
+            0.08984375017462298,
+            1.0320312497206032,
+            0.06250000093132257
+          ],
+          "runtimeTranslation": [
+            0.08984375017462298,
+            1.0320312497206032,
+            0.06250000093132257
+          ],
+          "oracleTranslationError": 9.313225746154785e-10,
+          "runtimeTranslationError": 9.313225746154785e-10,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.1920225228765374,
+            0.9813905189618094
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.19202252532504901,
+            0.9813905184827245
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.19202252532504901,
+            0.9813905184827246
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.25,
+          "expectedTranslation": [
+            0.25625000000000003,
+            1.10625,
+            0.2
+          ],
+          "oracleTranslation": [
+            0.25625000009313226,
+            1.106249999254942,
+            0.20000000298023224
+          ],
+          "runtimeTranslation": [
+            0.25625000009313226,
+            1.106249999254942,
+            0.20000000298023224
+          ],
+          "oracleTranslationError": 2.980232227667301e-9,
+          "runtimeTranslationError": 2.980232227667301e-9,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.3826834323650898,
+            0.9238795325112867
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.3826834370613368,
+            0.9238795305660374
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.38268343706133684,
+            0.9238795305660376
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.375,
+          "expectedTranslation": [
+            0.41953125,
+            1.18984375,
+            0.3375
+          ],
+          "oracleTranslation": [
+            0.4195312499650754,
+            1.1898437491618097,
+            0.3375000050291419
+          ],
+          "runtimeTranslation": [
+            0.4195312499650754,
+            1.1898437491618097,
+            0.3375000050291419
+          ],
+          "oracleTranslationError": 5.0291418807191235e-9,
+          "runtimeTranslationError": 5.0291418807191235e-9,
+          "expectedRotation": [
+            -0.004813169043136425,
+            0.08743923761697837,
+            0.33154560899655156,
+            0.9393661279202213
+          ],
+          "oracleRotation": [
+            -0.004813169118302722,
+            0.08743923886698439,
+            0.331545613302508,
+            0.939366126283711
+          ],
+          "runtimeRotation": [
+            -0.004813169118302722,
+            0.0874392388669844,
+            0.331545613302508,
+            0.939366126283711
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.5,
+          "expectedTranslation": [
+            0.5,
+            1.25,
+            0.4
+          ],
+          "oracleTranslation": [
+            0.5,
+            1.25,
+            0.4000000059604645
+          ],
+          "runtimeTranslation": [
+            0.5,
+            1.25,
+            0.4000000059604645
+          ],
+          "oracleTranslationError": 5.960464455334602e-9,
+          "runtimeTranslationError": 5.960464455334602e-9,
+          "expectedRotation": [
+            -0.013151543564132909,
+            0.2696066430647246,
+            0.2013151132808555,
+            0.9416005098139908
+          ],
+          "oracleRotation": [
+            -0.013151543778616444,
+            0.26960664708287596,
+            0.2013151160347143,
+            0.9416005080717077
+          ],
+          "runtimeRotation": [
+            -0.013151543778616446,
+            0.26960664708287596,
+            0.20131511603471433,
+            0.9416005080717078
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.625,
+          "expectedTranslation": [
+            0.56640625,
+            1.225,
+            0.35859375000000004
+          ],
+          "oracleTranslation": [
+            0.566406249825377,
+            1.2250000002095476,
+            0.3585937558673322
+          ],
+          "runtimeTranslation": [
+            0.566406249825377,
+            1.2250000002095476,
+            0.3585937558673322
+          ],
+          "oracleTranslationError": 5.867332175668594e-9,
+          "runtimeTranslationError": 5.867332175668594e-9,
+          "expectedRotation": [
+            -0.014431819445900858,
+            0.4353598866180091,
+            0.06136464667589543,
+            0.898046698034004
+          ],
+          "oracleRotation": [
+            -0.014431819671049393,
+            0.43535989278654086,
+            0.061364647471890986,
+            0.8980466949855807
+          ],
+          "runtimeRotation": [
+            -0.014431819671049392,
+            0.43535989278654075,
+            0.06136464747189098,
+            0.8980466949855805
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.75,
+          "expectedTranslation": [
+            0.7312500000000001,
+            1.1375,
+            0.21875
+          ],
+          "oracleTranslation": [
+            0.7312499997206032,
+            1.1375000001862645,
+            0.2187500037252903
+          ],
+          "runtimeTranslation": [
+            0.7312499997206032,
+            1.1375000001862645,
+            0.2187500037252903
+          ],
+          "oracleTranslationError": 3.725290298461914e-9,
+          "runtimeTranslationError": 3.725290298461914e-9,
+          "expectedRotation": [
+            0.0,
+            0.49999999999999994,
+            0.0,
+            0.8660254037844387
+          ],
+          "oracleRotation": [
+            0.0,
+            0.5000000067305869,
+            0.0,
+            0.8660253998985324
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.5000000067305869,
+            0.0,
+            0.8660253998985324
+          ],
+          "oracleRotationAngleRadians": 2.9802322387695312e-8,
+          "runtimeRotationAngleRadians": 2.9802322387695312e-8
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 0.875,
+          "expectedTranslation": [
+            0.90546875,
+            1.04375,
+            0.06953125
+          ],
+          "oracleTranslation": [
+            0.9054687497555278,
+            1.0437500000698492,
+            0.06953125121071935
+          ],
+          "runtimeTranslation": [
+            0.9054687497555278,
+            1.0437500000698492,
+            0.06953125121071935
+          ],
+          "oracleTranslationError": 1.2107193442245645e-9,
+          "runtimeTranslationError": 1.2107193442245645e-9,
+          "expectedRotation": [
+            0.0,
+            0.2782430191721616,
+            0.395234070218734,
+            0.8754260974064533
+          ],
+          "oracleRotation": [
+            0.0,
+            0.27824302315155053,
+            0.39523407057690996,
+            0.8754260959799474
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.2782430231515505,
+            0.39523407057690985,
+            0.8754260959799472
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        },
+        {
+          "variant": "data_uri_gltf",
+          "timeSeconds": 1.0,
+          "expectedTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "runtimeTranslation": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "oracleTranslationError": 0.0,
+          "runtimeTranslationError": 0.0,
+          "expectedRotation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865476
+          ],
+          "oracleRotation": [
+            0.0,
+            0.0,
+            0.7071067811865476,
+            0.7071067811865476
+          ],
+          "runtimeRotation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865475
+          ],
+          "oracleRotationAngleRadians": 0.0,
+          "runtimeRotationAngleRadians": 0.0
+        }
+      ]
+    },
+    "walkRuntime": {
+      "time0125": {
+        "hipsTranslation": [
+          0.05000000074505806,
+          1.024999976158142,
+          0.10000000149011612
+        ],
+        "hipsRotation": [
+          0.0,
+          0.0,
+          0.3826834323650898,
+          0.9238795325112867
+        ],
+        "spineRotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hipsScale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "time05": {
+        "hipsTranslation": [
+          0.20000000298023224,
+          1.0,
+          -0.10000000149011612
+        ],
+        "spineRotation": [
+          0.7071067811865475,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        "hipsScale": [
+          1.5,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "nonSkeletalChannels": [
+      {
+        "animation": "Walk",
+        "animationIndex": 0,
+        "channelIndex": 5,
+        "node": 4,
+        "nodeName": "CameraRig",
+        "path": "translation",
+        "reason": "non_skeletal_node"
+      }
+    ],
+    "skinJointPalette": [
+      "node_2",
+      "node_1"
+    ],
+    "restHipsRotation": [
+      0.0,
+      -0.25881904510252074,
+      0.0,
+      -0.9659258262890683
+    ],
+    "restHipsRotationExpected": [
+      0.0,
+      -0.25881904510252074,
+      0.0,
+      -0.9659258262890683
+    ],
+    "restSpineTranslation": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  },
+  "bvh": {
+    "knownStrideAndOrder": {
+      "maxOraclePositionError": 4.440892098500626e-16,
+      "maxRuntimePositionError": 4.440892098500626e-16,
+      "samples": [
+        {
+          "frame": 0,
+          "timeSeconds": 0.0,
+          "expectedEndSiteWorld": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "oracleEndSiteWorld": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "runtimeEndSiteWorld": [
+            0.0,
+            1.5,
+            0.0
+          ],
+          "oraclePositionError": 0.0,
+          "runtimePositionError": 0.0,
+          "hipsWorld": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spineWorld": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "frame": 1,
+          "timeSeconds": 0.5,
+          "expectedEndSiteWorld": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "oracleEndSiteWorld": [
+            2.220446049250313e-16,
+            -4.440892098500626e-16,
+            0.5
+          ],
+          "runtimeEndSiteWorld": [
+            2.220446049250313e-16,
+            -4.440892098500626e-16,
+            0.5
+          ],
+          "oraclePositionError": 4.440892098500626e-16,
+          "runtimePositionError": 4.440892098500626e-16,
+          "hipsWorld": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "spineWorld": [
+            0.0,
+            -4.440892098500626e-16,
+            0.0
+          ]
+        },
+        {
+          "frame": 2,
+          "timeSeconds": 1.0,
+          "expectedEndSiteWorld": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "oracleEndSiteWorld": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "runtimeEndSiteWorld": [
+            0.0,
+            3.5,
+            0.0
+          ],
+          "oraclePositionError": 0.0,
+          "runtimePositionError": 0.0,
+          "hipsWorld": [
+            0.0,
+            2.0,
+            0.0
+          ],
+          "spineWorld": [
+            0.0,
+            3.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "orderEquivalence": {
+      "maxEndSitePositionDelta": 4.440892098500626e-16,
+      "maxEndSiteRotationAngleRadians": 0.0,
+      "samples": [
+        {
+          "frame": 0,
+          "timeSeconds": 0.0,
+          "zxyEndSiteWorld": [
+            -0.5559898959357821,
+            1.3682917175418243,
+            -0.1633572495000405
+          ],
+          "xyzEndSiteWorld": [
+            -0.5559898959357819,
+            1.3682917175418243,
+            -0.16335724950004044
+          ],
+          "endSitePositionDelta": 2.220446049250313e-16,
+          "endSiteRotationAngleRadians": 0.0
+        },
+        {
+          "frame": 1,
+          "timeSeconds": 0.25,
+          "zxyEndSiteWorld": [
+            1.0079426175611186,
+            1.0781511878534116,
+            1.1161594041475342
+          ],
+          "xyzEndSiteWorld": [
+            1.0079426175611186,
+            1.0781511878534116,
+            1.1161594041475338
+          ],
+          "endSitePositionDelta": 4.440892098500626e-16,
+          "endSiteRotationAngleRadians": 0.0
+        },
+        {
+          "frame": 2,
+          "timeSeconds": 0.5,
+          "zxyEndSiteWorld": [
+            0.037215567573215536,
+            1.1167489972404911,
+            0.6432721326125628
+          ],
+          "xyzEndSiteWorld": [
+            0.03721556757321537,
+            1.1167489972404911,
+            0.6432721326125628
+          ],
+          "endSitePositionDelta": 1.6653345369377348e-16,
+          "endSiteRotationAngleRadians": 0.0
+        },
+        {
+          "frame": 3,
+          "timeSeconds": 0.75,
+          "zxyEndSiteWorld": [
+            0.5495701125215554,
+            1.3031673831572848,
+            0.13479918346379977
+          ],
+          "xyzEndSiteWorld": [
+            0.5495701125215554,
+            1.3031673831572845,
+            0.13479918346379952
+          ],
+          "endSitePositionDelta": 2.498001805406602e-16,
+          "endSiteRotationAngleRadians": 0.0
+        }
+      ]
+    },
+    "referencePoseRemoval": {
+      "frameCount": 2,
+      "durationSeconds": 0.5,
+      "restHipsTranslation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hipsTranslationTimes": [
+        0.0,
+        0.5
+      ],
+      "hipsTranslationValues": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "childRotationValues": [
+        0.7071067811865477,
+        0.0,
+        0.0,
+        0.7071067811865474,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "characterGlbBytesNull": true,
+    "fps": 2.0,
+    "frameCount": 3
+  },
+  "failureMatrix": [
+    {
+      "id": "gltf_malformed_buffer",
+      "expectedCode": "gltf.malformed_buffer",
+      "observedCode": "gltf.malformed_buffer",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "buffers[0].byteLength",
+      "message": "buffers[0] declares 784 bytes but only 720 were loaded.",
+      "remediation": null
+    },
+    {
+      "id": "gltf_unknown_required_extension",
+      "expectedCode": "gltf.unsupported_extension",
+      "observedCode": "gltf.unsupported_extension",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "extensionsRequired[0]",
+      "message": "Required extension \"KHR_animation_pointer\" is not supported.",
+      "remediation": "Remove the extension requirement or supply a converter that supports \"KHR_animation_pointer\"."
+    },
+    {
+      "id": "gltf_broken_hierarchy",
+      "expectedCode": "gltf.broken_hierarchy",
+      "observedCode": "gltf.broken_hierarchy",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "nodes[2].children[0]",
+      "message": "Node 2 lists itself as a child.",
+      "remediation": null
+    },
+    {
+      "id": "gltf_short_frames",
+      "expectedCode": "gltf.short_frame",
+      "observedCode": "gltf.short_frame",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "animations[0].samplers[0].output",
+      "message": "animations[0].samplers[0].output has 2 frames, expected 3 for 3 keys.",
+      "remediation": null
+    },
+    {
+      "id": "gltf_mixed_sample_counts",
+      "expectedCode": "gltf.mixed_sample_counts",
+      "observedCode": "gltf.mixed_sample_counts",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "animations[0].samplers[0].output",
+      "message": "animations[0].samplers[0].output has 3 frames, expected 2 for 2 keys.",
+      "remediation": null
+    },
+    {
+      "id": "gltf_unsupported_interpolation",
+      "expectedCode": "gltf.unsupported_interpolation",
+      "observedCode": "gltf.unsupported_interpolation",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "animations[0].samplers[0].interpolation",
+      "message": "Sampler interpolation \"BEZIER\" is not supported.",
+      "remediation": null
+    },
+    {
+      "id": "gltf_nonexistent_take",
+      "expectedCode": "gltf.nonexistent_take",
+      "observedCode": "gltf.nonexistent_take",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "takeNames[0]",
+      "message": "Requested take \"MissingTake\" does not exist. Available takes: Walk, CubicTurn.",
+      "remediation": null
+    },
+    {
+      "id": "gltf_external_buffer_unavailable",
+      "expectedCode": "gltf.external_buffer_unavailable",
+      "observedCode": "gltf.external_buffer_unavailable",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "buffers[0].uri",
+      "message": "Buffer URI \"equivalent_external.bin\" requires GltfImportOptions.resolveExternal.",
+      "remediation": "Supply a scoped resolver for external buffers instead of fetching URIs implicitly."
+    },
+    {
+      "id": "bvh_missing_basis",
+      "expectedCode": "bvh.missing_basis",
+      "observedCode": "bvh.missing_basis",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "basis",
+      "message": "BVH files do not declare coordinate axes or length units; supply BvhImportOptions.basis.",
+      "remediation": "Declare right/up/forward axes, handedness and unitScaleMetres on BvhImportOptions."
+    },
+    {
+      "id": "bvh_malformed_hierarchy",
+      "expectedCode": "bvh.malformed_hierarchy",
+      "observedCode": "bvh.malformed_hierarchy",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "HIERARCHY",
+      "message": "Unexpected token \"BOGUS\" in joint \"Hips\".",
+      "remediation": null
+    },
+    {
+      "id": "bvh_unsupported_channel",
+      "expectedCode": "bvh.unsupported_channel",
+      "observedCode": "bvh.unsupported_channel",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "HIERARCHY",
+      "message": "Unsupported BVH channel \"Wrotation\" on joint \"Hips\".",
+      "remediation": "Only X/Y/Zposition and X/Y/Zrotation channels can be converted."
+    },
+    {
+      "id": "bvh_short_frame",
+      "expectedCode": "bvh.short_frame",
+      "observedCode": "bvh.short_frame",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "MOTION.frames[1]",
+      "message": "Frame 1 has 5 values, expected 6.",
+      "remediation": null
+    },
+    {
+      "id": "bvh_frame_count_mismatch",
+      "expectedCode": "bvh.invalid_frame_count",
+      "observedCode": "bvh.invalid_frame_count",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "MOTION.Frames",
+      "message": "Frames declares 3 but 1 frame lines were found.",
+      "remediation": null
+    },
+    {
+      "id": "bvh_missing_motion",
+      "expectedCode": "bvh.missing_motion",
+      "observedCode": "bvh.missing_motion",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "MOTION",
+      "message": "BVH file has no MOTION section.",
+      "remediation": null
+    },
+    {
+      "id": "bvh_invalid_frame_time",
+      "expectedCode": "bvh.invalid_frame_time",
+      "observedCode": "bvh.invalid_frame_time",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "MOTION.FrameTime",
+      "message": "Frame Time must be a positive finite number, found \"0\".",
+      "remediation": null
+    },
+    {
+      "id": "bvh_nonexistent_take",
+      "expectedCode": "bvh.nonexistent_take",
+      "observedCode": "bvh.nonexistent_take",
+      "stage": "import",
+      "severity": "error",
+      "resourceId": "bad",
+      "fieldPath": "takeNames",
+      "message": "Requested take \"MissingTake\" does not exist. Available takes: bad.",
+      "remediation": null
+    }
+  ],
+  "artifacts": {
+    "manifest": "test/import/formats/manifest.json",
+    "manifestSha256": "701e63ac333a90f375e7b4d656350ad66bbff072005ffe24b12197a0cb204ed9"
+  }
+}

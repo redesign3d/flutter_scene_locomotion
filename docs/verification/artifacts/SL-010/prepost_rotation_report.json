@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fixtureControl": "prepost_base.fbx",
+  "fixtureControlSha256": "be1d3e2574e23ac785e97d790781e09d9ad08f4ec60e6f57c37f8ba3e55e9e96",
+  "fixturePrePost": "prepost_rotation.fbx",
+  "fixturePrePostSha256": "94217b55ad1f912596f6ec77ad6513dfc22ff70b0c8dc65e4260e53bba0897d6",
+  "metadata": {
+    "PreRotation": [
+      0.0,
+      0.0,
+      30.0
+    ],
+    "PostRotation": [
+      0.0,
+      0.0,
+      -20.0
+    ],
+    "RotationPivot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "RotationActive": true
+  },
+  "framesCompared": [
+    0,
+    1,
+    5,
+    9,
+    10
+  ],
+  "frameCount": 11,
+  "fps": 30.0,
+  "restMidRotationDeltaDegrees": 49.75654040147226,
+  "maxRootWorldPositionDeltaMetres": 0.0,
+  "maxMidWorldRotationDeltaDegrees": 49.756531396147174,
+  "maxTipWorldPositionDeltaMetres": 0.4205968557048445,
+  "maxTipWorldRotationDeltaDegrees": 49.75652568762723
+}

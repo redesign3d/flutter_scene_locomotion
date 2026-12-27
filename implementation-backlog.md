@@ -389,9 +389,9 @@ Support the common workflow of one download with skin followed by a folder of an
 
 **Work**
 
-- [ ] Implement the following command and equivalent versioned configuration file. Expose `--config`, `--profile`, `--blender`, `--dry-run`, `--strict`, `--report` and `--force`. Define precedence as explicit CLI flags, then config, then documented defaults. Resolve relative config paths from the config file.
-- [ ] Discover nested supported files in stable order. Accept explicit includes, excludes, take names, clip IDs, trims, loop flags, source rig overrides, semantic tags and per-clip root/contact policies. Fail case-insensitive ID collisions. Preserve source files.
-- [ ] Define output `character.glb`, `skeleton.json`, `library.json`, `clips/<id>.motion` and `import-report.json`. Use a staging directory and publish atomically. Reject writes over inputs, path traversal and ambiguous destinations. Return nonzero on any failed required take.
+- [x] Implement the following command and equivalent versioned configuration file. Expose `--config`, `--profile`, `--blender`, `--dry-run`, `--strict`, `--report` and `--force`. Define precedence as explicit CLI flags, then config, then documented defaults. Resolve relative config paths from the config file.
+- [x] Discover nested supported files in stable order. Accept explicit includes, excludes, take names, clip IDs, trims, loop flags, source rig overrides, semantic tags and per-clip root/contact policies. Fail case-insensitive ID collisions. Preserve source files.
+- [x] Define output `character.glb`, `skeleton.json`, `library.json`, `clips/<id>.motion` and `import-report.json`. Use a staging directory and publish atomically. Reject writes over inputs, path traversal and ambiguous destinations. Return nonzero on any failed required take.
 
 ```sh
 dart run scene_locomotion:import \
@@ -403,8 +403,8 @@ dart run scene_locomotion:import \
 
 **Accept**
 
-- [ ] Run from a consuming package with spaces and non-ASCII characters in paths. Dry run lists every selected take and writes no assets. Strict mode promotes unresolved warnings to errors. Failed jobs leave previous good outputs intact.
-- [ ] An actionable report records each source, take, selected profile, clip ID, settings, tool versions, result and diagnostics. Missing optional tools do not block unrelated formats.
+- [x] Run from a consuming package with spaces and non-ASCII characters in paths. Dry run lists every selected take and writes no assets. Strict mode promotes unresolved warnings to errors. Failed jobs leave previous good outputs intact.
+- [x] An actionable report records each source, take, selected profile, clip ID, settings, tool versions, result and diagnostics. Missing optional tools do not block unrelated formats.
 
 **Evidence** — example config, command transcript, dry-run diff, error codes, failure recovery and report schema.
 
@@ -418,15 +418,15 @@ Replace the Y Bot-specific frame and rig assumptions with a reproducible bridge.
 
 **Work**
 
-- [ ] Resolve the packaged bridge independently of current directory. Probe executable and supported version, record the tested version and fail unsupported configurations. Invoke Blender headless with factory startup, disabled auto-execution, explicit exit-on-script-error, isolated temporary files, cancellation and timeout. Pass arguments without a shell.
-- [ ] Enumerate rigs, mesh associations and actions. Require selection for ambiguous armatures or takes. Respect FBX pre/post-rotations, bind and rest transforms, pivots, bone roll, FPS including fractional rates and first/last frame inclusivity. Evaluate the actual animated dependency graph.
-- [ ] Export the character once with original weights, materials, bind data and nonanimated bones. Extract sampled transforms from animation-only sources with their reference skeletons. Support common Mixamo namespaces with and without prefixes, and explicit overrides for collisions.
-- [ ] Isolate Blender-specific code and test it separately. The runtime never shells out. Include a redistributable FBX test rig and two takes of different duration and frame rate.
+- [x] Resolve the packaged bridge independently of current directory. Probe executable and supported version, record the tested version and fail unsupported configurations. Invoke Blender headless with factory startup, disabled auto-execution, explicit exit-on-script-error, isolated temporary files, cancellation and timeout. Pass arguments without a shell.
+- [x] Enumerate rigs, mesh associations and actions. Require selection for ambiguous armatures or takes. Respect FBX pre/post-rotations, bind and rest transforms, pivots, bone roll, FPS including fractional rates and first/last frame inclusivity. Evaluate the actual animated dependency graph.
+- [x] Export the character once with original weights, materials, bind data and nonanimated bones. Extract sampled transforms from animation-only sources with their reference skeletons. Support common Mixamo namespaces with and without prefixes, and explicit overrides for collisions.
+- [x] Isolate Blender-specific code and test it separately. The runtime never shells out. Include a redistributable FBX test rig and two takes of different duration and frame rate.
 
 **Accept**
 
-- [ ] One skinned FBX plus two unskinned FBXs produces one mesh-bearing character and all selected motions. An additional embedded action can be included or excluded. No reference to a 62-frame minimum, fixed FPS or hardcoded joint count is required.
-- [ ] Compare sampled world transforms against an independent Blender scene evaluation at endpoints, extrema and at least 20 interior times. Joint error ≤2 mm and rotation error ≤0.5° after coordinate conversion. A missing executable, invalid action, failed import or timeout reports the source and exits cleanly.
+- [x] One skinned FBX plus two unskinned FBXs produces one mesh-bearing character and all selected motions. An additional embedded action can be included or excluded. No reference to a 62-frame minimum, fixed FPS or hardcoded joint count is required.
+- [x] Compare sampled world transforms against an independent Blender scene evaluation at endpoints, extrema and at least 20 interior times. Joint error ≤2 mm and rotation error ≤0.5° after coordinate conversion. A missing executable, invalid action, failed import or timeout reports the source and exits cleanly.
 
 **Evidence** — bridge invocation, version matrix, source/converted landmark table and zero-mesh animation inspection.
 
@@ -440,14 +440,14 @@ Feed the same canonical representation from each format. A BVH can be a motion s
 
 **Work**
 
-- [ ] Read GLB and glTF 2.0 animation data, embedded, data URI and external buffers. Respect offsets, strides, accessors, sparse overrides, skin-joint order, node TRS or matrices, multiple takes, shared samplers and independent time arrays. Preserve all supported interpolation modes. Resolve external references with a scoped caller-supplied resolver.
-- [ ] Parse BVH hierarchy, root translation, joint offsets, per-joint channel order, end sites, frame count and frame time. Support varying Euler orders. Require a declared unit/axis profile when absent. Make calibration/T-pose removal explicit.
-- [ ] Emit the same canonical source tracks and rig description used by the FBX path. Report unsupported required extensions and non-skeletal channels by name. Never silently omit a selected skeletal track.
+- [x] Read GLB and glTF 2.0 animation data, embedded, data URI and external buffers. Respect offsets, strides, accessors, sparse overrides, skin-joint order, node TRS or matrices, multiple takes, shared samplers and independent time arrays. Preserve all supported interpolation modes. Resolve external references with a scoped caller-supplied resolver.
+- [x] Parse BVH hierarchy, root translation, joint offsets, per-joint channel order, end sites, frame count and frame time. Support varying Euler orders. Require a declared unit/axis profile when absent. Make calibration/T-pose removal explicit.
+- [x] Emit the same canonical source tracks and rig description used by the FBX path. Report unsupported required extensions and non-skeletal channels by name. Never silently omit a selected skeletal track.
 
 **Accept**
 
-- [ ] Equivalent GLB and external glTF fixtures evaluate identically, including cubic interpolation. Two BVHs encoding the same motion in different rotation orders match within the uncompressed math budget after conversion.
-- [ ] Detect malformed buffers, unknown required extension, broken hierarchy, short frames, mixed sample counts and nonexistent take. Sample a matching-hierarchy BVH against known coordinates. Cross-rig BVH application belongs to SL-037. No Blender install is needed for pure GLB/glTF/BVH import.
+- [x] Equivalent GLB and external glTF fixtures evaluate identically, including cubic interpolation. Two BVHs encoding the same motion in different rotation orders match within the uncompressed math budget after conversion.
+- [x] Detect malformed buffers, unknown required extension, broken hierarchy, short frames, mixed sample counts and nonexistent take. Sample a matching-hierarchy BVH against known coordinates. Cross-rig BVH application belongs to SL-037. No Blender install is needed for pure GLB/glTF/BVH import.
 
 **Evidence** — format fixtures, independent reference samples and failure matrix.
 
@@ -461,14 +461,14 @@ Produce a canonical rig without losing the source pose or multiplying a basis co
 
 **Work**
 
-- [ ] Record source basis, handedness, forward, units, scale, facing offset, hierarchy and bind-to-rest adjustment. Derive canonical transforms by converting parent and child consistently, including rotations and translation units. Preserve the conversion inverse for validation.
-- [ ] Resolve full path first, explicit alias second, then profile mapping. Recognize Mixamo naming variants. Detect namespace stripping collisions. Verify parent relationships, rest axes and bone lengths. Normalize quaternion sign continuity, including corresponding cubic tangent signs.
-- [ ] Classify each take as compatible, compatible with explicit rest correction, requiring retargeting or invalid. Correct matching-topology rest-axis differences using source-to-rest deltas and target rest frames. Require an authored map for uncertain correspondences. P0 must explicitly reject unresolved cross-rig cases until SL-036/037.
+- [x] Record source basis, handedness, forward, units, scale, facing offset, hierarchy and bind-to-rest adjustment. Derive canonical transforms by converting parent and child consistently, including rotations and translation units. Preserve the conversion inverse for validation.
+- [x] Resolve full path first, explicit alias second, then profile mapping. Recognize Mixamo naming variants. Detect namespace stripping collisions. Verify parent relationships, rest axes and bone lengths. Normalize quaternion sign continuity, including corresponding cubic tangent signs.
+- [x] Classify each take as compatible, compatible with explicit rest correction, requiring retargeting or invalid. Correct matching-topology rest-axis differences using source-to-rest deltas and target rest frames. Require an authored map for uncertain correspondences. P0 must explicitly reject unresolved cross-rig cases until SL-036/037.
 
 **Accept**
 
-- [ ] A one-metre forward move in a centimetre Z-up fixture and a metre Y-up fixture travels one metre along runtime −Z. A 90° turn, left-hand raise and asymmetric foot event remain on the correct side. A rotated parent does not cause a second facing correction.
-- [ ] Matched rest poses return the target reference with zero motion. A missing required bone, ambiguous duplicate or incompatible topology cannot produce plausible-looking partial playback. Diagnostics include both paths and required override.
+- [x] A one-metre forward move in a centimetre Z-up fixture and a metre Y-up fixture travels one metre along runtime −Z. A 90° turn, left-hand raise and asymmetric foot event remain on the correct side. A rotated parent does not cause a second facing correction.
+- [x] Matched rest poses return the target reference with zero motion. A missing required bone, ambiguous duplicate or incompatible topology cannot produce plausible-looking partial playback. Diagnostics include both paths and required override.
 
 **Evidence** — basis matrices, mapping report and four heading probes with bone labels.
 
@@ -482,14 +482,14 @@ Preserve the relationship between pose and world travel so users can choose code
 
 **Work**
 
-- [ ] Support declared root node, explicit hips fallback, planar translation, optional vertical and yaw extraction, preserve, in-place and exported-delta policies. Keep lateral weight shift and vertical bounce when extracting locomotion. Store the start transform, cycle displacement and unwrapped yaw.
-- [ ] Trim by seconds or source frames with exact boundary samples. Rephase selected loops to authored contact markers. Preserve events, curves, root deltas and contact windows when trimming or rephasing. Distinguish an intentional repeated end frame from a unique sample.
-- [ ] Detect seam discontinuity in position, rotation and velocities. Correct small errors over an authored window without flattening interior motion. Reject unsuitable cycles or require an explicit non-loop setting. Do not repair a one-shot, turn or jump into a loop automatically.
+- [x] Support declared root node, explicit hips fallback, planar translation, optional vertical and yaw extraction, preserve, in-place and exported-delta policies. Keep lateral weight shift and vertical bounce when extracting locomotion. Store the start transform, cycle displacement and unwrapped yaw.
+- [x] Trim by seconds or source frames with exact boundary samples. Rephase selected loops to authored contact markers. Preserve events, curves, root deltas and contact windows when trimming or rephasing. Distinguish an intentional repeated end frame from a unique sample.
+- [x] Detect seam discontinuity in position, rotation and velocities. Correct small errors over an authored window without flattening interior motion. Reject unsuitable cycles or require an explicit non-loop setting. Do not repair a one-shot, turn or jump into a loop automatically.
 
 **Accept**
 
-- [ ] Recompose pose plus extracted trajectory against the original before seam repair within 2 mm and 0.5°. Integrating a 1.77 m straight loop 100 times yields 177 m ±1 cm. A turning loop composes direction changes in the correct local frame.
-- [ ] Loop boundaries agree within 1 mm and 0.25° and have no isolated velocity spike above twice the largest adjacent interior difference on the smooth reference fixture. Show a deliberate bad cycle rejected. A jump retains exactly the requested vertical authority.
+- [x] Recompose pose plus extracted trajectory against the original before seam repair within 2 mm and 0.5°. Integrating a 1.77 m straight loop 100 times yields 177 m ±1 cm. A turning loop composes direction changes in the correct local frame.
+- [x] Loop boundaries agree within 1 mm and 0.25° and have no isolated velocity spike above twice the largest adjacent interior difference on the smooth reference fixture. Show a deliberate bad cycle rejected. A jump retains exactly the requested vertical authority.
 
 **Evidence** — original, extracted, recomposed and corrected traces across the seam with event placement.
 
@@ -503,14 +503,14 @@ Make gait synchronization and foot locking independent of arbitrary first frames
 
 **Work**
 
-- [ ] Evaluate sole and heel/toe landmarks in reconstructed world space. Combine ground-relative height, horizontal and vertical speed, hysteresis, minimum duration and merge-gap limits. Specify thresholds in physical units, scale to rig where appropriate and expose all detector settings.
-- [ ] Detect left/right touchdown, flat support, toe-off, double support, flight and equivalent-foot cycle length. Measure stride from trajectory between matching contacts. Support irregular timing, multiple cycles, asymmetric motion and intervals crossing time zero.
-- [ ] Store marker ID, time, normalized time, bone, side, confidence and provenance. Accept authored edits and a sidecar override. In-place clips lacking reliable speed or scale require supplied stride or explicit non-distance playback. Do not generate locomotion markers for unrelated actions.
+- [x] Evaluate sole and heel/toe landmarks in reconstructed world space. Combine ground-relative height, horizontal and vertical speed, hysteresis, minimum duration and merge-gap limits. Specify thresholds in physical units, scale to rig where appropriate and expose all detector settings.
+- [x] Detect left/right touchdown, flat support, toe-off, double support, flight and equivalent-foot cycle length. Measure stride from trajectory between matching contacts. Support irregular timing, multiple cycles, asymmetric motion and intervals crossing time zero.
+- [x] Store marker ID, time, normalized time, bone, side, confidence and provenance. Accept authored edits and a sidecar override. In-place clips lacking reliable speed or scale require supplied stride or explicit non-distance playback. Do not generate locomotion markers for unrelated actions.
 
 **Accept**
 
-- [ ] Against independently labeled walking, running, backward, shuffle and jump fixtures, contact edges are within two source frames, measured stride within 2%, and side order correct. Flight has zero loaded feet. Double support has two.
-- [ ] Low-confidence, sliding and stationary clips are flagged. An explicit override wins, survives rebuild and is visible in the report. Rotating the cycle start does not swap the stance foot.
+- [x] Against independently labeled walking, running, backward, shuffle and jump fixtures, contact edges are within two source frames, measured stride within 2%, and side order correct. Flight has zero loaded feet. Double support has two.
+- [x] Low-confidence, sliding and stationary clips are flagged. An explicit override wins, survives rebuild and is visible in the report. Rotating the cycle start does not swap the stance foot.
 
 **Evidence** — annotated plots, per-event time errors and a before/after override diff.
 
@@ -524,14 +524,14 @@ Reduce storage and decode work without sacrificing hands, feet, root trajectorie
 
 **Work**
 
-- [ ] Provide lossless and bounded-loss profiles. Remove constant channels and redundant interior keys. Implement quantized translation, scale and quaternion encodings with per-track bounds. Preserve exact marker times and mandatory extrema, contact boundaries and loop endpoints.
-- [ ] Reconstruct and evaluate the full hierarchy at source times and between keys. Test end effectors and long lever arms. Increase precision or retain original keys where the budget fails. Never trade root accumulation or visible foot sliding for a size target.
-- [ ] Decode directly into the caller's pose slots. Keep seek cost bounded. Record original bytes, output bytes, retained keys, codec, worst bone/time, peak and RMS errors and decode cost.
+- [x] Provide lossless and bounded-loss profiles. Remove constant channels and redundant interior keys. Implement quantized translation, scale and quaternion encodings with per-track bounds. Preserve exact marker times and mandatory extrema, contact boundaries and loop endpoints.
+- [x] Reconstruct and evaluate the full hierarchy at source times and between keys. Test end effectors and long lever arms. Increase precision or retain original keys where the budget fails. Never trade root accumulation or visible foot sliding for a size target.
+- [x] Decode directly into the caller's pose slots. Keep seek cost bounded. Record original bytes, output bytes, retained keys, codec, worst bone/time, peak and RMS errors and decode cost.
 
 **Accept**
 
-- [ ] On the reference corpus, maximum world-space error ≤3 mm at wrists, feet and head, ≤5 mm elsewhere, local angular error ≤0.5°, scale error ≤0.001 and root error ≤1 mm per cycle. Marker sequence and timing remain exact.
-- [ ] A redundant linear track loses at least 80% of interior keys. A difficult high-frequency track automatically uses higher precision or lossless storage. Compare actual sizes and cold/warm sample costs on the same data.
+- [x] On the reference corpus, maximum world-space error ≤3 mm at wrists, feet and head, ≤5 mm elsewhere, local angular error ≤0.5°, scale error ≤0.001 and root error ≤1 mm per cycle. Marker sequence and timing remain exact.
+- [x] A redundant linear track loses at least 80% of interior keys. A difficult high-frequency track automatically uses higher precision or lossless storage. Compare actual sizes and cold/warm sample costs on the same data.
 
 **Evidence** — raw per-clip error table, slow-motion comparisons and reproducible codec benchmark.
 
@@ -545,14 +545,14 @@ Prove the authoring pipeline works as a single supported product from a new chec
 
 **Work**
 
-- [ ] Cache by source contents, referenced files, rig, converter versions, settings and sidecar hashes. Invalidate affected dependencies only. Publish manifest last. Handle rename, removal, replacement, cancellation and recovery of interrupted staging without deleting unrelated files.
-- [ ] Provide sample configs for a skinned Mixamo base plus motion folder, multi-take GLB, external glTF and BVH. Include export instructions for skin versus animation-only files, original versus in-place travel, FPS, namespaces, overrides and troubleshooting.
-- [ ] Build an end-to-end fixture from one skinned model and individually named motions. Load it using the public library and renderer adapter. Add one clip without editing Dart source or re-exporting the mesh.
+- [x] Cache by source contents, referenced files, rig, converter versions, settings and sidecar hashes. Invalidate affected dependencies only. Publish manifest last. Handle rename, removal, replacement, cancellation and recovery of interrupted staging without deleting unrelated files.
+- [x] Provide sample configs for a skinned Mixamo base plus motion folder, multi-take GLB, external glTF and BVH. Include export instructions for skin versus animation-only files, original versus in-place travel, FPS, namespaces, overrides and troubleshooting.
+- [x] Build an end-to-end fixture from one skinned model and individually named motions. Load it using the public library and renderer adapter. Add one clip without editing Dart source or re-exporting the mesh.
 
 **Accept**
 
-- [ ] Unchanged reimport does no conversion work. Changing a single clip regenerates only that clip and metadata that depends on it. A rest-rig change invalidates all dependent payloads. Interrupted import still leaves a usable prior library.
-- [ ] A cold run from the documented command, including an animation-only FBX, plays on the target rig. A 500-entry batch produces 500 distinct addressable IDs without copying the character. Verify standalone use outside the repository working directory.
+- [x] Unchanged reimport does no conversion work. Changing a single clip regenerates only that clip and metadata that depends on it. A rest-rig change invalidates all dependent payloads. Interrupted import still leaves a usable prior library.
+- [x] A cold run from the documented command, including an animation-only FBX, plays on the target rig. A 500-entry batch produces 500 distinct addressable IDs without copying the character. Verify standalone use outside the repository working directory.
 
 **Evidence** — cold/warm transcripts, directory byte inventory, manifest diff, rendered action selection and failure recovery log.
 

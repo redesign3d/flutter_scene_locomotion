@@ -1,0 +1,4474 @@
+{
+  "issue": "SL-013",
+  "basis": "right-handed,+Y-up,-Z-forward,+X-right; metres/radians",
+  "fixtures": {
+    "skeletonFingerprint": "skel-v1-93adb57b466acacc",
+    "straight": {
+      "clipId": "walk_straight_177",
+      "distanceMetres": 1.77,
+      "durationSeconds": 1.0,
+      "frames": 30,
+      "poseTrackCount": 5,
+      "markers": [
+        {
+          "id": "contact_left",
+          "time": 0.25,
+          "bone": "Root/Hips/Foot_L",
+          "side": "left",
+          "confidence": 0.9
+        },
+        {
+          "id": "contact_right",
+          "time": 0.75,
+          "bone": "Root/Hips/Foot_R",
+          "side": "right",
+          "confidence": 0.9
+        },
+        {
+          "id": "mid_left",
+          "time": 0.5,
+          "bone": "Root/Hips/Foot_L",
+          "side": "left",
+          "confidence": 0.8
+        }
+      ],
+      "contactWindows": [
+        {
+          "id": "left_stance",
+          "side": "left",
+          "startTime": 0.2,
+          "endTime": 0.5,
+          "loaded": true
+        },
+        {
+          "id": "right_stance",
+          "side": "right",
+          "startTime": 0.7,
+          "endTime": 0.95,
+          "loaded": true
+        }
+      ]
+    }
+  },
+  "extraction": {
+    "rootJointIndex": 0,
+    "startTranslation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": -0.0
+    },
+    "startRotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+    },
+    "cycleDisplacement": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.77
+    },
+    "unwrappedYaw": 0.0,
+    "metadata": {
+      "policy": "inPlace",
+      "rootJointId": "root",
+      "rootJointIndex": 0,
+      "rootJointSource": "declaredRoot",
+      "startTranslation": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "startRotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "cycleDisplacement": [
+        0.0,
+        0.0,
+        -1.77
+      ],
+      "unwrappedYaw": 0.0,
+      "startYaw": 0.0,
+      "extractPlanar": true,
+      "extractVertical": false,
+      "extractYaw": false,
+      "keepLateralWeightShift": true,
+      "rootTrackSpace": "delta",
+      "authority": "host",
+      "provenance": "root_motion.dart; FK sampled at root/anchor key times; runtime basis +Y up, -Z forward, +X right"
+    }
+  },
+  "recompose": {
+    "fullRig": {
+      "sampleCount": 61,
+      "jointCount": 6,
+      "maxPositionErrorMetres": 0.0,
+      "maxRotationErrorDegrees": 0.0000024148365394514667
+    },
+    "subset": {
+      "times": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.25,
+        0.3,
+        0.5,
+        0.75,
+        0.85,
+        0.9,
+        0.925,
+        0.95,
+        0.975,
+        0.99,
+        1.0
+      ],
+      "joints": [
+        "root",
+        "hips"
+      ],
+      "maxPositionErrorMetres": 0.0,
+      "maxRotationErrorDegrees": 0.0000017075472925031877
+    },
+    "samples": [
+      {
+        "time": 0.0,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.0,
+        "joint": "hips",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.95,
+          "z": 0.0
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.95,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.95,
+          "z": 0.0
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.05,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0885
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0885
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0885
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.05,
+        "joint": "hips",
+        "originalPosition": {
+          "x": 0.009219725008403392,
+          "y": 0.9614988146855319,
+          "z": -0.0885
+        },
+        "extractedPosition": {
+          "x": 0.009219725008403392,
+          "y": 0.9614988146855319,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.0885
+        },
+        "recomposedPosition": {
+          "x": 0.009219725008403392,
+          "y": 0.9614988146855319,
+          "z": -0.0885
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0000017075472925031877
+      },
+      {
+        "time": 0.1,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.17700000000000002
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.17700000000000002
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.17700000000000002
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.1,
+        "joint": "hips",
+        "originalPosition": {
+          "x": 0.017633557568774192,
+          "y": 0.969021130325903,
+          "z": -0.17700000000000002
+        },
+        "extractedPosition": {
+          "x": 0.017633557568774192,
+          "y": 0.969021130325903,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.17700000000000002
+        },
+        "recomposedPosition": {
+          "x": 0.017633557568774192,
+          "y": 0.969021130325903,
+          "z": -0.17700000000000002
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.2,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35400000000000004
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35400000000000004
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35400000000000004
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.2,
+        "joint": "hips",
+        "originalPosition": {
+          "x": 0.028531695488854605,
+          "y": 0.9617557050458494,
+          "z": -0.35400000000000004
+        },
+        "extractedPosition": {
+          "x": 0.028531695488854605,
+          "y": 0.9617557050458494,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35400000000000004
+        },
+        "recomposedPosition": {
+          "x": 0.028531695488854605,
+          "y": 0.9617557050458494,
+          "z": -0.35400000000000004
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.25,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.4425
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.4425
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.4425
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.25,
+        "joint": "hips",
+        "originalPosition": {
+          "x": 0.0298356568610482,
+          "y": 0.95,
+          "z": -0.4425
+        },
+        "extractedPosition": {
+          "x": 0.0298356568610482,
+          "y": 0.95,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.4425
+        },
+        "recomposedPosition": {
+          "x": 0.0298356568610482,
+          "y": 0.95,
+          "z": -0.4425
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.3,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.531
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.531
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.531
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.3,
+        "joint": "hips",
+        "originalPosition": {
+          "x": 0.02853169548885461,
+          "y": 0.9382442949541505,
+          "z": -0.531
+        },
+        "extractedPosition": {
+          "x": 0.02853169548885461,
+          "y": 0.9382442949541505,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.531
+        },
+        "recomposedPosition": {
+          "x": 0.02853169548885461,
+          "y": 0.9382442949541505,
+          "z": -0.531
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.5,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.885
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.885
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.885
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.5,
+        "joint": "hips",
+        "originalPosition": {
+          "x": 3.673940397442059e-18,
+          "y": 0.95,
+          "z": -0.885
+        },
+        "extractedPosition": {
+          "x": 3.673940397442059e-18,
+          "y": 0.95,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.885
+        },
+        "recomposedPosition": {
+          "x": 3.673940397442059e-18,
+          "y": 0.95,
+          "z": -0.885
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.75,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.3275000000000001
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.3275000000000001
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.3275000000000001
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.75,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -0.029835656861048197,
+          "y": 0.95,
+          "z": -1.3275000000000001
+        },
+        "extractedPosition": {
+          "x": -0.029835656861048197,
+          "y": 0.95,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.3275000000000001
+        },
+        "recomposedPosition": {
+          "x": -0.029835656861048197,
+          "y": 0.95,
+          "z": -1.3275000000000001
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.85,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.5045
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.5045
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.5045
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.85,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -0.024137553438927494,
+          "y": 0.9313945270084729,
+          "z": -1.5045
+        },
+        "extractedPosition": {
+          "x": -0.024137553438927494,
+          "y": 0.9313945270084729,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.5045
+        },
+        "recomposedPosition": {
+          "x": -0.024137553438927494,
+          "y": 0.9313945270084729,
+          "z": -1.5045
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0000017075472925031877
+      },
+      {
+        "time": 0.9,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.593
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.593
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.593
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.9,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -0.0176335575687742,
+          "y": 0.9309788696740969,
+          "z": -1.593
+        },
+        "extractedPosition": {
+          "x": -0.0176335575687742,
+          "y": 0.9309788696740969,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.593
+        },
+        "recomposedPosition": {
+          "x": -0.0176335575687742,
+          "y": 0.9309788696740969,
+          "z": -1.593
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.925,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.63725
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.63725
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.63725
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.925,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -0.013559963861399047,
+          "y": 0.9340975450363633,
+          "z": -1.63725
+        },
+        "extractedPosition": {
+          "x": -0.013559963861399047,
+          "y": 0.9340975450363633,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.63725
+        },
+        "recomposedPosition": {
+          "x": -0.013559963861399047,
+          "y": 0.9340975450363633,
+          "z": -1.63725
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.95,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.6815
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.6815
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.6815
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.95,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -0.00921972500840341,
+          "y": 0.938501185314468,
+          "z": -1.6815
+        },
+        "extractedPosition": {
+          "x": -0.00921972500840341,
+          "y": 0.938501185314468,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.6815
+        },
+        "recomposedPosition": {
+          "x": -0.00921972500840341,
+          "y": 0.938501185314468,
+          "z": -1.6815
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0000017075472925031877
+      },
+      {
+        "time": 0.975,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7257500000000001
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7257500000000001
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7257500000000001
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.975,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -0.004678013043399603,
+          "y": 0.943898950353863,
+          "z": -1.7257500000000001
+        },
+        "extractedPosition": {
+          "x": -0.004678013043399603,
+          "y": 0.943898950353863,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7257500000000001
+        },
+        "recomposedPosition": {
+          "x": -0.004678013043399603,
+          "y": 0.943898950353863,
+          "z": -1.7257500000000001
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0000017075472925031877
+      },
+      {
+        "time": 0.99,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7523
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7523
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7523
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 0.99,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -0.0018712052173598462,
+          "y": 0.9475595801415452,
+          "z": -1.7523
+        },
+        "extractedPosition": {
+          "x": -0.0018712052173598462,
+          "y": 0.9475595801415452,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7523
+        },
+        "recomposedPosition": {
+          "x": -0.0018712052173598462,
+          "y": 0.9475595801415452,
+          "z": -1.7523
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0000017075472925031877
+      },
+      {
+        "time": 1.0,
+        "joint": "root",
+        "originalPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.77
+        },
+        "extractedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.77
+        },
+        "recomposedPosition": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.77
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      },
+      {
+        "time": 1.0,
+        "joint": "hips",
+        "originalPosition": {
+          "x": -7.347880794884118e-18,
+          "y": 0.95,
+          "z": -1.77
+        },
+        "extractedPosition": {
+          "x": -7.347880794884118e-18,
+          "y": 0.95,
+          "z": 0.0
+        },
+        "deltaTranslation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.77
+        },
+        "recomposedPosition": {
+          "x": -7.347880794884118e-18,
+          "y": 0.95,
+          "z": -1.77
+        },
+        "positionErrorMetres": 0.0,
+        "rotationErrorDegrees": 0.0
+      }
+    ]
+  },
+  "seam": {
+    "clean": {
+      "repaired": false,
+      "seamPositionError": 2.7755575615628914e-17,
+      "seamRotationDegrees": 0.0,
+      "metadata": {
+        "status": "clean",
+        "repaired": false,
+        "seamPositionError": 2.7755575615628914e-17,
+        "seamRotationDegrees": 0.0,
+        "velocitySpikeRatio": 0.2514388653294193,
+        "velocitySeamJump": 0.0010374545082885763,
+        "velocityInteriorMaxDiff": 0.10785818668580305,
+        "velocitySpike": false,
+        "windowSeconds": 0.0,
+        "trimmed": false,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      }
+    },
+    "injectedBefore": {
+      "seamPositionError": 0.011452231831685361,
+      "seamRotationDegrees": 0.4999999999999031
+    },
+    "repaired": {
+      "repaired": true,
+      "seamPositionError": 5.878636355539141e-18,
+      "seamRotationDegrees": 0.0,
+      "metadata": {
+        "status": "repaired",
+        "repaired": true,
+        "seamPositionError": 5.878636355539141e-18,
+        "seamRotationDegrees": 0.0,
+        "velocitySpikeRatio": 0.2672417907359884,
+        "velocitySeamJump": 0.04109091499223172,
+        "velocityInteriorMaxDiff": 0.31397416146879076,
+        "velocitySpike": false,
+        "windowSeconds": 0.1,
+        "trimmed": false,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [
+        {
+          "stage": "import",
+          "code": "loop.seam_repaired",
+          "severity": "info",
+          "message": "Corrected seam discontinuity over 0.1s window (position 0.01145 m -> 0.00000 m, rotation 0.5000 deg -> 0.0000 deg).",
+          "resourceId": "walk_straight_177"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "times": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.25,
+      0.3,
+      0.5,
+      0.75,
+      0.85,
+      0.9,
+      0.925,
+      0.95,
+      0.975,
+      0.99,
+      1.0
+    ],
+    "original": {
+      "clipId": "walk_straight_177",
+      "skeletonFingerprint": "skel-v1-93adb57b466acacc",
+      "duration": 1.0,
+      "samples": [
+        {
+          "time": 0.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.05,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0885
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.009219725008403392,
+            "y": 0.9614988146855319,
+            "z": -0.0885
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.006146444637412635,
+            "w": 0.9999811104307517
+          }
+        },
+        {
+          "time": 0.1,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.17700000000000002
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.017633557568774192,
+            "y": 0.969021130325903,
+            "z": -0.17700000000000002
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01175543428130688,
+            "w": 0.9999309024951964
+          }
+        },
+        {
+          "time": 0.2,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.35400000000000004
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.028531695488854605,
+            "y": 0.9617557050458494,
+            "z": -0.35400000000000004
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          }
+        },
+        {
+          "time": 0.25,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.4425
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0298356568610482,
+            "y": 0.95,
+            "z": -0.4425
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01988912639257531,
+            "w": 0.9998021917616207
+          }
+        },
+        {
+          "time": 0.3,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.531
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.02853169548885461,
+            "y": 0.9382442949541505,
+            "z": -0.531
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          }
+        },
+        {
+          "time": 0.5,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.885
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 3.673940397442059e-18,
+            "y": 0.95,
+            "z": -0.885
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.4492935982947064e-18,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.75,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.3275000000000001
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.029835656861048197,
+            "y": 0.95,
+            "z": -1.3275000000000001
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.01988912639257531,
+            "w": 0.9998021917616207
+          }
+        },
+        {
+          "time": 0.85,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.5045
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.024137553438927494,
+            "y": 0.9313945270084729,
+            "z": -1.5045
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.016091007829646575,
+            "w": 0.9998705313524477
+          }
+        },
+        {
+          "time": 0.9,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.593
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.0176335575687742,
+            "y": 0.9309788696740969,
+            "z": -1.593
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.011755434281306884,
+            "w": 0.9999309024951964
+          }
+        },
+        {
+          "time": 0.925,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.63725
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.013559963861399047,
+            "y": 0.9340975450363633,
+            "z": -1.63725
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.009039852781876228,
+            "w": 0.9999591396960588
+          }
+        },
+        {
+          "time": 0.95,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.6815
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.00921972500840341,
+            "y": 0.938501185314468,
+            "z": -1.6815
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.006146444637412648,
+            "w": 0.9999811104307517
+          }
+        },
+        {
+          "time": 0.975,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7257500000000001
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.004678013043399603,
+            "y": 0.943898950353863,
+            "z": -1.7257500000000001
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0031186703068254015,
+            "w": 0.9999951369359339
+          }
+        },
+        {
+          "time": 0.99,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7523
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.0018712052173598462,
+            "y": 0.9475595801415452,
+            "z": -1.7523
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.001247469821358208,
+            "w": 0.9999992219092196
+          }
+        },
+        {
+          "time": 1.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.77
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -7.347880794884118e-18,
+            "y": 0.95,
+            "z": -1.77
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -4.898587196589413e-18,
+            "w": 1.0
+          }
+        }
+      ]
+    },
+    "extracted": {
+      "clipId": "walk_straight_177",
+      "skeletonFingerprint": "skel-v1-93adb57b466acacc",
+      "duration": 1.0,
+      "samples": [
+        {
+          "time": 0.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.05,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.009219725008403392,
+            "y": 0.9614988146855319,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.006146444637412635,
+            "w": 0.9999811104307517
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0885
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.1,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.017633557568774192,
+            "y": 0.969021130325903,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01175543428130688,
+            "w": 0.9999309024951964
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.17700000000000002
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.2,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.028531695488854605,
+            "y": 0.9617557050458494,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.35400000000000004
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.25,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0298356568610482,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.4425
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.3,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.02853169548885461,
+            "y": 0.9382442949541505,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.531
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.5,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 3.673940397442059e-18,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.4492935982947064e-18,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.885
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.75,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.029835656861048197,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.3275000000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.85,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.024137553438927494,
+            "y": 0.9313945270084729,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.016091007829646575,
+            "w": 0.9998705313524477
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.5045
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.9,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.0176335575687742,
+            "y": 0.9309788696740969,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.011755434281306884,
+            "w": 0.9999309024951964
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.593
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.925,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.013559963861399047,
+            "y": 0.9340975450363633,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.009039852781876228,
+            "w": 0.9999591396960588
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.63725
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.95,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.00921972500840341,
+            "y": 0.938501185314468,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.006146444637412648,
+            "w": 0.9999811104307517
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.6815
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.975,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.004678013043399603,
+            "y": 0.943898950353863,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0031186703068254015,
+            "w": 0.9999951369359339
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7257500000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.99,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.0018712052173598462,
+            "y": 0.9475595801415452,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.001247469821358208,
+            "w": 0.9999992219092196
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7523
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 1.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -7.347880794884118e-18,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -4.898587196589413e-18,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.77
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ]
+    },
+    "corrupted": {
+      "clipId": "walk_straight_177",
+      "skeletonFingerprint": "skel-v1-93adb57b466acacc",
+      "duration": 1.0,
+      "samples": [
+        {
+          "time": 0.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.05,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.009219725008403392,
+            "y": 0.9614988146855319,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.006146444637412635,
+            "w": 0.9999811104307517
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0885
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.1,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.017633557568774192,
+            "y": 0.969021130325903,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01175543428130688,
+            "w": 0.9999309024951964
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.17700000000000002
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.2,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.028531695488854605,
+            "y": 0.9617557050458494,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.35400000000000004
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.25,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0298356568610482,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.4425
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.3,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.02853169548885461,
+            "y": 0.9382442949541505,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.531
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.5,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 3.673940397442059e-18,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.4492935982947064e-18,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.885
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.75,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.029835656861048197,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.3275000000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.85,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.024137553438927494,
+            "y": 0.9313945270084729,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.016091007829646575,
+            "w": 0.9998705313524477
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.5045
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.9,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.0176335575687742,
+            "y": 0.9309788696740969,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.011755434281306884,
+            "w": 0.9999309024951964
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.593
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.925,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.013559963861399047,
+            "y": 0.9340975450363633,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.009039852781876228,
+            "w": 0.9999591396960588
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.63725
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.95,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.00921972500840341,
+            "y": 0.938501185314468,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.006146444637412648,
+            "w": 0.9999811104307517
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.6815
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.975,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.003678013043399607,
+            "y": 0.943898950353863,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0020278431899688233,
+            "w": 0.9999979439238846
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7257500000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.99,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0009287947826401525,
+            "y": 0.9475595801415452,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.001806855062934522,
+            "w": 0.9999983676360585
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7523
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 1.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.003999999999999993,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.004363309284746571,
+            "w": 0.9999904807207345
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.77
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ]
+    },
+    "repaired": {
+      "clipId": "walk_straight_177",
+      "skeletonFingerprint": "skel-v1-93adb57b466acacc",
+      "duration": 1.0,
+      "samples": [
+        {
+          "time": 0.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.05,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.009219725008403392,
+            "y": 0.9614988146855319,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.006146444637412635,
+            "w": 0.9999811104307517
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0885
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.1,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.017633557568774192,
+            "y": 0.969021130325903,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01175543428130688,
+            "w": 0.9999309024951964
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.17700000000000002
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.2,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.028531695488854605,
+            "y": 0.9617557050458494,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.35400000000000004
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.25,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0298356568610482,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.4425
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.3,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.02853169548885461,
+            "y": 0.9382442949541505,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01901998336171832,
+            "w": 0.9998191037547343
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.531
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.5,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 3.673940397442059e-18,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.4492935982947064e-18,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.885
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.75,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.029835656861048197,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.3275000000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.85,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.024137553438927494,
+            "y": 0.9313945270084729,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.016091007829646575,
+            "w": 0.9998705313524477
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.5045
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.9,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.0176335575687742,
+            "y": 0.9309788696740969,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.011755434281306884,
+            "w": 0.9999309024951964
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.593
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.925,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.013622463861399169,
+            "y": 0.9340975450363633,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.009108026898990686,
+            "w": 0.9999585210627525
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.63725
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.95,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.009719725008403728,
+            "y": 0.938501185314468,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.006691848784742524,
+            "w": 0.9999776093292501
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.6815
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.975,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.005365513043399963,
+            "y": 0.943898950353863,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.0038686118754587377,
+            "w": 0.9999925168930802
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7257500000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.99,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.0020149552173600346,
+            "y": 0.9475595801415452,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.001404276608352972,
+            "w": 0.9999990140031175
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.7523
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 1.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 2.6645352590998014e-18,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.6020852139652106e-18,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.77
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ]
+    },
+    "trimmed025To075": {
+      "clipId": "walk_straight_177",
+      "skeletonFingerprint": "skel-v1-93adb57b466acacc",
+      "duration": 0.5,
+      "samples": [
+        {
+          "time": 0.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0298356568610482,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.1,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.024137553438927494,
+            "y": 0.9313945270084728,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01609100782964657,
+            "w": 0.9998705313524477
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.177
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.25,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 3.673940397442059e-18,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.4492935982947064e-18,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.4425
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.5,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.029835656861048197,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.8850000000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ]
+    },
+    "rephasedAt025": {
+      "clipId": "walk_straight_177",
+      "skeletonFingerprint": "skel-v1-93adb57b466acacc",
+      "duration": 1.0,
+      "samples": [
+        {
+          "time": 0.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0298356568610482,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.1,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.024137553438927494,
+            "y": 0.9313945270084728,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01609100782964657,
+            "w": 0.9998705313524477
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.177
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.25,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 3.673940397442059e-18,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 2.4492935982947064e-18,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.4425
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.5,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": -0.029835656861048197,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -0.885
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 0.75,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.3275000000000001
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        },
+        {
+          "time": 1.0,
+          "rootWorld": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rootWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "hipsWorld": {
+            "x": 0.0298356568610482,
+            "y": 0.95,
+            "z": 0.0
+          },
+          "hipsWorldRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.01988912639257531,
+            "w": 0.9998021917616207
+          },
+          "rootTrackTranslation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -1.77
+          },
+          "rootTrackRotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          }
+        }
+      ]
+    }
+  },
+  "eventPlacement": {
+    "trimmed025To075": {
+      "markers": [
+        {
+          "id": "contact_left",
+          "time": 0.0,
+          "metadata": {
+            "event": "touchdown",
+            "provenance": "authored"
+          }
+        },
+        {
+          "id": "contact_right",
+          "time": 0.5,
+          "metadata": {
+            "event": "touchdown",
+            "provenance": "authored"
+          }
+        },
+        {
+          "id": "mid_left",
+          "time": 0.25,
+          "metadata": {
+            "event": "mid_stance"
+          }
+        }
+      ],
+      "contactWindows": [
+        {
+          "id": "left_stance",
+          "side": "left",
+          "startTime": 0.0,
+          "endTime": 0.25,
+          "loaded": true
+        },
+        {
+          "id": "right_stance",
+          "side": "right",
+          "startTime": 0.44999999999999996,
+          "endTime": 0.5,
+          "loaded": true
+        }
+      ]
+    },
+    "rephasedAt025": {
+      "markers": [
+        {
+          "id": "contact_left",
+          "time": 0.0,
+          "metadata": {
+            "event": "touchdown",
+            "provenance": "authored"
+          }
+        },
+        {
+          "id": "contact_right",
+          "time": 0.5,
+          "metadata": {
+            "event": "touchdown",
+            "provenance": "authored"
+          }
+        },
+        {
+          "id": "mid_left",
+          "time": 0.25,
+          "metadata": {
+            "event": "mid_stance"
+          }
+        }
+      ],
+      "contactWindows": [
+        {
+          "id": "left_stance",
+          "side": "left",
+          "startTime": 0.0,
+          "endTime": 0.25,
+          "loaded": true
+        },
+        {
+          "id": "left_stance_wrapped",
+          "side": "left",
+          "startTime": 0.95,
+          "endTime": 1.0,
+          "loaded": true
+        },
+        {
+          "id": "right_stance",
+          "side": "right",
+          "startTime": 0.44999999999999996,
+          "endTime": 0.7,
+          "loaded": true
+        }
+      ]
+    }
+  },
+  "integration": {
+    "cycleDisplacement": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": -1.77
+    },
+    "cycleRotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+    },
+    "cycles": 100,
+    "distanceMetres": 177.0000000000002,
+    "expectedMetres": 177.0,
+    "errorMetres": 1.9895196601282805e-13
+  },
+  "turning": {
+    "unwrappedYawRadians": 1.5707963267948963,
+    "cycleDisplacement": {
+      "x": 0.9999999999999999,
+      "y": 0.0,
+      "z": -1.0
+    },
+    "cycleRotation": {
+      "x": -0.0,
+      "y": -0.7071067811865474,
+      "z": -0.0,
+      "w": 0.7071067811865476
+    },
+    "cyclePositions": [
+      {
+        "cycle": 1,
+        "position": {
+          "x": 0.9999999999999999,
+          "y": 0.0,
+          "z": -1.0
+        },
+        "yawDegrees": 89.99999999999997
+      },
+      {
+        "cycle": 2,
+        "position": {
+          "x": 2.0,
+          "y": 0.0,
+          "z": -7.771561172376096e-16
+        },
+        "yawDegrees": 179.99999999999997
+      },
+      {
+        "cycle": 3,
+        "position": {
+          "x": 1.0000000000000009,
+          "y": 0.0,
+          "z": 0.9999999999999999
+        },
+        "yawDegrees": -90.00000000000004
+      },
+      {
+        "cycle": 4,
+        "position": {
+          "x": 4.440892098500626e-16,
+          "y": 0.0,
+          "z": 9.992007221626409e-16
+        },
+        "yawDegrees": -6.997220299219738e-14
+      }
+    ]
+  },
+  "jump": {
+    "extractedVerticalPeakMetres": 0.8,
+    "planarOnlyRootTrackPeakMetres": 0.0,
+    "repairStatus": "skippedNonLoopClassification",
+    "skippedVerticalPeakMetres": 0.8
+  },
+  "trimRepair": {
+    "trimRangeSeconds": [
+      0.25,
+      0.75
+    ],
+    "beforeRepair": {
+      "repaired": false,
+      "seamPositionError": 0.046784550179241505,
+      "seamRotationDegrees": 2.5482747539033856,
+      "metadata": {
+        "status": "skippedExplicitNonLoop",
+        "repaired": false,
+        "seamPositionError": 0.046784550179241505,
+        "seamRotationDegrees": 2.5482747539033856,
+        "velocitySpikeRatio": 1.9539925233402755e-8,
+        "velocitySeamJump": 1.9539925233402755e-14,
+        "velocityInteriorMaxDiff": 0.030655447181488493,
+        "velocitySpike": false,
+        "windowSeconds": 0.0,
+        "trimmed": true,
+        "loop": false,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [
+        {
+          "stage": "import",
+          "code": "loop.explicit_non_loop",
+          "severity": "info",
+          "message": "Loop seam repair skipped because loop=false.",
+          "resourceId": "walk_small_seam"
+        }
+      ],
+      "status": "skippedExplicitNonLoop"
+    },
+    "afterRepair": {
+      "repaired": true,
+      "seamPositionError": 1.734723475976807e-18,
+      "seamRotationDegrees": 0.0000017075472925031877,
+      "metadata": {
+        "status": "repaired",
+        "repaired": true,
+        "seamPositionError": 1.734723475976807e-18,
+        "seamRotationDegrees": 0.0000017075472925031877,
+        "velocitySpikeRatio": 1.0547551802532558,
+        "velocitySeamJump": 0.1607407812507633,
+        "velocityInteriorMaxDiff": 0.23286102633410743,
+        "velocitySpike": false,
+        "windowSeconds": 0.1,
+        "trimmed": true,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [
+        {
+          "stage": "import",
+          "code": "loop.seam_repaired",
+          "severity": "info",
+          "message": "Corrected seam discontinuity over 0.1s window (position 0.04678 m -> 0.00000 m, rotation 2.5483 deg -> 0.0000 deg).",
+          "resourceId": "walk_small_seam"
+        }
+      ],
+      "status": "repaired"
+    }
+  },
+  "rawPreserve": {
+    "preserveClean": {
+      "repaired": false,
+      "seamPositionError": 2.7755575615628914e-17,
+      "seamRotationDegrees": 0.0,
+      "metadata": {
+        "status": "clean",
+        "repaired": false,
+        "seamPositionError": 2.7755575615628914e-17,
+        "seamRotationDegrees": 0.0,
+        "velocitySpikeRatio": 0.2514388653294193,
+        "velocitySeamJump": 0.0010374545082885763,
+        "velocityInteriorMaxDiff": 0.10785818668580305,
+        "velocitySpike": false,
+        "windowSeconds": 0.0,
+        "trimmed": false,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [],
+      "status": "clean"
+    },
+    "rawOutAndBack": {
+      "repaired": false,
+      "seamPositionError": 2.7755575615628914e-17,
+      "seamRotationDegrees": 0.0,
+      "metadata": {
+        "status": "rejected",
+        "repaired": false,
+        "seamPositionError": 2.7755575615628914e-17,
+        "seamRotationDegrees": 0.0,
+        "velocitySpikeRatio": 19.081136687728026,
+        "velocitySeamJump": 3.135853898029601,
+        "velocityInteriorMaxDiff": 0.1643431389518013,
+        "velocitySpike": true,
+        "windowSeconds": 0.1,
+        "trimmed": false,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [
+        {
+          "stage": "import",
+          "code": "loop.seam_unrepaired",
+          "severity": "error",
+          "message": "No pose track channel could be corrected within the repair window.",
+          "resourceId": "walk_straight_177",
+          "remediation": "Fix the source cycle or pass loop=false for non-loop clips."
+        }
+      ],
+      "status": "rejected"
+    },
+    "preserveOutAndBack": {
+      "repaired": false,
+      "seamPositionError": 2.7755575615628914e-17,
+      "seamRotationDegrees": 0.0,
+      "metadata": {
+        "status": "rejected",
+        "repaired": false,
+        "seamPositionError": 2.7755575615628914e-17,
+        "seamRotationDegrees": 0.0,
+        "velocitySpikeRatio": 19.081136687728026,
+        "velocitySeamJump": 3.135853898029601,
+        "velocityInteriorMaxDiff": 0.1643431389518013,
+        "velocitySpike": true,
+        "windowSeconds": 0.1,
+        "trimmed": false,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [
+        {
+          "stage": "import",
+          "code": "loop.seam_unrepaired",
+          "severity": "error",
+          "message": "No pose track channel could be corrected within the repair window.",
+          "resourceId": "walk_straight_177",
+          "remediation": "Fix the source cycle or pass loop=false for non-loop clips."
+        }
+      ],
+      "status": "rejected"
+    },
+    "rawUntaggedJump": {
+      "repaired": false,
+      "seamPositionError": 0.0,
+      "seamRotationDegrees": 0.0,
+      "metadata": {
+        "status": "rejected",
+        "repaired": false,
+        "seamPositionError": 0.0,
+        "seamRotationDegrees": 0.0,
+        "velocitySpikeRatio": 28.99999999999469,
+        "velocitySeamJump": 6.186666666666655,
+        "velocityInteriorMaxDiff": 0.213333333333372,
+        "velocitySpike": true,
+        "windowSeconds": 0.1,
+        "trimmed": false,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [
+        {
+          "stage": "import",
+          "code": "loop.seam_unrepaired",
+          "severity": "error",
+          "message": "No pose track channel could be corrected within the repair window.",
+          "resourceId": "jump_vertical",
+          "remediation": "Fix the source cycle or pass loop=false for non-loop clips."
+        }
+      ],
+      "status": "rejected",
+      "rootTrackYPeakMetres": 0.8
+    },
+    "preserveUntaggedJump": {
+      "repaired": false,
+      "seamPositionError": 0.0,
+      "seamRotationDegrees": 0.0,
+      "metadata": {
+        "status": "rejected",
+        "repaired": false,
+        "seamPositionError": 0.0,
+        "seamRotationDegrees": 0.0,
+        "velocitySpikeRatio": 28.99999999999469,
+        "velocitySeamJump": 6.186666666666655,
+        "velocityInteriorMaxDiff": 0.213333333333372,
+        "velocitySpike": true,
+        "windowSeconds": 0.1,
+        "trimmed": false,
+        "loop": true,
+        "maxVelocitySpikeFactor": 2.0
+      },
+      "diagnostics": [
+        {
+          "stage": "import",
+          "code": "loop.seam_unrepaired",
+          "severity": "error",
+          "message": "No pose track channel could be corrected within the repair window.",
+          "resourceId": "jump_vertical",
+          "remediation": "Fix the source cycle or pass loop=false for non-loop clips."
+        }
+      ],
+      "status": "rejected",
+      "rootTrackYPeakMetres": 0.8
+    },
+    "velocityTrace": {
+      "preserveClean": {
+        "sampleIndices": [
+          0,
+          1,
+          2,
+          3,
+          117,
+          118,
+          119,
+          120
+        ],
+        "samples": [
+          {
+            "index": 0,
+            "time": 0.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.0
+            }
+          },
+          {
+            "index": 1,
+            "time": 0.008333333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.01475
+            }
+          },
+          {
+            "index": 2,
+            "time": 0.016666666666666666,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.0295
+            }
+          },
+          {
+            "index": 3,
+            "time": 0.025,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.04425
+            }
+          },
+          {
+            "index": 117,
+            "time": 0.975,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.7257500000000001
+            }
+          },
+          {
+            "index": 118,
+            "time": 0.9833333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.7405
+            }
+          },
+          {
+            "index": 119,
+            "time": 0.9916666666666667,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.7552500000000002
+            }
+          },
+          {
+            "index": 120,
+            "time": 1.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.77
+            }
+          }
+        ],
+        "intervalVelocities": [
+          {
+            "intervalIndex": 0,
+            "startTime": 0.0,
+            "endTime": 0.008333333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.77
+            }
+          },
+          {
+            "intervalIndex": 1,
+            "startTime": 0.008333333333333333,
+            "endTime": 0.016666666666666666,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.77
+            }
+          },
+          {
+            "intervalIndex": 2,
+            "startTime": 0.016666666666666666,
+            "endTime": 0.025,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.77
+            }
+          },
+          {
+            "intervalIndex": 117,
+            "startTime": 0.975,
+            "endTime": 0.9833333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.7699999999999783
+            }
+          },
+          {
+            "intervalIndex": 118,
+            "startTime": 0.9833333333333333,
+            "endTime": 0.9916666666666667,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.7700000000000315
+            }
+          },
+          {
+            "intervalIndex": 119,
+            "startTime": 0.9916666666666667,
+            "endTime": 1.0,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.7699999999999783
+            }
+          }
+        ],
+        "firstIntervalVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.77
+        },
+        "lastIntervalVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.7699999999999783
+        },
+        "rawSeamJumpVector": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 2.1760371282653068e-14
+        }
+      },
+      "rawOutAndBack": {
+        "sampleIndices": [
+          0,
+          1,
+          2,
+          3,
+          117,
+          118,
+          119,
+          120
+        ],
+        "samples": [
+          {
+            "index": 0,
+            "time": 0.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.0
+            }
+          },
+          {
+            "index": 1,
+            "time": 0.008333333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.013066057908456682
+            }
+          },
+          {
+            "index": 2,
+            "time": 0.016666666666666666,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.026132115816913364
+            }
+          },
+          {
+            "index": 3,
+            "time": 0.025,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.039198173725370045
+            }
+          },
+          {
+            "index": 117,
+            "time": 0.975,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.03919817372537021
+            }
+          },
+          {
+            "index": 118,
+            "time": 0.9833333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.02613211581691355
+            }
+          },
+          {
+            "index": 119,
+            "time": 0.9916666666666667,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.013066057908456719
+            }
+          },
+          {
+            "index": 120,
+            "time": 1.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -6.123233995736766e-17
+            }
+          }
+        ],
+        "intervalVelocities": [
+          {
+            "intervalIndex": 0,
+            "startTime": 0.0,
+            "endTime": 0.008333333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.5679269490148018
+            }
+          },
+          {
+            "intervalIndex": 1,
+            "startTime": 0.008333333333333333,
+            "endTime": 0.016666666666666666,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.5679269490148018
+            }
+          },
+          {
+            "intervalIndex": 2,
+            "startTime": 0.016666666666666666,
+            "endTime": 0.025,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -1.5679269490148016
+            }
+          },
+          {
+            "intervalIndex": 117,
+            "startTime": 0.975,
+            "endTime": 0.9833333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.5679269490147991
+            }
+          },
+          {
+            "intervalIndex": 118,
+            "startTime": 0.9833333333333333,
+            "endTime": 0.9916666666666667,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.56792694901482
+            }
+          },
+          {
+            "intervalIndex": 119,
+            "startTime": 0.9916666666666667,
+            "endTime": 1.0,
+            "velocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 1.567926949014799
+            }
+          }
+        ],
+        "firstIntervalVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.5679269490148018
+        },
+        "lastIntervalVelocity": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.567926949014799
+        },
+        "rawSeamJumpVector": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 3.135853898029601
+        }
+      },
+      "rawUntaggedJump": {
+        "sampleIndices": [
+          0,
+          1,
+          2,
+          3,
+          117,
+          118,
+          119,
+          120
+        ],
+        "samples": [
+          {
+            "index": 0,
+            "time": 0.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 1,
+            "time": 0.008333333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.025777777777777778,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 2,
+            "time": 0.016666666666666666,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.051555555555555556,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 3,
+            "time": 0.025,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.07733333333333334,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 117,
+            "time": 0.975,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0773333333333334,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 118,
+            "time": 0.9833333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.05155555555555572,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 119,
+            "time": 0.9916666666666667,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.025777777777777677,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 120,
+            "time": 1.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        ],
+        "intervalVelocities": [
+          {
+            "intervalIndex": 0,
+            "startTime": 0.0,
+            "endTime": 0.008333333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": 3.0933333333333333,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 1,
+            "startTime": 0.008333333333333333,
+            "endTime": 0.016666666666666666,
+            "velocity": {
+              "x": 0.0,
+              "y": 3.0933333333333333,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 2,
+            "startTime": 0.016666666666666666,
+            "endTime": 0.025,
+            "velocity": {
+              "x": 0.0,
+              "y": 3.0933333333333337,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 117,
+            "startTime": 0.975,
+            "endTime": 0.9833333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": -3.093333333333322,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 118,
+            "startTime": 0.9833333333333333,
+            "endTime": 0.9916666666666667,
+            "velocity": {
+              "x": 0.0,
+              "y": -3.0933333333333652,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 119,
+            "startTime": 0.9916666666666667,
+            "endTime": 1.0,
+            "velocity": {
+              "x": 0.0,
+              "y": -3.0933333333333213,
+              "z": 0.0
+            }
+          }
+        ],
+        "firstIntervalVelocity": {
+          "x": 0.0,
+          "y": 3.0933333333333333,
+          "z": 0.0
+        },
+        "lastIntervalVelocity": {
+          "x": 0.0,
+          "y": -3.0933333333333213,
+          "z": 0.0
+        },
+        "rawSeamJumpVector": {
+          "x": 0.0,
+          "y": 6.186666666666655,
+          "z": 0.0
+        }
+      },
+      "preserveUntaggedJump": {
+        "sampleIndices": [
+          0,
+          1,
+          2,
+          3,
+          117,
+          118,
+          119,
+          120
+        ],
+        "samples": [
+          {
+            "index": 0,
+            "time": 0.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 1,
+            "time": 0.008333333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.025777777777777778,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 2,
+            "time": 0.016666666666666666,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.051555555555555556,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 3,
+            "time": 0.025,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.07733333333333334,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 117,
+            "time": 0.975,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0773333333333334,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 118,
+            "time": 0.9833333333333333,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.05155555555555572,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 119,
+            "time": 0.9916666666666667,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.025777777777777677,
+              "z": 0.0
+            }
+          },
+          {
+            "index": 120,
+            "time": 1.0,
+            "rootWorldPosition": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        ],
+        "intervalVelocities": [
+          {
+            "intervalIndex": 0,
+            "startTime": 0.0,
+            "endTime": 0.008333333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": 3.0933333333333333,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 1,
+            "startTime": 0.008333333333333333,
+            "endTime": 0.016666666666666666,
+            "velocity": {
+              "x": 0.0,
+              "y": 3.0933333333333333,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 2,
+            "startTime": 0.016666666666666666,
+            "endTime": 0.025,
+            "velocity": {
+              "x": 0.0,
+              "y": 3.0933333333333337,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 117,
+            "startTime": 0.975,
+            "endTime": 0.9833333333333333,
+            "velocity": {
+              "x": 0.0,
+              "y": -3.093333333333322,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 118,
+            "startTime": 0.9833333333333333,
+            "endTime": 0.9916666666666667,
+            "velocity": {
+              "x": 0.0,
+              "y": -3.0933333333333652,
+              "z": 0.0
+            }
+          },
+          {
+            "intervalIndex": 119,
+            "startTime": 0.9916666666666667,
+            "endTime": 1.0,
+            "velocity": {
+              "x": 0.0,
+              "y": -3.0933333333333213,
+              "z": 0.0
+            }
+          }
+        ],
+        "firstIntervalVelocity": {
+          "x": 0.0,
+          "y": 3.0933333333333333,
+          "z": 0.0
+        },
+        "lastIntervalVelocity": {
+          "x": 0.0,
+          "y": -3.0933333333333213,
+          "z": 0.0
+        },
+        "rawSeamJumpVector": {
+          "x": 0.0,
+          "y": 6.186666666666655,
+          "z": 0.0
+        }
+      }
+    }
+  },
+  "cubicRephase": {
+    "probeTimes": [
+      0.0,
+      0.05,
+      0.15,
+      0.25,
+      0.4,
+      0.5,
+      0.55,
+      0.75,
+      0.9,
+      0.99,
+      1.0
+    ],
+    "maxCurveError": 1.1102230246251565e-16,
+    "maxTrackError": 1.1102230246251565e-16,
+    "newCurveTimes": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "newCurveValues": [
+      -1.0,
+      0.5,
+      3.0,
+      1.0,
+      0.0,
+      1.0,
+      -1.0,
+      0.5,
+      3.0
+    ],
+    "startKey": {
+      "in": -1.0,
+      "value": 0.5,
+      "out": 3.0
+    },
+    "endKey": {
+      "in": -1.0,
+      "value": 0.5,
+      "out": 3.0
+    },
+    "trackStartKeyX": {
+      "in": -1.0,
+      "value": 0.5,
+      "out": 3.0
+    },
+    "trackEndKeyX": {
+      "in": -1.0,
+      "value": 0.5,
+      "out": 3.0
+    }
+  }
+}

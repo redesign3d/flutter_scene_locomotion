@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "skeleton": "../fixtures/e2e_character.glb",
+  "animations": [
+    "../fixtures/motions"
+  ],
+  "output": "../out/glb_bundle",
+  "profile": "mixamo",
+  "clips": [
+    {
+      "source": "../fixtures/motions/walk.glb",
+      "clipId": "walk",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "walk"
+      ]
+    },
+    {
+      "source": "../fixtures/motions/run.glb",
+      "clipId": "run",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "run"
+      ]
+    },
+    {
+      "source": "../fixtures/motions/idle.glb",
+      "clipId": "idle",
+      "loop": true,
+      "semanticTags": [
+        "idle"
+      ]
+    }
+  ],
+  "basis": {
+    "rightAxis": "+X",
+    "upAxis": "+Y",
+    "forwardAxis": "-Z",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0,
+    "facingOffsetRadians": 0.0
+  }
+}

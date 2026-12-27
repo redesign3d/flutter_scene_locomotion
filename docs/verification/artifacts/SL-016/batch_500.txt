@@ -1,0 +1,4 @@
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/configs/batch_500_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/out
+exit=0 elapsed=10.369s clips=500 unique=500
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/configs/batch_500_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/out
+exit=0 elapsed=2.117s rewritten=['import-report.json', 'library.json']

@@ -1,0 +1,31 @@
+{
+  "cacheArtifactKeysEqual": true,
+  "cacheContainsRootPath": false,
+  "commands": [
+    "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 det A caf\u00e9 \u7a7a\u9593 z9ylu4yu/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 det A caf\u00e9 \u7a7a\u9593 z9ylu4yu/out",
+    "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 det B \u7a7a\u9593 hp5geygr/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 det B \u7a7a\u9593 hp5geygr/out",
+    "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 moved caf\u00e9 \u7a7a\u9593 n4bcrcr6/workspace/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 moved caf\u00e9 \u7a7a\u9593 n4bcrcr6/workspace/out"
+  ],
+  "crossRootByteIdentical": {
+    "character.glb": true,
+    "clips/idle.motion": true,
+    "clips/run.motion": true,
+    "clips/walk.motion": true,
+    "library.json": true,
+    "skeleton.json": true
+  },
+  "exits": [
+    0,
+    0,
+    0
+  ],
+  "movedLibraryMatchesOriginal": true,
+  "movedPayloadHashesMatchOriginal": true,
+  "movedWarmRewritten": [
+    "import-report.json",
+    "library.json"
+  ],
+  "rootA": "/var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 det A caf\u00e9 \u7a7a\u9593 z9ylu4yu",
+  "rootB": "/var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 det B \u7a7a\u9593 hp5geygr",
+  "rootMoved": "/var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 moved caf\u00e9 \u7a7a\u9593 n4bcrcr6/workspace"
+}

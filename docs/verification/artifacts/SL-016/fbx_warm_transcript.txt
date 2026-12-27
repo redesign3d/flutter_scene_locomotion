@@ -1,0 +1,12 @@
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/configs/skinned_mixamo_fbx.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/out --blender /Applications/Blender.app/Contents/MacOS/Blender
+exit=0 elapsed=1.872s
+STDOUT:
+imported 2 clip(s) to /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/out
+clip run: clips/run.motion
+clip walk: clips/walk.motion
+report: /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/out/import-report.json
+
+STDERR:
+warning: [contacts/contacts.sliding] [run] Near-ground foot landmarks moved faster than 0.5 m/s for 0.225 s (max 3.927 m/s).
+warning: [contacts/contacts.sliding] [walk] Near-ground foot landmarks moved faster than 0.5 m/s for 0.592 s (max 2.262 m/s).
+

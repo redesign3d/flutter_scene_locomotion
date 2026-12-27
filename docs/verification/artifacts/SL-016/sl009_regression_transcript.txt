@@ -1,0 +1,30 @@
+$ fvm flutter test test/import/cli_config_test.dart test/import/cli_pipeline_test.dart test/import/cli_fbx_test.dart
+00:00 +0: loading /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart
+00:00 +0: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: import path and glob helpers normalizes, joins, relativizes and rejects traversal
+00:00 +1: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: import path and glob helpers matches includes/excludes globs deterministically
+00:00 +2: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: ImportConfig resolution resolves config paths from the config file directory
+00:00 +3: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: ImportConfig resolution explicit CLI flags override config and config overrides defaults
+00:00 +4: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: ImportConfig resolution documented defaults require skeleton and output
+00:00 +5: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: ImportConfig resolution rejects unsupported schema, unknown fields and traversal ids
+00:00 +6: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: ImportConfig resolution frame trims validate fps and negative ranges
+00:00 +7: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: canonical source model basis round-trips and validates axes, handedness and units
+00:00 +8: /Users/simon/development/scene_locomotion/test/import/cli_config_test.dart: canonical source model joints default bind TRS to rest and skeleton lookups work
+00:00 +9: /Users/simon/development/scene_locomotion/test/import/cli_pipeline_test.dart: import CLI end-to-end runs from paths with spaces and non-ASCII and publishes a decodable library
+00:01 +10: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:01 +11: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:01 +12: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:01 +13: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:01 +14: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:01 +15: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:01 +16: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:01 +17: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:02 +18: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:02 +19: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:02 +20: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:02 +21: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:02 +22: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:03 +23: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:03 +24: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: generic FBX CLI imports SL-010 skinned + animation FBX onto character.glb target
+00:04 +25: /Users/simon/development/scene_locomotion/test/import/cli_fbx_test.dart: mixamo FBX CLI imports animation-only FBX onto character.glb target for binding
+00:07 +26: All tests passed!
+SL009_EXIT=0

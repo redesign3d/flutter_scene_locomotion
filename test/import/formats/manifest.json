@@ -1,0 +1,359 @@
+{
+  "generator": "test/import/formats/tools/generate_fixtures.dart",
+  "rights": "CC0-1.0 original synthetic fixtures authored for this repository",
+  "fixtures": [
+    {
+      "id": "equivalent_glb",
+      "path": "fixtures/equivalent_glb.glb",
+      "sha256": "ea0f8bf2cec031dfa0f9409333a41b554f2355d808ed067d49d6f30ed20e7192",
+      "bytes": 4592,
+      "description": "Skinned GLB with embedded BIN: 3-joint character (TRS + matrix node), 2 skin joints in reversed palette order, mesh, Walk (shared sampler, byteStride, sparse rotation, STEP, non-skeletal CameraRig channel) and CubicTurn (CUBICSPLINE translation/rotation, independent time arrays).",
+      "format": "glb",
+      "axes": "+X right, +Y up, -Z coordinate forward, facingOffsetRadians pi",
+      "units": "metre",
+      "fps": 0,
+      "takes": [
+        "Walk",
+        "CubicTurn"
+      ],
+      "durationsSeconds": {
+        "Walk": 0.5,
+        "CubicTurn": 1.0
+      },
+      "joints": [
+        "Root",
+        "Hips",
+        "Spine"
+      ],
+      "skinJointPalette": [
+        "Spine",
+        "Hips"
+      ]
+    },
+    {
+      "id": "equivalent_external_gltf",
+      "path": "fixtures/equivalent_external.gltf",
+      "sha256": "36c7264db1e63ab9e85906388d687069a31843abc32ca17f1b157b4417fb8deb",
+      "bytes": 3876,
+      "description": "Same glTF document as equivalent_glb with buffers[0].uri \"equivalent_external.bin\" resolved through GltfImportOptions.",
+      "format": "gltf",
+      "bufferUri": "equivalent_external.bin",
+      "takes": [
+        "Walk",
+        "CubicTurn"
+      ]
+    },
+    {
+      "id": "equivalent_external_bin",
+      "path": "fixtures/equivalent_external.bin",
+      "sha256": "f7cb57e8f0e8fbeccb0c09151dc9e347d828ed78acba0ca03ee8c5f6376ae842",
+      "bytes": 720,
+      "description": "Binary buffer referenced by equivalent_external.gltf.",
+      "format": "bin"
+    },
+    {
+      "id": "equivalent_data_uri_gltf",
+      "path": "fixtures/equivalent_data_uri.gltf",
+      "sha256": "399da35ca3cd91a37816f8cdc1f05b6921e3d184ca37969dcc8f069abd3af213",
+      "bytes": 4850,
+      "description": "Same glTF document as equivalent_glb with buffers[0].uri as a base64 data URI.",
+      "format": "gltf",
+      "takes": [
+        "Walk",
+        "CubicTurn"
+      ]
+    },
+    {
+      "id": "malformed_buffer",
+      "path": "fixtures/malformed_buffer.glb",
+      "sha256": "3931a608d76857f4760fcdf0a1b5af19f7b2008cf1b6d18d94a872061943c836",
+      "bytes": 4592,
+      "description": "GLB buffer byteLength exceeds embedded BIN chunk length.",
+      "format": "glb"
+    },
+    {
+      "id": "unknown_required_extension",
+      "path": "fixtures/unknown_required_extension.glb",
+      "sha256": "882b447bc4ac710cb9c6189e5c9f91f2d72fae0b0c15f61051f882b2cade17b1",
+      "bytes": 4724,
+      "description": "GLB requiring unsupported extensions.",
+      "format": "glb"
+    },
+    {
+      "id": "broken_hierarchy",
+      "path": "fixtures/broken_hierarchy.glb",
+      "sha256": "4f665ae451a978dc831387fe3862fc821dd95fa6c36453f584cf337b0bd6ab1c",
+      "bytes": 4608,
+      "description": "Node 2 lists itself as a child (self-cycle).",
+      "format": "glb"
+    },
+    {
+      "id": "short_frames",
+      "path": "fixtures/short_frames.glb",
+      "sha256": "d92bbbd2dc1702f950704bbbf32853ecbe17ceccf91d7d128001c86d3064d531",
+      "bytes": 4592,
+      "description": "Walk Hips translation output has 2 frames for 3 input keys (gltf.short_frame).",
+      "format": "glb"
+    },
+    {
+      "id": "mixed_sample_counts",
+      "path": "fixtures/mixed_sample_counts.glb",
+      "sha256": "ba653d2182138b9147bc6c5cead93705ad41d3c83681fb3f94271c10721c6f19",
+      "bytes": 4592,
+      "description": "Walk Hips translation input has 2 times but output retains 3 frames (gltf.mixed_sample_counts).",
+      "format": "glb"
+    },
+    {
+      "id": "unsupported_interpolation",
+      "path": "fixtures/unsupported_interpolation.glb",
+      "sha256": "993395f9bc63d57a282a680a6a332703596045b97095f0f5fbe0cff0754a1ac9",
+      "bytes": 4592,
+      "description": "Walk sampler uses unsupported interpolation BEZIER.",
+      "format": "glb"
+    },
+    {
+      "id": "bvh_known",
+      "path": "fixtures/bvh_known.bvh",
+      "sha256": "c375caa032ad2bc2d6c9c0a3cca6d78b10d34e2951e5439a2508f7c7ce298e00",
+      "bytes": 761,
+      "description": "3-frame BVH chain Hips -> Spine -> End Site with known world coordinates; frame 0 is a zero-rotation reference/T-pose.",
+      "format": "bvh",
+      "units": "declared by importer basis (metre fixture basis)",
+      "fps": 2.0,
+      "frames": 3,
+      "durationSeconds": 1.0,
+      "joints": [
+        "Hips",
+        "Spine",
+        "End Site"
+      ],
+      "knownWorldEndSite": [
+        [
+          0.0,
+          1.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5
+        ],
+        [
+          0.0,
+          3.5,
+          0.0
+        ]
+      ]
+    },
+    {
+      "id": "bvh_order_zxy",
+      "path": "fixtures/bvh_order_zxy.bvh",
+      "sha256": "7d36ada247f8c133bc499ac2c79dd2601c39cf76c68d4376358f312bfb379c0d",
+      "bytes": 444,
+      "description": "4-frame BVH with Zrotation Xrotation Yrotation channel order; same local rotations as bvh_order_xyz.",
+      "format": "bvh",
+      "fps": 4.0,
+      "frames": 4,
+      "durationSeconds": 0.75,
+      "rotationOrder": "ZXY",
+      "joints": [
+        "Hips",
+        "Spine",
+        "End Site"
+      ]
+    },
+    {
+      "id": "bvh_order_xyz",
+      "path": "fixtures/bvh_order_xyz.bvh",
+      "sha256": "e5491904e8634f694901fd36dd2214e2d1857bcb27f48edf5084db15fcef595f",
+      "bytes": 805,
+      "description": "4-frame BVH with Xrotation Yrotation Zrotation channel order; equivalent motion to bvh_order_zxy.",
+      "format": "bvh",
+      "fps": 4.0,
+      "frames": 4,
+      "durationSeconds": 0.75,
+      "rotationOrder": "XYZ",
+      "joints": [
+        "Hips",
+        "Spine",
+        "End Site"
+      ],
+      "perFrameQuaternionsReference": [
+        [
+          -0.11101294820868345,
+          0.056083705471641904,
+          0.16538508194855173,
+          0.9783550061094679
+        ],
+        [
+          0.21658146551865237,
+          -0.16715904446866275,
+          -0.22122146235530635,
+          0.9360616364532284
+        ],
+        [
+          -0.019306619621501694,
+          0.2272728442028864,
+          0.29836398432966965,
+          0.9267973033957565
+        ],
+        [
+          -0.25696634443052807,
+          0.1635371698761614,
+          -0.1117698640428977,
+          0.9459024206495821
+        ]
+      ]
+    },
+    {
+      "id": "bvh_malformed_hierarchy",
+      "path": "fixtures/bvh_malformed_hierarchy.bvh",
+      "sha256": "8bc849f7ec3e6c6255076f6b14c832cfd16efe0666497325d1331af266d2ff67",
+      "bytes": 80,
+      "description": "Unknown token BOGUS inside the joint body.",
+      "format": "bvh"
+    },
+    {
+      "id": "bvh_unsupported_channel",
+      "path": "fixtures/bvh_unsupported_channel.bvh",
+      "sha256": "a91f2fa3ed9e81c7a8aeac182c89a97ce0c637fd541271dac426f4b867d45785",
+      "bytes": 115,
+      "description": "Joint declares unsupported Wrotation channel.",
+      "format": "bvh"
+    },
+    {
+      "id": "bvh_short_frame",
+      "path": "fixtures/bvh_short_frame.bvh",
+      "sha256": "79ce77c62031476d360c8198d8533321a9261818f6444ff0386fbc4f35631c46",
+      "bytes": 167,
+      "description": "Second motion frame has 5 values for 6 channels.",
+      "format": "bvh"
+    },
+    {
+      "id": "bvh_frame_count_mismatch",
+      "path": "fixtures/bvh_frame_count_mismatch.bvh",
+      "sha256": "7a1a58c9cdbca6fbe30bed784af9b5835d552f378c381f5c0febf8bfafb489ac",
+      "bytes": 121,
+      "description": "Frames declares 3 but only one frame line exists.",
+      "format": "bvh"
+    },
+    {
+      "id": "bvh_missing_motion",
+      "path": "fixtures/bvh_missing_motion.bvh",
+      "sha256": "50624ecc2b86f200af45afb602c7fb4f4abcc97c09aff2d3b50a48e0f2c48ff2",
+      "bytes": 82,
+      "description": "No MOTION section.",
+      "format": "bvh"
+    },
+    {
+      "id": "bvh_invalid_frame_time",
+      "path": "fixtures/bvh_invalid_frame_time.bvh",
+      "sha256": "d03e507de4bc89b015e4a8c2128ac3ec8291223f655c2a0a25aa3940a6a2eb7b",
+      "bytes": 119,
+      "description": "Frame Time is zero.",
+      "format": "bvh"
+    }
+  ],
+  "failureCases": [
+    {
+      "id": "gltf_malformed_buffer",
+      "fixture": "malformed_buffer.glb",
+      "expectedCode": "gltf.malformed_buffer"
+    },
+    {
+      "id": "gltf_unknown_required_extension",
+      "fixture": "unknown_required_extension.glb",
+      "expectedCode": "gltf.unsupported_extension",
+      "expectedNames": [
+        "KHR_animation_pointer",
+        "EXT_test_required"
+      ]
+    },
+    {
+      "id": "gltf_broken_hierarchy",
+      "fixture": "broken_hierarchy.glb",
+      "expectedCode": "gltf.broken_hierarchy"
+    },
+    {
+      "id": "gltf_short_frames",
+      "fixture": "short_frames.glb",
+      "expectedCode": "gltf.short_frame"
+    },
+    {
+      "id": "gltf_mixed_sample_counts",
+      "fixture": "mixed_sample_counts.glb",
+      "expectedCode": "gltf.mixed_sample_counts"
+    },
+    {
+      "id": "gltf_unsupported_interpolation",
+      "fixture": "unsupported_interpolation.glb",
+      "expectedCode": "gltf.unsupported_interpolation"
+    },
+    {
+      "id": "gltf_nonexistent_take",
+      "fixture": "equivalent_glb.glb",
+      "options": {
+        "takeNames": [
+          "MissingTake"
+        ]
+      },
+      "expectedCode": "gltf.nonexistent_take"
+    },
+    {
+      "id": "gltf_external_buffer_unavailable",
+      "fixture": "equivalent_external.gltf",
+      "options": {
+        "resolveExternal": null
+      },
+      "expectedCode": "gltf.external_buffer_unavailable"
+    },
+    {
+      "id": "bvh_missing_basis",
+      "fixture": "bvh_known.bvh",
+      "options": {
+        "basis": null
+      },
+      "expectedCode": "bvh.missing_basis"
+    },
+    {
+      "id": "bvh_malformed_hierarchy",
+      "fixture": "bvh_malformed_hierarchy.bvh",
+      "expectedCode": "bvh.malformed_hierarchy"
+    },
+    {
+      "id": "bvh_unsupported_channel",
+      "fixture": "bvh_unsupported_channel.bvh",
+      "expectedCode": "bvh.unsupported_channel"
+    },
+    {
+      "id": "bvh_short_frame",
+      "fixture": "bvh_short_frame.bvh",
+      "expectedCode": "bvh.short_frame"
+    },
+    {
+      "id": "bvh_frame_count_mismatch",
+      "fixture": "bvh_frame_count_mismatch.bvh",
+      "expectedCode": "bvh.invalid_frame_count"
+    },
+    {
+      "id": "bvh_missing_motion",
+      "fixture": "bvh_missing_motion.bvh",
+      "expectedCode": "bvh.missing_motion"
+    },
+    {
+      "id": "bvh_invalid_frame_time",
+      "fixture": "bvh_invalid_frame_time.bvh",
+      "expectedCode": "bvh.invalid_frame_time"
+    },
+    {
+      "id": "bvh_nonexistent_take",
+      "fixture": "bvh_known.bvh",
+      "options": {
+        "takeNames": [
+          "MissingTake"
+        ]
+      },
+      "expectedCode": "bvh.nonexistent_take"
+    }
+  ]
+}

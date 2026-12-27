@@ -1,0 +1,892 @@
+{
+  "blenderToolVersion": {
+    "executable": "/Applications/Blender.app/Contents/MacOS/Blender",
+    "status": "available",
+    "supported": true,
+    "supportedVersions": [
+      "4.2.2",
+      "5.3.0"
+    ],
+    "version": "4.2.2"
+  },
+  "cacheArtifacts": {
+    "character:character": "e12c3f7bb8a7a03364c80a0dac83672d01236e9b85858e013b3791cd564b0d4e",
+    "clip:run": "5dff736b2d1ee353030c72d1c5da2d78d23fbfaae676bb60a2d8cc57e1679ec4",
+    "clip:walk": "35bd84071c8337dfe63caada00e63478d39ea9cc2fc15abde60aeb89e7d95ff2",
+    "skeleton:skeleton": "f63d7b310f3b2960405951baaafb8f501b5bdef6e5ba2229471e7c1f248c8389"
+  },
+  "coldCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/configs/skinned_mixamo_fbx.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/out --blender /Applications/Blender.app/Contents/MacOS/Blender",
+  "coldElapsed": 6.018,
+  "coldExit": 0,
+  "coldStderr": "warning: [contacts/contacts.sliding] [run] Near-ground foot landmarks moved faster than 0.5 m/s for 0.225 s (max 3.927 m/s).\nwarning: [contacts/contacts.sliding] [walk] Near-ground foot landmarks moved faster than 0.5 m/s for 0.592 s (max 2.262 m/s).\n",
+  "coldStdout": "imported 2 clip(s) to /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/out\nclip run: clips/run.motion\nclip walk: clips/walk.motion\nreport: /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/out/import-report.json\n",
+  "manifest": {
+    "clipIds": [
+      "run",
+      "walk"
+    ],
+    "clips": {
+      "run": {
+        "byteLength": 30936,
+        "contentId": "3634f79157a35c84c820b9d40628cb0d7b8a32766f677ff91f3d7470e2a2cc0a",
+        "path": "clips/run.motion",
+        "take": "MixamoRun"
+      },
+      "walk": {
+        "byteLength": 33184,
+        "contentId": "fdaeb02ad864cbf556c451bebff0199ba742541051dd42d3d5f346751b465123",
+        "path": "clips/walk.motion",
+        "take": "MixamoWalk"
+      }
+    },
+    "skeletonFingerprint": "skel-v1-842935097969da53"
+  },
+  "outputs": {
+    "character.glb": {
+      "bytes": 12308,
+      "sha256": "46a0aa5502174e364b31a694e8331127b98005e551681ceea6cb12eee83911b6"
+    },
+    "clips/run.motion": {
+      "bytes": 30936,
+      "sha256": "64c08fbdb0acb9f4fbd02853096f5c299b7b0f2dab85d3761a90b11ea7d0a46e"
+    },
+    "clips/walk.motion": {
+      "bytes": 33184,
+      "sha256": "e1c3bc952e9920a61445e849404c6021bf6ed4304237e1c57037ecf1ea3972ea"
+    },
+    "import-report.json": {
+      "bytes": 75352,
+      "sha256": "f2fe5b22ecab79f1ef57952c31e7080659d892971c3e223ce2fda2a3b72962e5"
+    },
+    "library.json": {
+      "bytes": 8134,
+      "sha256": "9c8a156de21045b2869bf630432e6d36477884fd71456dfa50a42f27eec52cf3"
+    },
+    "skeleton.json": {
+      "bytes": 9186,
+      "sha256": "116ed8e192e2d6e01dcc628df3d080863ab06c0ee3f6c92c74e20c69a209d651"
+    }
+  },
+  "profile": "mixamo",
+  "skeletonSummary": {
+    "basis": {
+      "facingOffsetRadians": 0.0,
+      "forwardAxis": "-Z",
+      "rightAxis": "+X",
+      "rightHanded": true,
+      "unitScaleMetres": 1.0,
+      "upAxis": "+Y"
+    },
+    "fingerprint": "skel-v1-842935097969da53",
+    "format": "fbx",
+    "jointCount": 20,
+    "metadata": {
+      "basisMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bindToRestAdjustment": {
+        "adjustedJointCount": 0,
+        "joints": [],
+        "maxRotationDeltaDegrees": 0.0,
+        "maxScaleDelta": 0.0,
+        "maxTranslationDeltaMetres": 0.0
+      },
+      "boneLengths": {
+        "head": 0.125,
+        "hips": 1.0,
+        "leftFoot": 0.5,
+        "leftHand": 0.25,
+        "leftLowerArm": 0.25,
+        "leftLowerLeg": 0.5,
+        "leftShoulder": 0.13975424859373686,
+        "leftUpperArm": 0.125,
+        "leftUpperLeg": 0.125,
+        "neck": 0.125,
+        "rightFoot": 0.5,
+        "rightHand": 0.25,
+        "rightLowerArm": 0.25,
+        "rightLowerLeg": 0.5,
+        "rightShoulder": 0.13975424859373686,
+        "rightUpperArm": 0.125,
+        "rightUpperLeg": 0.125,
+        "spine": 0.25,
+        "spine1": 0.25,
+        "spine2": 0.25
+      },
+      "canonicalParents": {
+        "head": "neck",
+        "hips": null,
+        "leftFoot": "leftLowerLeg",
+        "leftHand": "leftLowerArm",
+        "leftLowerArm": "leftUpperArm",
+        "leftLowerLeg": "leftUpperLeg",
+        "leftShoulder": "spine2",
+        "leftUpperArm": "leftShoulder",
+        "leftUpperLeg": "hips",
+        "neck": "spine2",
+        "node_21": null,
+        "rightFoot": "rightLowerLeg",
+        "rightHand": "rightLowerArm",
+        "rightLowerArm": "rightUpperArm",
+        "rightLowerLeg": "rightUpperLeg",
+        "rightShoulder": "spine2",
+        "rightUpperArm": "rightShoulder",
+        "rightUpperLeg": "hips",
+        "spine": "hips",
+        "spine1": "spine",
+        "spine2": "spine1"
+      },
+      "derivedFromCharacterGlb": true,
+      "facingAppliedToRootPaths": [
+        "MixamoRig"
+      ],
+      "facingOffsetRadians": 0.0,
+      "forwardAxis": "-Z",
+      "hierarchy": [
+        {
+          "sourceId": "node_21",
+          "sourceParentId": null,
+          "sourcePath": "MixamoRig",
+          "targetId": "node_21",
+          "targetParentId": null,
+          "targetPath": "MixamoRig"
+        },
+        {
+          "sourceId": "node_19",
+          "sourceParentId": "node_21",
+          "sourcePath": "MixamoRig/mixamorig:Hips",
+          "targetId": "hips",
+          "targetParentId": "node_21",
+          "targetPath": "MixamoRig/Hips"
+        },
+        {
+          "sourceId": "node_12",
+          "sourceParentId": "node_19",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine",
+          "targetId": "spine",
+          "targetParentId": "hips",
+          "targetPath": "MixamoRig/Hips/Spine"
+        },
+        {
+          "sourceId": "node_11",
+          "sourceParentId": "node_12",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1",
+          "targetId": "spine1",
+          "targetParentId": "spine",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1"
+        },
+        {
+          "sourceId": "node_10",
+          "sourceParentId": "node_11",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2",
+          "targetId": "spine2",
+          "targetParentId": "spine1",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2"
+        },
+        {
+          "sourceId": "node_1",
+          "sourceParentId": "node_10",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck",
+          "targetId": "neck",
+          "targetParentId": "spine2",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/Neck"
+        },
+        {
+          "sourceId": "node_0",
+          "sourceParentId": "node_1",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head",
+          "targetId": "head",
+          "targetParentId": "neck",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/Neck/Head"
+        },
+        {
+          "sourceId": "node_5",
+          "sourceParentId": "node_10",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder",
+          "targetId": "leftShoulder",
+          "targetParentId": "spine2",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder"
+        },
+        {
+          "sourceId": "node_4",
+          "sourceParentId": "node_5",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm",
+          "targetId": "leftUpperArm",
+          "targetParentId": "leftShoulder",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm"
+        },
+        {
+          "sourceId": "node_3",
+          "sourceParentId": "node_4",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm",
+          "targetId": "leftLowerArm",
+          "targetParentId": "leftUpperArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm"
+        },
+        {
+          "sourceId": "node_2",
+          "sourceParentId": "node_3",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm/mixamorig:LeftHand",
+          "targetId": "leftHand",
+          "targetParentId": "leftLowerArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand"
+        },
+        {
+          "sourceId": "node_9",
+          "sourceParentId": "node_10",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder",
+          "targetId": "rightShoulder",
+          "targetParentId": "spine2",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder"
+        },
+        {
+          "sourceId": "node_8",
+          "sourceParentId": "node_9",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm",
+          "targetId": "rightUpperArm",
+          "targetParentId": "rightShoulder",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm"
+        },
+        {
+          "sourceId": "node_7",
+          "sourceParentId": "node_8",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm",
+          "targetId": "rightLowerArm",
+          "targetParentId": "rightUpperArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm"
+        },
+        {
+          "sourceId": "node_6",
+          "sourceParentId": "node_7",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm/mixamorig:RightHand",
+          "targetId": "rightHand",
+          "targetParentId": "rightLowerArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand"
+        },
+        {
+          "sourceId": "node_15",
+          "sourceParentId": "node_19",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg",
+          "targetId": "leftUpperLeg",
+          "targetParentId": "hips",
+          "targetPath": "MixamoRig/Hips/LeftUpperLeg"
+        },
+        {
+          "sourceId": "node_14",
+          "sourceParentId": "node_15",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg",
+          "targetId": "leftLowerLeg",
+          "targetParentId": "leftUpperLeg",
+          "targetPath": "MixamoRig/Hips/LeftUpperLeg/LeftLowerLeg"
+        },
+        {
+          "sourceId": "node_13",
+          "sourceParentId": "node_14",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg/mixamorig:LeftFoot",
+          "targetId": "leftFoot",
+          "targetParentId": "leftLowerLeg",
+          "targetPath": "MixamoRig/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"
+        },
+        {
+          "sourceId": "node_18",
+          "sourceParentId": "node_19",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg",
+          "targetId": "rightUpperLeg",
+          "targetParentId": "hips",
+          "targetPath": "MixamoRig/Hips/RightUpperLeg"
+        },
+        {
+          "sourceId": "node_17",
+          "sourceParentId": "node_18",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg",
+          "targetId": "rightLowerLeg",
+          "targetParentId": "rightUpperLeg",
+          "targetPath": "MixamoRig/Hips/RightUpperLeg/RightLowerLeg"
+        },
+        {
+          "sourceId": "node_16",
+          "sourceParentId": "node_17",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg/mixamorig:RightFoot",
+          "targetId": "rightFoot",
+          "targetParentId": "rightLowerLeg",
+          "targetPath": "MixamoRig/Hips/RightUpperLeg/RightLowerLeg/RightFoot"
+        }
+      ],
+      "inverseBasisMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "inverseBindValidation": [
+        {
+          "comparedAgainstBindWorld": 20,
+          "entries": 20,
+          "maxAbsEntryError": 1.6292067073209182e-07,
+          "maxTranslationErrorMetres": 1.4921397450962104e-13,
+          "name": "MixamoRig"
+        }
+      ],
+      "mapping": [
+        {
+          "confidence": 1.0,
+          "method": "passThrough",
+          "sourceId": "node_21",
+          "sourceName": "MixamoRig",
+          "sourcePath": "MixamoRig",
+          "strippedNamespace": false,
+          "targetId": "node_21",
+          "targetPath": "MixamoRig"
+        },
+        {
+          "baseName": "Hips",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_19",
+          "sourceName": "mixamorig:Hips",
+          "sourcePath": "MixamoRig/mixamorig:Hips",
+          "strippedNamespace": true,
+          "targetId": "hips",
+          "targetPath": "MixamoRig/Hips"
+        },
+        {
+          "baseName": "Spine",
+          "canonicalParentId": "hips",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_12",
+          "sourceName": "mixamorig:Spine",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine",
+          "strippedNamespace": true,
+          "targetId": "spine",
+          "targetPath": "MixamoRig/Hips/Spine"
+        },
+        {
+          "baseName": "Spine1",
+          "canonicalParentId": "spine",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_11",
+          "sourceName": "mixamorig:Spine1",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1",
+          "strippedNamespace": true,
+          "targetId": "spine1",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1"
+        },
+        {
+          "baseName": "Spine2",
+          "canonicalParentId": "spine1",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_10",
+          "sourceName": "mixamorig:Spine2",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2",
+          "strippedNamespace": true,
+          "targetId": "spine2",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2"
+        },
+        {
+          "baseName": "Neck",
+          "canonicalParentId": "spine2",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_1",
+          "sourceName": "mixamorig:Neck",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck",
+          "strippedNamespace": true,
+          "targetId": "neck",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/Neck"
+        },
+        {
+          "baseName": "Head",
+          "canonicalParentId": "neck",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_0",
+          "sourceName": "mixamorig:Head",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head",
+          "strippedNamespace": true,
+          "targetId": "head",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/Neck/Head"
+        },
+        {
+          "baseName": "LeftShoulder",
+          "canonicalParentId": "spine2",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_5",
+          "sourceName": "mixamorig:LeftShoulder",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder",
+          "strippedNamespace": true,
+          "targetId": "leftShoulder",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder"
+        },
+        {
+          "baseName": "LeftUpperArm",
+          "canonicalParentId": "leftShoulder",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_4",
+          "sourceName": "mixamorig:LeftUpperArm",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm",
+          "strippedNamespace": true,
+          "targetId": "leftUpperArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm"
+        },
+        {
+          "baseName": "LeftLowerArm",
+          "canonicalParentId": "leftUpperArm",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_3",
+          "sourceName": "mixamorig:LeftLowerArm",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm",
+          "strippedNamespace": true,
+          "targetId": "leftLowerArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm"
+        },
+        {
+          "baseName": "LeftHand",
+          "canonicalParentId": "leftLowerArm",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_2",
+          "sourceName": "mixamorig:LeftHand",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm/mixamorig:LeftHand",
+          "strippedNamespace": true,
+          "targetId": "leftHand",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand"
+        },
+        {
+          "baseName": "RightShoulder",
+          "canonicalParentId": "spine2",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_9",
+          "sourceName": "mixamorig:RightShoulder",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder",
+          "strippedNamespace": true,
+          "targetId": "rightShoulder",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder"
+        },
+        {
+          "baseName": "RightUpperArm",
+          "canonicalParentId": "rightShoulder",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_8",
+          "sourceName": "mixamorig:RightUpperArm",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm",
+          "strippedNamespace": true,
+          "targetId": "rightUpperArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm"
+        },
+        {
+          "baseName": "RightLowerArm",
+          "canonicalParentId": "rightUpperArm",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_7",
+          "sourceName": "mixamorig:RightLowerArm",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm",
+          "strippedNamespace": true,
+          "targetId": "rightLowerArm",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm"
+        },
+        {
+          "baseName": "RightHand",
+          "canonicalParentId": "rightLowerArm",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_6",
+          "sourceName": "mixamorig:RightHand",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm/mixamorig:RightHand",
+          "strippedNamespace": true,
+          "targetId": "rightHand",
+          "targetPath": "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand"
+        },
+        {
+          "baseName": "LeftUpperLeg",
+          "canonicalParentId": "hips",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_15",
+          "sourceName": "mixamorig:LeftUpperLeg",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg",
+          "strippedNamespace": true,
+          "targetId": "leftUpperLeg",
+          "targetPath": "MixamoRig/Hips/LeftUpperLeg"
+        },
+        {
+          "baseName": "LeftLowerLeg",
+          "canonicalParentId": "leftUpperLeg",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_14",
+          "sourceName": "mixamorig:LeftLowerLeg",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg",
+          "strippedNamespace": true,
+          "targetId": "leftLowerLeg",
+          "targetPath": "MixamoRig/Hips/LeftUpperLeg/LeftLowerLeg"
+        },
+        {
+          "baseName": "LeftFoot",
+          "canonicalParentId": "leftLowerLeg",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_13",
+          "sourceName": "mixamorig:LeftFoot",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg/mixamorig:LeftFoot",
+          "strippedNamespace": true,
+          "targetId": "leftFoot",
+          "targetPath": "MixamoRig/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot"
+        },
+        {
+          "baseName": "RightUpperLeg",
+          "canonicalParentId": "hips",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_18",
+          "sourceName": "mixamorig:RightUpperLeg",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg",
+          "strippedNamespace": true,
+          "targetId": "rightUpperLeg",
+          "targetPath": "MixamoRig/Hips/RightUpperLeg"
+        },
+        {
+          "baseName": "RightLowerLeg",
+          "canonicalParentId": "rightUpperLeg",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_17",
+          "sourceName": "mixamorig:RightLowerLeg",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg",
+          "strippedNamespace": true,
+          "targetId": "rightLowerLeg",
+          "targetPath": "MixamoRig/Hips/RightUpperLeg/RightLowerLeg"
+        },
+        {
+          "baseName": "RightFoot",
+          "canonicalParentId": "rightLowerLeg",
+          "confidence": 0.98,
+          "method": "profileNamespace",
+          "sourceId": "node_16",
+          "sourceName": "mixamorig:RightFoot",
+          "sourcePath": "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg/mixamorig:RightFoot",
+          "strippedNamespace": true,
+          "targetId": "rightFoot",
+          "targetPath": "MixamoRig/Hips/RightUpperLeg/RightLowerLeg/RightFoot"
+        }
+      ],
+      "mappingConfidence": 0.9800000000000002,
+      "profile": "mixamo",
+      "requiredTargetJointIds": [
+        "hips",
+        "spine",
+        "spine1",
+        "spine2",
+        "neck",
+        "head",
+        "leftShoulder",
+        "leftUpperArm",
+        "leftLowerArm",
+        "leftHand",
+        "leftUpperLeg",
+        "leftLowerLeg",
+        "leftFoot",
+        "rightShoulder",
+        "rightUpperArm",
+        "rightLowerArm",
+        "rightHand",
+        "rightUpperLeg",
+        "rightLowerLeg",
+        "rightFoot"
+      ],
+      "restAxes": {
+        "head": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hips": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftFoot": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftLowerArm": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftLowerLeg": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftUpperArm": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "leftUpperLeg": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "neck": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "node_21": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightFoot": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightHand": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightLowerArm": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightLowerLeg": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightShoulder": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightUpperArm": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "rightUpperLeg": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "spine": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "spine1": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "spine2": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "rightAxis": "+X",
+      "rightHanded": true,
+      "scale": 1.0,
+      "sourceBasis": {
+        "facingOffsetRadians": 0.0,
+        "forwardAxis": "-Z",
+        "rightAxis": "+X",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "upAxis": "+Y"
+      },
+      "sourceIdToTargetId": {
+        "node_0": "head",
+        "node_1": "neck",
+        "node_10": "spine2",
+        "node_11": "spine1",
+        "node_12": "spine",
+        "node_13": "leftFoot",
+        "node_14": "leftLowerLeg",
+        "node_15": "leftUpperLeg",
+        "node_16": "rightFoot",
+        "node_17": "rightLowerLeg",
+        "node_18": "rightUpperLeg",
+        "node_19": "hips",
+        "node_2": "leftHand",
+        "node_21": "node_21",
+        "node_3": "leftLowerArm",
+        "node_4": "leftUpperArm",
+        "node_5": "leftShoulder",
+        "node_6": "rightHand",
+        "node_7": "rightLowerArm",
+        "node_8": "rightUpperArm",
+        "node_9": "rightShoulder"
+      },
+      "sourcePathToTargetId": {
+        "Hips": "hips",
+        "Hips/LeftUpperLeg": "leftUpperLeg",
+        "Hips/LeftUpperLeg/LeftLowerLeg": "leftLowerLeg",
+        "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot": "leftFoot",
+        "Hips/RightUpperLeg": "rightUpperLeg",
+        "Hips/RightUpperLeg/RightLowerLeg": "rightLowerLeg",
+        "Hips/RightUpperLeg/RightLowerLeg/RightFoot": "rightFoot",
+        "Hips/Spine": "spine",
+        "Hips/Spine/Spine1": "spine1",
+        "Hips/Spine/Spine1/Spine2": "spine2",
+        "Hips/Spine/Spine1/Spine2/LeftShoulder": "leftShoulder",
+        "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm": "leftUpperArm",
+        "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm": "leftLowerArm",
+        "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand": "leftHand",
+        "Hips/Spine/Spine1/Spine2/Neck": "neck",
+        "Hips/Spine/Spine1/Spine2/Neck/Head": "head",
+        "Hips/Spine/Spine1/Spine2/RightShoulder": "rightShoulder",
+        "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm": "rightUpperArm",
+        "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm": "rightLowerArm",
+        "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand": "rightHand",
+        "MixamoRig/Hips": "hips",
+        "MixamoRig/Hips/LeftUpperLeg": "leftUpperLeg",
+        "MixamoRig/Hips/LeftUpperLeg/LeftLowerLeg": "leftLowerLeg",
+        "MixamoRig/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot": "leftFoot",
+        "MixamoRig/Hips/RightUpperLeg": "rightUpperLeg",
+        "MixamoRig/Hips/RightUpperLeg/RightLowerLeg": "rightLowerLeg",
+        "MixamoRig/Hips/RightUpperLeg/RightLowerLeg/RightFoot": "rightFoot",
+        "MixamoRig/Hips/Spine": "spine",
+        "MixamoRig/Hips/Spine/Spine1": "spine1",
+        "MixamoRig/Hips/Spine/Spine1/Spine2": "spine2",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder": "leftShoulder",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm": "leftUpperArm",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm": "leftLowerArm",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand": "leftHand",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/Neck": "neck",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/Neck/Head": "head",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder": "rightShoulder",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm": "rightUpperArm",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm": "rightLowerArm",
+        "MixamoRig/Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand": "rightHand",
+        "MixamoRig/mixamorig:Hips": "hips",
+        "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg": "leftUpperLeg",
+        "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg": "leftLowerLeg",
+        "MixamoRig/mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg/mixamorig:LeftFoot": "leftFoot",
+        "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg": "rightUpperLeg",
+        "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg": "rightLowerLeg",
+        "MixamoRig/mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg/mixamorig:RightFoot": "rightFoot",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine": "spine",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1": "spine1",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2": "spine2",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder": "leftShoulder",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm": "leftUpperArm",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm": "leftLowerArm",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm/mixamorig:LeftHand": "leftHand",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck": "neck",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head": "head",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder": "rightShoulder",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm": "rightUpperArm",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm": "rightLowerArm",
+        "MixamoRig/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm/mixamorig:RightHand": "rightHand",
+        "mixamorig:Hips": "hips",
+        "mixamorig:Hips/mixamorig:LeftUpperLeg": "leftUpperLeg",
+        "mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg": "leftLowerLeg",
+        "mixamorig:Hips/mixamorig:LeftUpperLeg/mixamorig:LeftLowerLeg/mixamorig:LeftFoot": "leftFoot",
+        "mixamorig:Hips/mixamorig:RightUpperLeg": "rightUpperLeg",
+        "mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg": "rightLowerLeg",
+        "mixamorig:Hips/mixamorig:RightUpperLeg/mixamorig:RightLowerLeg/mixamorig:RightFoot": "rightFoot",
+        "mixamorig:Hips/mixamorig:Spine": "spine",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1": "spine1",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2": "spine2",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder": "leftShoulder",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm": "leftUpperArm",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm": "leftLowerArm",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftUpperArm/mixamorig:LeftLowerArm/mixamorig:LeftHand": "leftHand",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck": "neck",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head": "head",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder": "rightShoulder",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm": "rightUpperArm",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm": "rightLowerArm",
+        "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightUpperArm/mixamorig:RightLowerArm/mixamorig:RightHand": "rightHand"
+      },
+      "sourceSkeletonName": "mixamo_full_character.fbx",
+      "targetPathsFromCharacterGlb": true,
+      "unitScaleMetres": 1.0,
+      "upAxis": "+Y"
+    },
+    "skinPaletteCount": 1,
+    "source": "/var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/fixtures/fbx/mixamo_full_character.fbx",
+    "targetSource": "character.glb"
+  },
+  "warmCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/configs/skinned_mixamo_fbx.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_fbx_kc0sukpm/out --blender /Applications/Blender.app/Contents/MacOS/Blender",
+  "warmElapsed": 1.872,
+  "warmExit": 0,
+  "warmRewritten": [
+    "import-report.json",
+    "library.json"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "afterBufferChange": {
+    "characterUnchanged": true,
+    "stepExtChangedCategories": [
+      "referencedFiles"
+    ],
+    "stepExtRewritten": true,
+    "walkKeySame": true,
+    "walkUnchanged": true
+  },
+  "afterSidecarOverride": {
+    "stepExtKeySame": true,
+    "stepExtUnchanged": true,
+    "walkChangedCategories": [
+      "settings",
+      "sidecars"
+    ],
+    "walkRewritten": true
+  },
+  "bufferChangedCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_ref_k30neevv/configs/combined_ext.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_ref_k30neevv/out",
+  "coldCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_ref_k30neevv/configs/combined_ext.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_ref_k30neevv/out",
+  "exits": [
+    0,
+    0,
+    0
+  ],
+  "sidecarCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_ref_k30neevv/configs/combined_sidecar.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_ref_k30neevv/out"
+}

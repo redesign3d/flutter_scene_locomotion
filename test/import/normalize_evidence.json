@@ -1,0 +1,3123 @@
+{
+  "story": "SL-012",
+  "generator": "test/import/normalize_evidence.dart",
+  "canonicalJointIds": [
+    "hips",
+    "spine",
+    "spine1",
+    "spine2",
+    "neck",
+    "head",
+    "leftShoulder",
+    "leftUpperArm",
+    "leftLowerArm",
+    "leftHand",
+    "rightShoulder",
+    "rightUpperArm",
+    "rightLowerArm",
+    "rightHand",
+    "leftUpperLeg",
+    "leftLowerLeg",
+    "leftFoot",
+    "leftToeBase",
+    "rightUpperLeg",
+    "rightLowerLeg",
+    "rightFoot",
+    "rightToeBase"
+  ],
+  "requiredJointIds": [
+    "hips",
+    "spine",
+    "spine1",
+    "spine2",
+    "neck",
+    "head",
+    "leftShoulder",
+    "leftUpperArm",
+    "leftLowerArm",
+    "leftHand",
+    "rightShoulder",
+    "rightUpperArm",
+    "rightLowerArm",
+    "rightHand",
+    "leftUpperLeg",
+    "leftLowerLeg",
+    "leftFoot",
+    "rightUpperLeg",
+    "rightLowerLeg",
+    "rightFoot"
+  ],
+  "bases": [
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Y",
+        "forwardAxis": "-Z",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "facingOffsetRadians": 0.0
+      },
+      "basisMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inverseBasisMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "inverseProductMaxError": 0.0,
+      "targetFingerprint": "skel-v1-1e6e4f61f3a21e7c",
+      "targetJointCount": 22,
+      "mappingConfidence": 1.0,
+      "mappingMethodCounts": {
+        "profile": 22
+      },
+      "mappingReport": [
+        {
+          "sourceId": "Hips",
+          "sourceName": "Hips",
+          "sourcePath": "Armature/Hips",
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Hips"
+        },
+        {
+          "sourceId": "Spine",
+          "sourceName": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourceName": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine1",
+          "canonicalParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourceName": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine2",
+          "canonicalParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourceName": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Neck",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourceName": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Head",
+          "canonicalParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourceName": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourceName": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftArm",
+          "canonicalParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourceName": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftForeArm",
+          "canonicalParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourceName": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftHand",
+          "canonicalParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourceName": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourceName": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightArm",
+          "canonicalParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourceName": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightForeArm",
+          "canonicalParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourceName": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightHand",
+          "canonicalParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourceName": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourceName": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftLeg",
+          "canonicalParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourceName": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftFoot",
+          "canonicalParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourceName": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftToeBase",
+          "canonicalParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourceName": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourceName": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightLeg",
+          "canonicalParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourceName": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightFoot",
+          "canonicalParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourceName": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightToeBase",
+          "canonicalParentId": "rightFoot"
+        }
+      ],
+      "hierarchy": [
+        {
+          "sourceId": "Hips",
+          "sourcePath": "Armature/Hips",
+          "sourceParentId": null,
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "targetParentId": null
+        },
+        {
+          "sourceId": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "sourceParentId": "Hips",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "sourceParentId": "Spine",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "targetParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "sourceParentId": "Spine1",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "targetParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "sourceParentId": "Spine2",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "sourceParentId": "Neck",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "sourceParentId": "LeftShoulder",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "targetParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "sourceParentId": "LeftArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "targetParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "sourceParentId": "LeftForeArm",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "targetParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "sourceParentId": "RightShoulder",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "targetParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "sourceParentId": "RightArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "targetParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "sourceParentId": "RightForeArm",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "targetParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "sourceParentId": "LeftUpLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "targetParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "sourceParentId": "LeftLeg",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "targetParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "sourceParentId": "LeftFoot",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "targetParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "sourceParentId": "RightUpLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "targetParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "sourceParentId": "RightLeg",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "targetParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "sourceParentId": "RightFoot",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "targetParentId": "rightFoot"
+        }
+      ],
+      "bindToRestAdjustment": {
+        "joints": [],
+        "adjustedJointCount": 0,
+        "maxTranslationDeltaMetres": 0.0,
+        "maxRotationDeltaDegrees": 0.0,
+        "maxScaleDelta": 0.0
+      }
+    },
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 0.01,
+        "facingOffsetRadians": 0.0
+      },
+      "basisMatrix": [
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.01,
+        0.0,
+        0.0,
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inverseBasisMatrix": [
+        100.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0,
+        -100.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "inverseProductMaxError": 0.0,
+      "targetFingerprint": "skel-v1-1e6e4f61f3a21e7c",
+      "targetJointCount": 22,
+      "mappingConfidence": 1.0,
+      "mappingMethodCounts": {
+        "profile": 22
+      },
+      "mappingReport": [
+        {
+          "sourceId": "Hips",
+          "sourceName": "Hips",
+          "sourcePath": "Armature/Hips",
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Hips"
+        },
+        {
+          "sourceId": "Spine",
+          "sourceName": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourceName": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine1",
+          "canonicalParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourceName": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine2",
+          "canonicalParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourceName": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Neck",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourceName": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Head",
+          "canonicalParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourceName": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourceName": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftArm",
+          "canonicalParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourceName": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftForeArm",
+          "canonicalParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourceName": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftHand",
+          "canonicalParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourceName": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourceName": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightArm",
+          "canonicalParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourceName": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightForeArm",
+          "canonicalParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourceName": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightHand",
+          "canonicalParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourceName": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourceName": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftLeg",
+          "canonicalParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourceName": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftFoot",
+          "canonicalParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourceName": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftToeBase",
+          "canonicalParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourceName": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourceName": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightLeg",
+          "canonicalParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourceName": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightFoot",
+          "canonicalParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourceName": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightToeBase",
+          "canonicalParentId": "rightFoot"
+        }
+      ],
+      "hierarchy": [
+        {
+          "sourceId": "Hips",
+          "sourcePath": "Armature/Hips",
+          "sourceParentId": null,
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "targetParentId": null
+        },
+        {
+          "sourceId": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "sourceParentId": "Hips",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "sourceParentId": "Spine",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "targetParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "sourceParentId": "Spine1",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "targetParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "sourceParentId": "Spine2",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "sourceParentId": "Neck",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "sourceParentId": "LeftShoulder",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "targetParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "sourceParentId": "LeftArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "targetParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "sourceParentId": "LeftForeArm",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "targetParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "sourceParentId": "RightShoulder",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "targetParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "sourceParentId": "RightArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "targetParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "sourceParentId": "RightForeArm",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "targetParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "sourceParentId": "LeftUpLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "targetParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "sourceParentId": "LeftLeg",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "targetParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "sourceParentId": "LeftFoot",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "targetParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "sourceParentId": "RightUpLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "targetParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "sourceParentId": "RightLeg",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "targetParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "sourceParentId": "RightFoot",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "targetParentId": "rightFoot"
+        }
+      ],
+      "bindToRestAdjustment": {
+        "joints": [],
+        "adjustedJointCount": 0,
+        "maxTranslationDeltaMetres": 0.0,
+        "maxRotationDeltaDegrees": 0.0,
+        "maxScaleDelta": 0.0
+      }
+    },
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Y",
+        "forwardAxis": "-Z",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "facingOffsetRadians": 3.141592653589793
+      },
+      "basisMatrix": [
+        -1.0,
+        0.0,
+        -1.2246467991473532e-16,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.2246467991473532e-16,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inverseBasisMatrix": [
+        -1.0,
+        0.0,
+        1.2246467991473532e-16,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.2246467991473532e-16,
+        0.0,
+        -1.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "inverseProductMaxError": 0.0,
+      "targetFingerprint": "skel-v1-1e6e4f61f3a21e7c",
+      "targetJointCount": 22,
+      "mappingConfidence": 1.0,
+      "mappingMethodCounts": {
+        "profile": 22
+      },
+      "mappingReport": [
+        {
+          "sourceId": "Hips",
+          "sourceName": "Hips",
+          "sourcePath": "Armature/Hips",
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Hips"
+        },
+        {
+          "sourceId": "Spine",
+          "sourceName": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourceName": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine1",
+          "canonicalParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourceName": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine2",
+          "canonicalParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourceName": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Neck",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourceName": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Head",
+          "canonicalParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourceName": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourceName": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftArm",
+          "canonicalParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourceName": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftForeArm",
+          "canonicalParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourceName": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftHand",
+          "canonicalParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourceName": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourceName": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightArm",
+          "canonicalParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourceName": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightForeArm",
+          "canonicalParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourceName": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightHand",
+          "canonicalParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourceName": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourceName": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftLeg",
+          "canonicalParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourceName": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftFoot",
+          "canonicalParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourceName": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftToeBase",
+          "canonicalParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourceName": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourceName": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightLeg",
+          "canonicalParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourceName": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightFoot",
+          "canonicalParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourceName": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightToeBase",
+          "canonicalParentId": "rightFoot"
+        }
+      ],
+      "hierarchy": [
+        {
+          "sourceId": "Hips",
+          "sourcePath": "Armature/Hips",
+          "sourceParentId": null,
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "targetParentId": null
+        },
+        {
+          "sourceId": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "sourceParentId": "Hips",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "sourceParentId": "Spine",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "targetParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "sourceParentId": "Spine1",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "targetParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "sourceParentId": "Spine2",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "sourceParentId": "Neck",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "sourceParentId": "LeftShoulder",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "targetParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "sourceParentId": "LeftArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "targetParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "sourceParentId": "LeftForeArm",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "targetParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "sourceParentId": "RightShoulder",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "targetParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "sourceParentId": "RightArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "targetParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "sourceParentId": "RightForeArm",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "targetParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "sourceParentId": "LeftUpLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "targetParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "sourceParentId": "LeftLeg",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "targetParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "sourceParentId": "LeftFoot",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "targetParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "sourceParentId": "RightUpLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "targetParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "sourceParentId": "RightLeg",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "targetParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "sourceParentId": "RightFoot",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "targetParentId": "rightFoot"
+        }
+      ],
+      "bindToRestAdjustment": {
+        "joints": [],
+        "adjustedJointCount": 0,
+        "maxTranslationDeltaMetres": 0.0,
+        "maxRotationDeltaDegrees": 0.0,
+        "maxScaleDelta": 0.0
+      }
+    },
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Y",
+        "forwardAxis": "+Z",
+        "rightHanded": false,
+        "unitScaleMetres": 1.0,
+        "facingOffsetRadians": 0.0
+      },
+      "basisMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inverseBasisMatrix": [
+        1.0,
+        -0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        1.0,
+        -0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -1.0,
+        0.0,
+        -0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "inverseProductMaxError": 0.0,
+      "targetFingerprint": "skel-v1-1e6e4f61f3a21e7c",
+      "targetJointCount": 22,
+      "mappingConfidence": 1.0,
+      "mappingMethodCounts": {
+        "profile": 22
+      },
+      "mappingReport": [
+        {
+          "sourceId": "Hips",
+          "sourceName": "Hips",
+          "sourcePath": "Armature/Hips",
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Hips"
+        },
+        {
+          "sourceId": "Spine",
+          "sourceName": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourceName": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine1",
+          "canonicalParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourceName": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Spine2",
+          "canonicalParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourceName": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Neck",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourceName": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "Head",
+          "canonicalParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourceName": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourceName": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftArm",
+          "canonicalParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourceName": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftForeArm",
+          "canonicalParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourceName": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftHand",
+          "canonicalParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourceName": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourceName": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightArm",
+          "canonicalParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourceName": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightForeArm",
+          "canonicalParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourceName": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightHand",
+          "canonicalParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourceName": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourceName": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftLeg",
+          "canonicalParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourceName": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftFoot",
+          "canonicalParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourceName": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "LeftToeBase",
+          "canonicalParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourceName": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourceName": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightLeg",
+          "canonicalParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourceName": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightFoot",
+          "canonicalParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourceName": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "method": "profile",
+          "confidence": 1.0,
+          "strippedNamespace": false,
+          "baseName": "RightToeBase",
+          "canonicalParentId": "rightFoot"
+        }
+      ],
+      "hierarchy": [
+        {
+          "sourceId": "Hips",
+          "sourcePath": "Armature/Hips",
+          "sourceParentId": null,
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "targetParentId": null
+        },
+        {
+          "sourceId": "Spine",
+          "sourcePath": "Armature/Hips/Spine",
+          "sourceParentId": "Hips",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "Spine1",
+          "sourcePath": "Armature/Hips/Spine/Spine1",
+          "sourceParentId": "Spine",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "targetParentId": "spine"
+        },
+        {
+          "sourceId": "Spine2",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2",
+          "sourceParentId": "Spine1",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "targetParentId": "spine1"
+        },
+        {
+          "sourceId": "Neck",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck",
+          "sourceParentId": "Spine2",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "Head",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/Neck/Head",
+          "sourceParentId": "Neck",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetParentId": "neck"
+        },
+        {
+          "sourceId": "LeftShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "LeftArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm",
+          "sourceParentId": "LeftShoulder",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "targetParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "LeftForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm",
+          "sourceParentId": "LeftArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "targetParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "LeftHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm/LeftHand",
+          "sourceParentId": "LeftForeArm",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "targetParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "RightShoulder",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder",
+          "sourceParentId": "Spine2",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "RightArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm",
+          "sourceParentId": "RightShoulder",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "targetParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "RightForeArm",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm",
+          "sourceParentId": "RightArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "targetParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "RightHand",
+          "sourcePath": "Armature/Hips/Spine/Spine1/Spine2/RightShoulder/RightArm/RightForeArm/RightHand",
+          "sourceParentId": "RightForeArm",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "targetParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "LeftUpLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "LeftLeg",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg",
+          "sourceParentId": "LeftUpLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "targetParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "LeftFoot",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot",
+          "sourceParentId": "LeftLeg",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "targetParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "LeftToeBase",
+          "sourcePath": "Armature/Hips/LeftUpLeg/LeftLeg/LeftFoot/LeftToeBase",
+          "sourceParentId": "LeftFoot",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "targetParentId": "leftFoot"
+        },
+        {
+          "sourceId": "RightUpLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg",
+          "sourceParentId": "Hips",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "RightLeg",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg",
+          "sourceParentId": "RightUpLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "targetParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "RightFoot",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot",
+          "sourceParentId": "RightLeg",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "targetParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "RightToeBase",
+          "sourcePath": "Armature/Hips/RightUpLeg/RightLeg/RightFoot/RightToeBase",
+          "sourceParentId": "RightFoot",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "targetParentId": "rightFoot"
+        }
+      ],
+      "bindToRestAdjustment": {
+        "joints": [],
+        "adjustedJointCount": 0,
+        "maxTranslationDeltaMetres": 0.0,
+        "maxRotationDeltaDegrees": 0.0,
+        "maxScaleDelta": 0.0
+      }
+    },
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Y",
+        "forwardAxis": "-Z",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "facingOffsetRadians": 0.0
+      },
+      "basisMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inverseBasisMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        1.0
+      ],
+      "inverseProductMaxError": 0.0,
+      "targetFingerprint": "skel-v1-1e6e4f61f3a21e7c",
+      "targetJointCount": 22,
+      "mappingConfidence": 0.9800000000000002,
+      "mappingMethodCounts": {
+        "profileNamespace": 22
+      },
+      "mappingReport": [
+        {
+          "sourceId": "mixamorig:Hips",
+          "sourceName": "mixamorig:Hips",
+          "sourcePath": "Armature/mixamorig:Hips",
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "Hips"
+        },
+        {
+          "sourceId": "mixamorig:Spine",
+          "sourceName": "mixamorig:Spine",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "Spine",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "mixamorig:Spine1",
+          "sourceName": "mixamorig:Spine1",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "Spine1",
+          "canonicalParentId": "spine"
+        },
+        {
+          "sourceId": "mixamorig:Spine2",
+          "sourceName": "mixamorig:Spine2",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "Spine2",
+          "canonicalParentId": "spine1"
+        },
+        {
+          "sourceId": "mixamorig:Neck",
+          "sourceName": "mixamorig:Neck",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "Neck",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "mixamorig:Head",
+          "sourceName": "mixamorig:Head",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "Head",
+          "canonicalParentId": "neck"
+        },
+        {
+          "sourceId": "mixamorig:LeftShoulder",
+          "sourceName": "mixamorig:LeftShoulder",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "mixamorig:LeftArm",
+          "sourceName": "mixamorig:LeftArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftArm",
+          "canonicalParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "mixamorig:LeftForeArm",
+          "sourceName": "mixamorig:LeftForeArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftForeArm",
+          "canonicalParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "mixamorig:LeftHand",
+          "sourceName": "mixamorig:LeftHand",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftHand",
+          "canonicalParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "mixamorig:RightShoulder",
+          "sourceName": "mixamorig:RightShoulder",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightShoulder",
+          "canonicalParentId": "spine2"
+        },
+        {
+          "sourceId": "mixamorig:RightArm",
+          "sourceName": "mixamorig:RightArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightArm",
+          "canonicalParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "mixamorig:RightForeArm",
+          "sourceName": "mixamorig:RightForeArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightForeArm",
+          "canonicalParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "mixamorig:RightHand",
+          "sourceName": "mixamorig:RightHand",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightHand",
+          "canonicalParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "mixamorig:LeftUpLeg",
+          "sourceName": "mixamorig:LeftUpLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "mixamorig:LeftLeg",
+          "sourceName": "mixamorig:LeftLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftLeg",
+          "canonicalParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "mixamorig:LeftFoot",
+          "sourceName": "mixamorig:LeftFoot",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftFoot",
+          "canonicalParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "mixamorig:LeftToeBase",
+          "sourceName": "mixamorig:LeftToeBase",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "LeftToeBase",
+          "canonicalParentId": "leftFoot"
+        },
+        {
+          "sourceId": "mixamorig:RightUpLeg",
+          "sourceName": "mixamorig:RightUpLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightUpLeg",
+          "canonicalParentId": "hips"
+        },
+        {
+          "sourceId": "mixamorig:RightLeg",
+          "sourceName": "mixamorig:RightLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightLeg",
+          "canonicalParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "mixamorig:RightFoot",
+          "sourceName": "mixamorig:RightFoot",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightFoot",
+          "canonicalParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "mixamorig:RightToeBase",
+          "sourceName": "mixamorig:RightToeBase",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "method": "profileNamespace",
+          "confidence": 0.98,
+          "strippedNamespace": true,
+          "baseName": "RightToeBase",
+          "canonicalParentId": "rightFoot"
+        }
+      ],
+      "hierarchy": [
+        {
+          "sourceId": "mixamorig:Hips",
+          "sourcePath": "Armature/mixamorig:Hips",
+          "sourceParentId": null,
+          "targetId": "hips",
+          "targetPath": "Hips",
+          "targetParentId": null
+        },
+        {
+          "sourceId": "mixamorig:Spine",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine",
+          "sourceParentId": "mixamorig:Hips",
+          "targetId": "spine",
+          "targetPath": "Hips/Spine",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "mixamorig:Spine1",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1",
+          "sourceParentId": "mixamorig:Spine",
+          "targetId": "spine1",
+          "targetPath": "Hips/Spine/Spine1",
+          "targetParentId": "spine"
+        },
+        {
+          "sourceId": "mixamorig:Spine2",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2",
+          "sourceParentId": "mixamorig:Spine1",
+          "targetId": "spine2",
+          "targetPath": "Hips/Spine/Spine1/Spine2",
+          "targetParentId": "spine1"
+        },
+        {
+          "sourceId": "mixamorig:Neck",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck",
+          "sourceParentId": "mixamorig:Spine2",
+          "targetId": "neck",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "mixamorig:Head",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head",
+          "sourceParentId": "mixamorig:Neck",
+          "targetId": "head",
+          "targetPath": "Hips/Spine/Spine1/Spine2/Neck/Head",
+          "targetParentId": "neck"
+        },
+        {
+          "sourceId": "mixamorig:LeftShoulder",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder",
+          "sourceParentId": "mixamorig:Spine2",
+          "targetId": "leftShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "mixamorig:LeftArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm",
+          "sourceParentId": "mixamorig:LeftShoulder",
+          "targetId": "leftUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm",
+          "targetParentId": "leftShoulder"
+        },
+        {
+          "sourceId": "mixamorig:LeftForeArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm",
+          "sourceParentId": "mixamorig:LeftArm",
+          "targetId": "leftLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm",
+          "targetParentId": "leftUpperArm"
+        },
+        {
+          "sourceId": "mixamorig:LeftHand",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand",
+          "sourceParentId": "mixamorig:LeftForeArm",
+          "targetId": "leftHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+          "targetParentId": "leftLowerArm"
+        },
+        {
+          "sourceId": "mixamorig:RightShoulder",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder",
+          "sourceParentId": "mixamorig:Spine2",
+          "targetId": "rightShoulder",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder",
+          "targetParentId": "spine2"
+        },
+        {
+          "sourceId": "mixamorig:RightArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm",
+          "sourceParentId": "mixamorig:RightShoulder",
+          "targetId": "rightUpperArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm",
+          "targetParentId": "rightShoulder"
+        },
+        {
+          "sourceId": "mixamorig:RightForeArm",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm",
+          "sourceParentId": "mixamorig:RightArm",
+          "targetId": "rightLowerArm",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm",
+          "targetParentId": "rightUpperArm"
+        },
+        {
+          "sourceId": "mixamorig:RightHand",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand",
+          "sourceParentId": "mixamorig:RightForeArm",
+          "targetId": "rightHand",
+          "targetPath": "Hips/Spine/Spine1/Spine2/RightShoulder/RightUpperArm/RightLowerArm/RightHand",
+          "targetParentId": "rightLowerArm"
+        },
+        {
+          "sourceId": "mixamorig:LeftUpLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg",
+          "sourceParentId": "mixamorig:Hips",
+          "targetId": "leftUpperLeg",
+          "targetPath": "Hips/LeftUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "mixamorig:LeftLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg",
+          "sourceParentId": "mixamorig:LeftUpLeg",
+          "targetId": "leftLowerLeg",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg",
+          "targetParentId": "leftUpperLeg"
+        },
+        {
+          "sourceId": "mixamorig:LeftFoot",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot",
+          "sourceParentId": "mixamorig:LeftLeg",
+          "targetId": "leftFoot",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot",
+          "targetParentId": "leftLowerLeg"
+        },
+        {
+          "sourceId": "mixamorig:LeftToeBase",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase",
+          "sourceParentId": "mixamorig:LeftFoot",
+          "targetId": "leftToeBase",
+          "targetPath": "Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToeBase",
+          "targetParentId": "leftFoot"
+        },
+        {
+          "sourceId": "mixamorig:RightUpLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg",
+          "sourceParentId": "mixamorig:Hips",
+          "targetId": "rightUpperLeg",
+          "targetPath": "Hips/RightUpperLeg",
+          "targetParentId": "hips"
+        },
+        {
+          "sourceId": "mixamorig:RightLeg",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg",
+          "sourceParentId": "mixamorig:RightUpLeg",
+          "targetId": "rightLowerLeg",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg",
+          "targetParentId": "rightUpperLeg"
+        },
+        {
+          "sourceId": "mixamorig:RightFoot",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot",
+          "sourceParentId": "mixamorig:RightLeg",
+          "targetId": "rightFoot",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot",
+          "targetParentId": "rightLowerLeg"
+        },
+        {
+          "sourceId": "mixamorig:RightToeBase",
+          "sourcePath": "Armature/mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase",
+          "sourceParentId": "mixamorig:RightFoot",
+          "targetId": "rightToeBase",
+          "targetPath": "Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToeBase",
+          "targetParentId": "rightFoot"
+        }
+      ],
+      "bindToRestAdjustment": {
+        "joints": [],
+        "adjustedJointCount": 0,
+        "maxTranslationDeltaMetres": 0.0,
+        "maxRotationDeltaDegrees": 0.0,
+        "maxScaleDelta": 0.0
+      }
+    }
+  ],
+  "forwardProbes": [
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Y",
+        "forwardAxis": "-Z",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "facingOffsetRadians": 0.0
+      },
+      "classification": "compatible",
+      "restStartMaxReferenceDelta": 0.0,
+      "hipsDisplacement": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "hipsDisplacementLength": 1.0,
+      "leftHandX": -0.6900000000000001,
+      "rightHandX": 0.6900000000000001,
+      "leftFootX": -0.1,
+      "rightFootX": 0.1
+    },
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 0.01,
+        "facingOffsetRadians": 0.0
+      },
+      "classification": "compatible",
+      "restStartMaxReferenceDelta": 0.0,
+      "hipsDisplacement": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "hipsDisplacementLength": 1.0,
+      "leftHandX": -0.6900000000000001,
+      "rightHandX": 0.6900000000000001,
+      "leftFootX": -0.1,
+      "rightFootX": 0.1
+    }
+  ],
+  "headingProbes": [
+    {
+      "headingDegrees": 0,
+      "classification": "compatible",
+      "restStartMaxReferenceDelta": 0.0,
+      "hipsForward": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "hipsDisplacement": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "hipsDisplacementLength": 1.0,
+      "boneLabels": {
+        "hipsWorld": [
+          0.0,
+          1.0,
+          -1.0
+        ],
+        "headWorld": [
+          0.0,
+          1.6000000000000005,
+          -1.0
+        ],
+        "leftHandWorld": [
+          -0.6900000000000001,
+          1.4200000000000004,
+          -1.0
+        ],
+        "rightHandWorld": [
+          0.6900000000000001,
+          1.4200000000000004,
+          -1.0
+        ],
+        "leftFootWorld": [
+          -0.1,
+          0.04999999999999993,
+          -1.0
+        ],
+        "rightFootWorld": [
+          0.1,
+          0.04999999999999993,
+          -1.0
+        ],
+        "leftHandLeftProjection": 0.6900000000000001,
+        "rightHandRightProjection": 0.6900000000000001,
+        "leftFootLeftProjection": 0.1,
+        "rightFootRightProjection": 0.1
+      }
+    },
+    {
+      "headingDegrees": 90,
+      "classification": "compatible",
+      "restStartMaxReferenceDelta": 0.0,
+      "hipsForward": [
+        1.0,
+        0.0,
+        -2.220446049250313e-16
+      ],
+      "hipsDisplacement": [
+        1.0,
+        0.0,
+        -6.123233995736766e-17
+      ],
+      "hipsDisplacementLength": 1.0,
+      "boneLabels": {
+        "hipsWorld": [
+          1.0,
+          1.0,
+          -6.123233995736766e-17
+        ],
+        "headWorld": [
+          1.0,
+          1.6000000000000005,
+          -6.123233995736766e-17
+        ],
+        "leftHandWorld": [
+          0.9999999999999998,
+          1.4200000000000004,
+          -0.6900000000000001
+        ],
+        "rightHandWorld": [
+          1.0,
+          1.4200000000000004,
+          0.69
+        ],
+        "leftFootWorld": [
+          1.0,
+          0.04999999999999993,
+          -0.10000000000000006
+        ],
+        "rightFootWorld": [
+          1.0,
+          0.04999999999999993,
+          0.09999999999999995
+        ],
+        "leftHandLeftProjection": 0.69,
+        "rightHandRightProjection": 0.6900000000000001,
+        "leftFootLeftProjection": 0.1,
+        "rightFootRightProjection": 0.1
+      }
+    },
+    {
+      "headingDegrees": 180,
+      "classification": "compatible",
+      "restStartMaxReferenceDelta": 0.0,
+      "hipsForward": [
+        1.2246467991473532e-16,
+        0.0,
+        1.0
+      ],
+      "hipsDisplacement": [
+        1.2246467991473532e-16,
+        0.0,
+        1.0
+      ],
+      "hipsDisplacementLength": 1.0,
+      "boneLabels": {
+        "hipsWorld": [
+          1.2246467991473532e-16,
+          1.0,
+          1.0
+        ],
+        "headWorld": [
+          1.2246467991473532e-16,
+          1.6000000000000005,
+          1.0
+        ],
+        "leftHandWorld": [
+          0.6900000000000002,
+          1.4200000000000004,
+          1.0
+        ],
+        "rightHandWorld": [
+          -0.69,
+          1.4200000000000004,
+          1.0
+        ],
+        "leftFootWorld": [
+          0.10000000000000013,
+          0.04999999999999993,
+          1.0
+        ],
+        "rightFootWorld": [
+          -0.09999999999999988,
+          0.04999999999999993,
+          1.0
+        ],
+        "leftHandLeftProjection": 0.6900000000000001,
+        "rightHandRightProjection": 0.6900000000000001,
+        "leftFootLeftProjection": 0.1,
+        "rightFootRightProjection": 0.1
+      }
+    },
+    {
+      "headingDegrees": 270,
+      "classification": "compatible",
+      "restStartMaxReferenceDelta": 0.0,
+      "hipsForward": [
+        -1.0,
+        0.0,
+        2.220446049250313e-16
+      ],
+      "hipsDisplacement": [
+        -1.0,
+        0.0,
+        1.8369701987210297e-16
+      ],
+      "hipsDisplacementLength": 1.0,
+      "boneLabels": {
+        "hipsWorld": [
+          -1.0,
+          1.0,
+          1.8369701987210297e-16
+        ],
+        "headWorld": [
+          -1.0,
+          1.6000000000000005,
+          1.8369701987210297e-16
+        ],
+        "leftHandWorld": [
+          -0.9999999999999998,
+          1.4200000000000004,
+          0.6900000000000002
+        ],
+        "rightHandWorld": [
+          -1.0,
+          1.4200000000000004,
+          -0.6899999999999998
+        ],
+        "leftFootWorld": [
+          -1.0,
+          0.04999999999999993,
+          0.10000000000000019
+        ],
+        "rightFootWorld": [
+          -1.0,
+          0.04999999999999993,
+          -0.09999999999999983
+        ],
+        "leftHandLeftProjection": 0.69,
+        "rightHandRightProjection": 0.6900000000000001,
+        "leftFootLeftProjection": 0.1,
+        "rightFootRightProjection": 0.1
+      }
+    }
+  ],
+  "leftHandRaiseProbe": {
+    "classification": "compatible",
+    "leftHandStartWorld": [
+      -0.6900000000000001,
+      1.4200000000000004,
+      0.0
+    ],
+    "leftHandEndWorld": [
+      -0.16000000000000011,
+      1.9500000000000004,
+      0.0
+    ],
+    "leftHandVerticalDelta": 0.53,
+    "rightHandWorldDelta": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "asymmetricFootEventProbe": {
+    "classification": "compatible",
+    "markers": [
+      {
+        "id": "footstep_left",
+        "time": 0.5,
+        "bone": "leftFoot",
+        "side": "left",
+        "metadata": {
+          "side": "left",
+          "provenance": "sourceEvent",
+          "sourceEventId": "footstep_left",
+          "sourceJointId": "LeftFoot"
+        }
+      }
+    ],
+    "leftFootLocalLiftMetres": 0.12,
+    "rightFootLocalDelta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "leftFootWorldX": -0.1,
+    "rightFootWorldX": 0.1
+  },
+  "rotatedParentProbe": {
+    "sourceBasis": {
+      "rightAxis": "+X",
+      "upAxis": "+Y",
+      "forwardAxis": "-Z",
+      "rightHanded": true,
+      "unitScaleMetres": 1.0,
+      "facingOffsetRadians": 3.141592653589793
+    },
+    "hipsRestRotation": [
+      0.0,
+      0.4999999999999999,
+      0.0,
+      0.8660254037844387
+    ],
+    "rotatedParentForward": [
+      -0.8660254037844385,
+      -0.0,
+      -0.5000000000000002
+    ],
+    "expectedForward": [
+      -0.8660254037844386,
+      0.0,
+      -0.5000000000000001
+    ],
+    "nonRootRestRotationsIdentity": true
+  },
+  "restCorrectionProbe": {
+    "classification": "compatibleWithRestCorrection",
+    "restCorrection": {
+      "jointCount": 1,
+      "frameAligned": false,
+      "frameAlignmentMode": "localRestDelta",
+      "maxRotationDegrees": 35.0,
+      "maxTranslationDeltaMetres": 0.0,
+      "joints": [
+        {
+          "targetJointIndex": 13,
+          "sourceRestTranslation": [
+            -0.1,
+            0.0,
+            0.0
+          ],
+          "sourceRestRotation": [
+            0.0,
+            0.3007057995042731,
+            0.0,
+            0.9537169507482269
+          ],
+          "targetRestTranslation": [
+            -0.1,
+            0.0,
+            0.0
+          ],
+          "targetRestRotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "qLeft": [
+            0.0,
+            -0.3007057995042731,
+            0.0,
+            0.9537169507482269
+          ],
+          "qRight": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "correctionQuaternion": [
+            0.0,
+            -0.3007057995042731,
+            0.0,
+            0.9537169507482269
+          ],
+          "translationOffsetMetres": [
+            -0.01808479557110082,
+            0.0,
+            0.05735764363510461
+          ]
+        }
+      ]
+    },
+    "restStartMaxReferenceDelta": 0.0,
+    "leftUpperArmEndLocalRotation": [
+      -1.3877787807814457e-17,
+      0.0,
+      0.3420201433256687,
+      0.9396926207859084
+    ],
+    "expectedDeltaRotation": [
+      0.0,
+      0.0,
+      0.3420201433256687,
+      0.9396926207859084
+    ],
+    "leftUpperArmEndDeltaDegrees": 0.0
+  },
+  "matchedRestZeroMotion": [
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Y",
+        "forwardAxis": "-Z",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "facingOffsetRadians": 0.0
+      },
+      "classification": "compatible",
+      "maxReferenceDeltaT0": 0.0,
+      "maxReferenceDeltaT1": 0.0
+    },
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 0.01,
+        "facingOffsetRadians": 0.0
+      },
+      "classification": "compatible",
+      "maxReferenceDeltaT0": 0.0,
+      "maxReferenceDeltaT1": 0.0
+    },
+    {
+      "basis": {
+        "rightAxis": "+X",
+        "upAxis": "+Y",
+        "forwardAxis": "-Z",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "facingOffsetRadians": 3.141592653589793
+      },
+      "classification": "compatible",
+      "maxReferenceDeltaT0": 0.0,
+      "maxReferenceDeltaT1": 0.0
+    }
+  ],
+  "cubicSignContinuityProbe": {
+    "key1Value": [
+      -0.0,
+      0.17364817766693036,
+      -0.0,
+      0.9848077530122081
+    ],
+    "key1InTangent": [
+      -0.1,
+      -0.2,
+      -0.0,
+      -0.0
+    ],
+    "key1OutTangent": [
+      -0.15,
+      0.1,
+      -0.05,
+      -0.0
+    ],
+    "expectedFlippedInTangent": [
+      -0.1,
+      -0.2,
+      -0.0,
+      -0.0
+    ],
+    "expectedFlippedOutTangent": [
+      -0.15,
+      0.1,
+      -0.05,
+      -0.0
+    ],
+    "adjacentValueDots": [
+      0.9848077530122081,
+      0.9848077530122081
+    ]
+  },
+  "f3BoneLocalToWorldAlignedProbe": {
+    "classification": "compatibleWithRestCorrection",
+    "restCorrectionFrameAligned": true,
+    "restCorrectionFrameAlignmentMode": "worldPoseAligned",
+    "restCorrectionJointCount": 22,
+    "sourceRootRestRotation": [
+      0.0,
+      0.7071067811865475,
+      0.0,
+      0.7071067811865476
+    ],
+    "sourceLeftForeArmRestTranslation": [
+      -2.7755575615628914e-17,
+      0.0,
+      -0.28
+    ],
+    "targetLeftForeArmRestTranslation": [
+      -0.28,
+      0.0,
+      0.0
+    ],
+    "targetLeftHandPath": "Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand",
+    "maxRestWorldPositionDeltaMetres": 0.0,
+    "maxWorldPositionErrorMetres": 2.220446049250313e-16,
+    "maxAlignedWorldAngleErrorDegrees": 0.0000034150945850063755,
+    "sampleTimes": [
+      0.0,
+      0.5,
+      1.0
+    ]
+  },
+  "diagnostics": [
+    {
+      "label": "missing_required_bone",
+      "codes": [
+        "normalize.missing_required_joint"
+      ],
+      "normalize.missing_required_joint.message": "Missing required target joint \"leftHand\" at targetPath \"Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand\": sourcePath \"Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm\" has no matching child in skeleton \"sl012_fixture\". classification=requiresRetargeting.",
+      "normalize.missing_required_joint.remediation": "Include the bone in the source rig or provide explicitMapping keyed by full source path (required override)."
+    },
+    {
+      "label": "ambiguous_duplicate_name",
+      "codes": [
+        "normalize.ambiguous_mapping",
+        "normalize.duplicate_target_joint",
+        "normalize.missing_required_joint",
+        "normalize.invalid_parent",
+        "normalize.invalid_parent"
+      ],
+      "normalize.ambiguous_mapping.message": "Ambiguous duplicate source name \"Spine\" for target \"spine\" at targetPath \"Hips/Spine\": source paths \"Armature/Hips/Spine\" and \"Armature/Hips/Spine/Spine\"; classification=invalid.",
+      "normalize.ambiguous_mapping.remediation": "Provide explicitMapping entries keyed by full source path for each colliding joint (required override)."
+    },
+    {
+      "label": "namespace_collision",
+      "codes": [
+        "normalize.namespace_collision",
+        "normalize.duplicate_target_joint"
+      ],
+      "normalize.namespace_collision.message": "Namespace stripping collision: source paths \"Armature/mixamorig:Hips\" and \"mixamorig1:Hips\" both reduce to base \"Hips\" for target \"hips\" at targetPath \"Hips\"; classification=invalid.",
+      "normalize.namespace_collision.remediation": "Provide explicitMapping entries keyed by full source path for each colliding joint (required override)."
+    },
+    {
+      "label": "incompatible_topology_take",
+      "codes": [
+        "normalize.incompatible_topology"
+      ],
+      "normalize.incompatible_topology.message": "Incompatible topology for target \"leftUpperArm\" at targetPath \"Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm\": sourcePath \"Armature/Hips/Spine/Spine1/LeftArm\" has nearest mapped parent sourcePath \"Armature/Hips/Spine/Spine1\" but expected parent targetPath \"Hips/Spine/Spine1/Spine2/LeftShoulder\". classification=requiresRetargeting.",
+      "normalize.incompatible_topology.remediation": "Provide explicitMapping entries matching the target hierarchy or retarget the take in SL-037 (required override); P0 rejects retargeting until SL-036/037."
+    },
+    {
+      "label": "requires_retargeting_bone_length",
+      "codes": [
+        "normalize.requires_retargeting"
+      ],
+      "normalize.requires_retargeting.message": "Bone length mismatch for target \"leftLowerArm\" at targetPath \"Hips/Spine/Spine1/Spine2/LeftShoulder/LeftUpperArm/LeftLowerArm\": sourcePath \"Armature/Hips/Spine/Spine1/Spine2/LeftShoulder/LeftArm/LeftForeArm\" length 0.3500 m versus target 0.2800 m (delta 0.0700 m). classification=requiresRetargeting; P0 rejects retargeting until SL-036/037.",
+      "normalize.requires_retargeting.remediation": "Use a rig with matching proportions or retarget in SL-037; P0 rejects retargeting until SL-036/037. Provide explicitMapping (required override) only to fix correspondence, not proportions."
+    }
+  ]
+}

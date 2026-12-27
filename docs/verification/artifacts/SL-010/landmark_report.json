@@ -1,0 +1,2895 @@
+{
+  "schemaVersion": 1,
+  "budgets": {
+    "maxPositionErrorMetres": 0.002,
+    "maxRotationErrorDegrees": 0.5
+  },
+  "coordinateConversion": {
+    "sourceBasis": {
+      "rightAxis": "+X",
+      "upAxis": "+Z",
+      "forwardAxis": "+Y",
+      "rightHanded": true,
+      "unitScaleMetres": 1.0
+    },
+    "runtimeBasis": {
+      "rightAxis": "+X",
+      "upAxis": "+Y",
+      "forwardAxis": "-Z",
+      "rightHanded": true,
+      "unitScaleMetres": 1.0
+    }
+  },
+  "summary": {
+    "maxPositionErrorMetres": 4.988695088898719e-7,
+    "maxRotationErrorDegrees": 0.000024027320194202382,
+    "takesCompared": 6
+  },
+  "takes": [
+    {
+      "fixtureId": "skinned_character",
+      "fixtureFile": "skinned_character.fbx",
+      "fixtureSha256": "6509c3a74c68a855a725917c56ce0ec987fbabb9fbcd4fb49ad8858a94d87e4f",
+      "takeId": "SkinnedWave",
+      "rawActionName": "MixamoRig|MixamoRig|SkinnedWave",
+      "blenderVersion": "4.2.2",
+      "blenderExecutable": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "sourceFps": 30.0,
+      "frameCount": 31,
+      "durationSeconds": 1.0,
+      "skeletonJoints": 14,
+      "sampledTimes": 31,
+      "endpoints": [
+        0,
+        30
+      ],
+      "extrema": [
+        15
+      ],
+      "interiorFramesTested": 29,
+      "maxPositionErrorMetres": 4.988695088898719e-7,
+      "maxRotationErrorDegrees": 0.000020773209379101157,
+      "worstPositionFrame": 3,
+      "worstPositionJoint": "RightHand",
+      "worstRotationFrame": 27,
+      "worstRotationJoint": "LeftHand",
+      "rows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.6213555079355012e-7,
+          "maxRotationErrorDegrees": 0.000009195423586105977,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4651771831667655e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.988695088898719e-7,
+          "maxRotationErrorDegrees": 0.000017745352001653195,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3029255013508756e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4716189410702885e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.555097741535748e-7,
+          "maxRotationErrorDegrees": 0.000014080795695456205,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7841200534756341e-7,
+          "maxRotationErrorDegrees": 0.000011581149199548747,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.774285491078101e-7,
+          "maxRotationErrorDegrees": 0.000017908907090463308,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.940114162743129e-7,
+          "maxRotationErrorDegrees": 0.00001183023466776879,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.0979974330612957e-7,
+          "maxRotationErrorDegrees": 0.00001637821826586816,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 11,
+          "time": 0.36666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9121503201012746e-7,
+          "maxRotationErrorDegrees": 0.000013115919625095424,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 12,
+          "time": 0.4,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3366322984251956e-7,
+          "maxRotationErrorDegrees": 0.000016288963005921602,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 13,
+          "time": 0.43333333333333335,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.1904806012925356e-7,
+          "maxRotationErrorDegrees": 0.00001601821346280157,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 14,
+          "time": 0.4666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.3975917878334465e-7,
+          "maxRotationErrorDegrees": 0.000014589290462454057,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 15,
+          "time": 0.5,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 3.997865768360649e-7,
+          "maxRotationErrorDegrees": 0.000009352621701108683,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 16,
+          "time": 0.5333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9877840631117436e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 17,
+          "time": 0.5666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.92335097394881e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 18,
+          "time": 0.6,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.8087180815043326e-7,
+          "maxRotationErrorDegrees": 0.0000127781138805208,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 19,
+          "time": 0.6333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.790414564884339e-7,
+          "maxRotationErrorDegrees": 0.000018070981951380425,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 20,
+          "time": 0.6666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.157275159312322e-7,
+          "maxRotationErrorDegrees": 0.00001145457546249854,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 21,
+          "time": 0.7,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9405649136608746e-7,
+          "maxRotationErrorDegrees": 0.000013004292747236518,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 22,
+          "time": 0.7333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.0127760607003892e-7,
+          "maxRotationErrorDegrees": 0.00001448901923670881,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 23,
+          "time": 0.7666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.821283484082495e-7,
+          "maxRotationErrorDegrees": 0.00000853773646251594,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 24,
+          "time": 0.8,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.089119495401937e-7,
+          "maxRotationErrorDegrees": 0.000013445240826417657,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 25,
+          "time": 0.8333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4916232857364916e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "RightLeg"
+        },
+        {
+          "frame": 26,
+          "time": 0.8666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.1339451166304523e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 27,
+          "time": 0.9,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.4998468910482364e-7,
+          "maxRotationErrorDegrees": 0.000020773209379101157,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 28,
+          "time": 0.9333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.644408602438984e-7,
+          "maxRotationErrorDegrees": 0.00001366037834002551,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 29,
+          "time": 0.9666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9369540498809974e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 30,
+          "time": 1.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        }
+      ],
+      "landmarkSummaryRows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 15,
+          "time": 0.5,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 3.997865768360649e-7,
+          "maxRotationErrorDegrees": 0.000009352621701108683,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 30,
+          "time": 1.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.6213555079355012e-7,
+          "maxRotationErrorDegrees": 0.000009195423586105977,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4651771831667655e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.988695088898719e-7,
+          "maxRotationErrorDegrees": 0.000017745352001653195,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3029255013508756e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4716189410702885e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.555097741535748e-7,
+          "maxRotationErrorDegrees": 0.000014080795695456205,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7841200534756341e-7,
+          "maxRotationErrorDegrees": 0.000011581149199548747,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.774285491078101e-7,
+          "maxRotationErrorDegrees": 0.000017908907090463308,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.940114162743129e-7,
+          "maxRotationErrorDegrees": 0.00001183023466776879,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.0979974330612957e-7,
+          "maxRotationErrorDegrees": 0.00001637821826586816,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 11,
+          "time": 0.36666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9121503201012746e-7,
+          "maxRotationErrorDegrees": 0.000013115919625095424,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 12,
+          "time": 0.4,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3366322984251956e-7,
+          "maxRotationErrorDegrees": 0.000016288963005921602,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 13,
+          "time": 0.43333333333333335,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.1904806012925356e-7,
+          "maxRotationErrorDegrees": 0.00001601821346280157,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 14,
+          "time": 0.4666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.3975917878334465e-7,
+          "maxRotationErrorDegrees": 0.000014589290462454057,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 16,
+          "time": 0.5333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9877840631117436e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 17,
+          "time": 0.5666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.92335097394881e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 18,
+          "time": 0.6,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.8087180815043326e-7,
+          "maxRotationErrorDegrees": 0.0000127781138805208,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 19,
+          "time": 0.6333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.790414564884339e-7,
+          "maxRotationErrorDegrees": 0.000018070981951380425,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 20,
+          "time": 0.6666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.157275159312322e-7,
+          "maxRotationErrorDegrees": 0.00001145457546249854,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 21,
+          "time": 0.7,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9405649136608746e-7,
+          "maxRotationErrorDegrees": 0.000013004292747236518,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftArm"
+        }
+      ]
+    },
+    {
+      "fixtureId": "take_plain_30fps",
+      "fixtureFile": "take_plain_30fps.fbx",
+      "fixtureSha256": "f8f23b70e537e888823c326aee68d6863ab9d691308bd1c8953d4445588b0125",
+      "takeId": "PlainMarch",
+      "rawActionName": "PlainRig|PlainRig|PlainMarch",
+      "blenderVersion": "4.2.2",
+      "blenderExecutable": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "sourceFps": 30.0,
+      "frameCount": 46,
+      "durationSeconds": 1.5,
+      "skeletonJoints": 14,
+      "sampledTimes": 46,
+      "endpoints": [
+        0,
+        45
+      ],
+      "extrema": [
+        22
+      ],
+      "interiorFramesTested": 44,
+      "maxPositionErrorMetres": 4.344144388822806e-7,
+      "maxRotationErrorDegrees": 0.000024027320194202382,
+      "worstPositionFrame": 21,
+      "worstPositionJoint": "RightHand",
+      "worstRotationFrame": 20,
+      "worstRotationJoint": "RightArm",
+      "rows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2957557336017324e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.284188526863014e-7,
+          "maxRotationErrorDegrees": 0.00001564992944122553,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.524171992976623e-7,
+          "maxRotationErrorDegrees": 0.000013004292747236518,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.934064183344703e-7,
+          "maxRotationErrorDegrees": 0.000013445240826417657,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.5940004254792097e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.963541152217932e-7,
+          "maxRotationErrorDegrees": 0.0000127781138805208,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.461896554743192e-7,
+          "maxRotationErrorDegrees": 0.000017497153036827794,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.561740101372631e-7,
+          "maxRotationErrorDegrees": 0.000015080649355333733,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.588851010031086e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.991269591310925e-7,
+          "maxRotationErrorDegrees": 0.000019243080705259792,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Spine"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.6821421532067786e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 11,
+          "time": 0.36666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.2065955036655565e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 12,
+          "time": 0.4,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7636359802764726e-7,
+          "maxRotationErrorDegrees": 0.000012313298636799906,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 13,
+          "time": 0.43333333333333335,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3580429743460213e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 14,
+          "time": 0.4666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.130232259904019e-7,
+          "maxRotationErrorDegrees": 0.000009352621701108683,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 15,
+          "time": 0.5,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.317043800538573e-7,
+          "maxRotationErrorDegrees": 0.000018390847172211968,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 16,
+          "time": 0.5333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.2580233393075624e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 17,
+          "time": 0.5666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9804966883534322e-7,
+          "maxRotationErrorDegrees": 0.00001527276728333139,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 18,
+          "time": 0.6,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.442880849111396e-7,
+          "maxRotationErrorDegrees": 0.000018860476299618384,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 19,
+          "time": 0.6333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.1163750798517896e-7,
+          "maxRotationErrorDegrees": 0.00002013168567464636,
+          "worstPositionJoint": "Head",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 20,
+          "time": 0.6666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.7670891273099824e-7,
+          "maxRotationErrorDegrees": 0.000024027320194202382,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 21,
+          "time": 0.7,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.344144388822806e-7,
+          "maxRotationErrorDegrees": 0.000015556496191597987,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 22,
+          "time": 0.7333333333333333,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 2.480873079500519e-7,
+          "maxRotationErrorDegrees": 0.000013976876963794275,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 23,
+          "time": 0.7666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.2315176815757765e-7,
+          "maxRotationErrorDegrees": 0.000017413633929712578,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 24,
+          "time": 0.8,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3717182997226284e-7,
+          "maxRotationErrorDegrees": 0.00001546249837520016,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 25,
+          "time": 0.8333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.1570627628467645e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 26,
+          "time": 0.8666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.883083514166393e-7,
+          "maxRotationErrorDegrees": 0.000018937615583927184,
+          "worstPositionJoint": "LeftFoot",
+          "worstRotationJoint": "LeftFoot"
+        },
+        {
+          "frame": 27,
+          "time": 0.9,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.1229342250150415e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightLeg"
+        },
+        {
+          "frame": 28,
+          "time": 0.9333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.0748055851364095e-7,
+          "maxRotationErrorDegrees": 0.000018231616061100753,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 29,
+          "time": 0.9666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.523791330306052e-7,
+          "maxRotationErrorDegrees": 0.000018860476299618384,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 30,
+          "time": 1.0,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.0253958648366475e-7,
+          "maxRotationErrorDegrees": 0.00001637821826586816,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 31,
+          "time": 1.0333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.492636594866322e-7,
+          "maxRotationErrorDegrees": 0.000012074182697257337,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 32,
+          "time": 1.0666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.8454561392920394e-7,
+          "maxRotationErrorDegrees": 0.00001664311229406394,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 33,
+          "time": 1.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.8928047833528195e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 34,
+          "time": 1.1333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.670059946128679e-7,
+          "maxRotationErrorDegrees": 0.000012547858734911242,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 35,
+          "time": 1.1666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.761189843273083e-7,
+          "maxRotationErrorDegrees": 0.00002013168567464636,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 36,
+          "time": 1.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.8477371815663044e-7,
+          "maxRotationErrorDegrees": 0.000021867274910380033,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 37,
+          "time": 1.2333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.844501983756181e-7,
+          "maxRotationErrorDegrees": 0.000015080649355333733,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 38,
+          "time": 1.2666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.141506202150989e-7,
+          "maxRotationErrorDegrees": 0.000013445240826417657,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 39,
+          "time": 1.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.437701916673021e-7,
+          "maxRotationErrorDegrees": 0.000019469034601067067,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 40,
+          "time": 1.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3123832639328305e-7,
+          "maxRotationErrorDegrees": 0.000013004292747236518,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 41,
+          "time": 1.3666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.944415276753329e-7,
+          "maxRotationErrorDegrees": 0.000019014441926092303,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 42,
+          "time": 1.4,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.071037311647111e-7,
+          "maxRotationErrorDegrees": 0.000012313298636799906,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 43,
+          "time": 1.4333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.5267327877942085e-7,
+          "maxRotationErrorDegrees": 0.00001601821346280157,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 44,
+          "time": 1.4666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.8043975058380185e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 45,
+          "time": 1.5,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2957557336017324e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        }
+      ],
+      "landmarkSummaryRows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2957557336017324e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 22,
+          "time": 0.7333333333333333,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 2.480873079500519e-7,
+          "maxRotationErrorDegrees": 0.000013976876963794275,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 45,
+          "time": 1.5,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2957557336017324e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.284188526863014e-7,
+          "maxRotationErrorDegrees": 0.00001564992944122553,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.524171992976623e-7,
+          "maxRotationErrorDegrees": 0.000013004292747236518,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.934064183344703e-7,
+          "maxRotationErrorDegrees": 0.000013445240826417657,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.5940004254792097e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.963541152217932e-7,
+          "maxRotationErrorDegrees": 0.0000127781138805208,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.461896554743192e-7,
+          "maxRotationErrorDegrees": 0.000017497153036827794,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.561740101372631e-7,
+          "maxRotationErrorDegrees": 0.000015080649355333733,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.588851010031086e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.991269591310925e-7,
+          "maxRotationErrorDegrees": 0.000019243080705259792,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Spine"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.6821421532067786e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 11,
+          "time": 0.36666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.2065955036655565e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 12,
+          "time": 0.4,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7636359802764726e-7,
+          "maxRotationErrorDegrees": 0.000012313298636799906,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 13,
+          "time": 0.43333333333333335,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3580429743460213e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 14,
+          "time": 0.4666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.130232259904019e-7,
+          "maxRotationErrorDegrees": 0.000009352621701108683,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 15,
+          "time": 0.5,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.317043800538573e-7,
+          "maxRotationErrorDegrees": 0.000018390847172211968,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 16,
+          "time": 0.5333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.2580233393075624e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 17,
+          "time": 0.5666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9804966883534322e-7,
+          "maxRotationErrorDegrees": 0.00001527276728333139,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 18,
+          "time": 0.6,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.442880849111396e-7,
+          "maxRotationErrorDegrees": 0.000018860476299618384,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 19,
+          "time": 0.6333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.1163750798517896e-7,
+          "maxRotationErrorDegrees": 0.00002013168567464636,
+          "worstPositionJoint": "Head",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 20,
+          "time": 0.6666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.7670891273099824e-7,
+          "maxRotationErrorDegrees": 0.000024027320194202382,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        }
+      ]
+    },
+    {
+      "fixtureId": "take_fractional_fps",
+      "fixtureFile": "take_fractional_fps.fbx",
+      "fixtureSha256": "d270b16f53aa09eb07f57a8e9a125b78921f2c35092e32f737af6203d9bb1852",
+      "takeId": "FractionalSprint",
+      "rawActionName": "FractionalRig|FractionalRig|FractionalSprint",
+      "blenderVersion": "4.2.2",
+      "blenderExecutable": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "sourceFps": 29.970028570928392,
+      "frameCount": 49,
+      "durationSeconds": 1.6016000747680665,
+      "skeletonJoints": 14,
+      "sampledTimes": 49,
+      "endpoints": [
+        0,
+        48
+      ],
+      "extrema": [
+        24
+      ],
+      "interiorFramesTested": 47,
+      "maxPositionErrorMetres": 4.5872949001361683e-7,
+      "maxRotationErrorDegrees": 0.000023162298399097525,
+      "worstPositionFrame": 21,
+      "worstPositionJoint": "RightHand",
+      "worstRotationFrame": 45,
+      "worstRotationJoint": "Cape",
+      "rows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2957557336017324e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 1,
+          "time": 0.03336666822433472,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.815371162623259e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06673333644866944,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.2976468218753514e-7,
+          "maxRotationErrorDegrees": 0.00001799012704043476,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 3,
+          "time": 0.10010000467300416,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9549572808802804e-7,
+          "maxRotationErrorDegrees": 0.000019318692315611754,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 4,
+          "time": 0.13346667289733888,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.1259315371110552e-7,
+          "maxRotationErrorDegrees": 0.00001366037834002551,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 5,
+          "time": 0.16683334112167358,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.2161582008023734e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 6,
+          "time": 0.20020000934600832,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.744925284762824e-7,
+          "maxRotationErrorDegrees": 0.000015177012312529194,
+          "worstPositionJoint": "Head",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 7,
+          "time": 0.23356667757034302,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.524794620509689e-7,
+          "maxRotationErrorDegrees": 0.000015080649355333733,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 8,
+          "time": 0.26693334579467776,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9375945536300816e-7,
+          "maxRotationErrorDegrees": 0.00001758027537185658,
+          "worstPositionJoint": "LeftFoot",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 9,
+          "time": 0.30030001401901246,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9518213114498576e-7,
+          "maxRotationErrorDegrees": 0.000016730478313214998,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 10,
+          "time": 0.33366668224334717,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.633069553523168e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 11,
+          "time": 0.3670333504676819,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.0385622419992623e-7,
+          "maxRotationErrorDegrees": 0.000013226604453452831,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 12,
+          "time": 0.40040001869201663,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.854721863066923e-7,
+          "maxRotationErrorDegrees": 0.000022653174724081298,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 13,
+          "time": 0.43376668691635134,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.3781354401735075e-7,
+          "maxRotationErrorDegrees": 0.00001681739047370585,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 14,
+          "time": 0.46713335514068605,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.7185988369933825e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 15,
+          "time": 0.5005000233650208,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.349866957494178e-7,
+          "maxRotationErrorDegrees": 0.000013976876963794275,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 16,
+          "time": 0.5338666915893555,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4747907216141845e-7,
+          "maxRotationErrorDegrees": 0.00001145457546249854,
+          "worstPositionJoint": "Cape",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 17,
+          "time": 0.5672333598136902,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.5190893984349807e-7,
+          "maxRotationErrorDegrees": 0.000022132342465963154,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 18,
+          "time": 0.6006000280380249,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.495077697194274e-7,
+          "maxRotationErrorDegrees": 0.000019318692315611754,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 19,
+          "time": 0.6339666962623597,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7973067762875198e-7,
+          "maxRotationErrorDegrees": 0.00001438804923141365,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftFoot"
+        },
+        {
+          "frame": 20,
+          "time": 0.6673333644866943,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.989767009048269e-7,
+          "maxRotationErrorDegrees": 0.000012313298636799906,
+          "worstPositionJoint": "LeftArm",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 21,
+          "time": 0.7007000327110291,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.5872949001361683e-7,
+          "maxRotationErrorDegrees": 0.000013445240826417657,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 22,
+          "time": 0.7340667009353637,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.69729234082037e-7,
+          "maxRotationErrorDegrees": 0.000016288963005921602,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 23,
+          "time": 0.7674333691596985,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.7327771654046525e-7,
+          "maxRotationErrorDegrees": 0.000017745352001653195,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 24,
+          "time": 0.8008000373840333,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 2.1376975699280957e-7,
+          "maxRotationErrorDegrees": 0.00001448901923670881,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 25,
+          "time": 0.8341667056083679,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.49732058607466e-7,
+          "maxRotationErrorDegrees": 0.000015835142153691186,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 26,
+          "time": 0.8675333738327027,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.532798172659703e-7,
+          "maxRotationErrorDegrees": 0.000017908907090463308,
+          "worstPositionJoint": "LeftFoot",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 27,
+          "time": 0.9009000420570373,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.7731671668524743e-7,
+          "maxRotationErrorDegrees": 0.00001145457546249854,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 28,
+          "time": 0.9342667102813721,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.770693968281815e-7,
+          "maxRotationErrorDegrees": 0.000014080795695456205,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 29,
+          "time": 0.9676333785057069,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.5630715423201354e-7,
+          "maxRotationErrorDegrees": 0.00001289169934879391,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 30,
+          "time": 1.0010000467300415,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.682118329390441e-7,
+          "maxRotationErrorDegrees": 0.000013445240826417657,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 31,
+          "time": 1.0343667149543763,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.0933964348174972e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightArm",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 32,
+          "time": 1.067733383178711,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.5477272519882964e-7,
+          "maxRotationErrorDegrees": 0.000013766686389570044,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 33,
+          "time": 1.1011000514030458,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.745404563171894e-7,
+          "maxRotationErrorDegrees": 0.000013766686389570044,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 34,
+          "time": 1.1344667196273803,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.398231792666624e-7,
+          "maxRotationErrorDegrees": 0.000012547858734911242,
+          "worstPositionJoint": "RightArm",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 35,
+          "time": 1.167833387851715,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.006317882552979e-7,
+          "maxRotationErrorDegrees": 0.000019469034601067067,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 36,
+          "time": 1.2012000560760498,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.386473668590925e-7,
+          "maxRotationErrorDegrees": 0.000022653174724081298,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 37,
+          "time": 1.2345667243003846,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.336420529181662e-7,
+          "maxRotationErrorDegrees": 0.000012194326777763644,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 38,
+          "time": 1.2679333925247194,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4520503271502296e-7,
+          "maxRotationErrorDegrees": 0.00001438804923141365,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 39,
+          "time": 1.301300060749054,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.680341217609062e-7,
+          "maxRotationErrorDegrees": 0.000019014441926092303,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 40,
+          "time": 1.3346667289733887,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.105106580931447e-7,
+          "maxRotationErrorDegrees": 0.00001366037834002551,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 41,
+          "time": 1.3680333971977234,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.383849183449253e-7,
+          "maxRotationErrorDegrees": 0.000022781522350186035,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 42,
+          "time": 1.4014000654220582,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9691906547960894e-7,
+          "maxRotationErrorDegrees": 0.00001916717082078121,
+          "worstPositionJoint": "Head",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 43,
+          "time": 1.434766733646393,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.0691396213362738e-7,
+          "maxRotationErrorDegrees": 0.000011326587362040637,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 44,
+          "time": 1.4681334018707275,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.181276054988467e-7,
+          "maxRotationErrorDegrees": 0.000013766686389570044,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 45,
+          "time": 1.5015000700950623,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.1445718332811195e-7,
+          "maxRotationErrorDegrees": 0.000023162298399097525,
+          "worstPositionJoint": "Head",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 46,
+          "time": 1.534866738319397,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.0364231958128047e-7,
+          "maxRotationErrorDegrees": 0.00001183023466776879,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 47,
+          "time": 1.5682334065437318,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.0023588990169324e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 48,
+          "time": 1.6016000747680665,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2714534025238054e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftArm"
+        }
+      ],
+      "landmarkSummaryRows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2957557336017324e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 24,
+          "time": 0.8008000373840333,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 2.1376975699280957e-7,
+          "maxRotationErrorDegrees": 0.00001448901923670881,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 48,
+          "time": 1.6016000747680665,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 2.2714534025238054e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 1,
+          "time": 0.03336666822433472,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.815371162623259e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06673333644866944,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.2976468218753514e-7,
+          "maxRotationErrorDegrees": 0.00001799012704043476,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 3,
+          "time": 0.10010000467300416,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9549572808802804e-7,
+          "maxRotationErrorDegrees": 0.000019318692315611754,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 4,
+          "time": 0.13346667289733888,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.1259315371110552e-7,
+          "maxRotationErrorDegrees": 0.00001366037834002551,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 5,
+          "time": 0.16683334112167358,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.2161582008023734e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 6,
+          "time": 0.20020000934600832,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.744925284762824e-7,
+          "maxRotationErrorDegrees": 0.000015177012312529194,
+          "worstPositionJoint": "Head",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 7,
+          "time": 0.23356667757034302,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.524794620509689e-7,
+          "maxRotationErrorDegrees": 0.000015080649355333733,
+          "worstPositionJoint": "LeftToe",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 8,
+          "time": 0.26693334579467776,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9375945536300816e-7,
+          "maxRotationErrorDegrees": 0.00001758027537185658,
+          "worstPositionJoint": "LeftFoot",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 9,
+          "time": 0.30030001401901246,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9518213114498576e-7,
+          "maxRotationErrorDegrees": 0.000016730478313214998,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 10,
+          "time": 0.33366668224334717,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.633069553523168e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 11,
+          "time": 0.3670333504676819,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.0385622419992623e-7,
+          "maxRotationErrorDegrees": 0.000013226604453452831,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 12,
+          "time": 0.40040001869201663,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.854721863066923e-7,
+          "maxRotationErrorDegrees": 0.000022653174724081298,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 13,
+          "time": 0.43376668691635134,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.3781354401735075e-7,
+          "maxRotationErrorDegrees": 0.00001681739047370585,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 14,
+          "time": 0.46713335514068605,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.7185988369933825e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 15,
+          "time": 0.5005000233650208,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.349866957494178e-7,
+          "maxRotationErrorDegrees": 0.000013976876963794275,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 16,
+          "time": 0.5338666915893555,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4747907216141845e-7,
+          "maxRotationErrorDegrees": 0.00001145457546249854,
+          "worstPositionJoint": "Cape",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 17,
+          "time": 0.5672333598136902,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.5190893984349807e-7,
+          "maxRotationErrorDegrees": 0.000022132342465963154,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 18,
+          "time": 0.6006000280380249,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.495077697194274e-7,
+          "maxRotationErrorDegrees": 0.000019318692315611754,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 19,
+          "time": 0.6339666962623597,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7973067762875198e-7,
+          "maxRotationErrorDegrees": 0.00001438804923141365,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftFoot"
+        },
+        {
+          "frame": 20,
+          "time": 0.6673333644866943,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.989767009048269e-7,
+          "maxRotationErrorDegrees": 0.000012313298636799906,
+          "worstPositionJoint": "LeftArm",
+          "worstRotationJoint": "LeftHand"
+        }
+      ]
+    },
+    {
+      "fixtureId": "skinned_character",
+      "fixtureFile": "skinned_character.fbx",
+      "fixtureSha256": "6509c3a74c68a855a725917c56ce0ec987fbabb9fbcd4fb49ad8858a94d87e4f",
+      "takeId": "SkinnedWave",
+      "rawActionName": "MixamoRig|MixamoRig|SkinnedWave",
+      "blenderVersion": "5.3.0",
+      "blenderExecutable": "/Applications/Blender 2.app/Contents/MacOS/Blender",
+      "sourceFps": 30.0,
+      "frameCount": 31,
+      "durationSeconds": 1.0,
+      "skeletonJoints": 14,
+      "sampledTimes": 31,
+      "endpoints": [
+        0,
+        30
+      ],
+      "extrema": [
+        15
+      ],
+      "interiorFramesTested": 29,
+      "maxPositionErrorMetres": 4.988695088898719e-7,
+      "maxRotationErrorDegrees": 0.000020773209379101157,
+      "worstPositionFrame": 3,
+      "worstPositionJoint": "RightHand",
+      "worstRotationFrame": 27,
+      "worstRotationJoint": "LeftHand",
+      "rows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.6213555079355012e-7,
+          "maxRotationErrorDegrees": 0.000009195423586105977,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4651771831667655e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.988695088898719e-7,
+          "maxRotationErrorDegrees": 0.000017745352001653195,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3029255013508756e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4716189410702885e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.555097741535748e-7,
+          "maxRotationErrorDegrees": 0.000014080795695456205,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7841200534756341e-7,
+          "maxRotationErrorDegrees": 0.000011581149199548747,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.774285491078101e-7,
+          "maxRotationErrorDegrees": 0.000017908907090463308,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.940114162743129e-7,
+          "maxRotationErrorDegrees": 0.00001183023466776879,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.0979974330612957e-7,
+          "maxRotationErrorDegrees": 0.00001637821826586816,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 11,
+          "time": 0.36666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9121503201012746e-7,
+          "maxRotationErrorDegrees": 0.000013115919625095424,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 12,
+          "time": 0.4,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3366322984251956e-7,
+          "maxRotationErrorDegrees": 0.000016288963005921602,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 13,
+          "time": 0.43333333333333335,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.1904806012925356e-7,
+          "maxRotationErrorDegrees": 0.00001601821346280157,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 14,
+          "time": 0.4666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.3975917878334465e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 15,
+          "time": 0.5,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 3.997865768360649e-7,
+          "maxRotationErrorDegrees": 0.000009352621701108683,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 16,
+          "time": 0.5333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9877840631117436e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 17,
+          "time": 0.5666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.92335097394881e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 18,
+          "time": 0.6,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.8087180815043326e-7,
+          "maxRotationErrorDegrees": 0.0000127781138805208,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 19,
+          "time": 0.6333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.790414564884339e-7,
+          "maxRotationErrorDegrees": 0.000018070981951380425,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 20,
+          "time": 0.6666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.157275159312322e-7,
+          "maxRotationErrorDegrees": 0.00001145457546249854,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 21,
+          "time": 0.7,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9405649136608746e-7,
+          "maxRotationErrorDegrees": 0.000013004292747236518,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 22,
+          "time": 0.7333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.0127760607003892e-7,
+          "maxRotationErrorDegrees": 0.00001448901923670881,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 23,
+          "time": 0.7666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.821283484082495e-7,
+          "maxRotationErrorDegrees": 0.00000853773646251594,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 24,
+          "time": 0.8,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.089119495401937e-7,
+          "maxRotationErrorDegrees": 0.000013445240826417657,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 25,
+          "time": 0.8333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4916232857364916e-7,
+          "maxRotationErrorDegrees": 0.00001355323646353531,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "RightLeg"
+        },
+        {
+          "frame": 26,
+          "time": 0.8666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.1339451166304523e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 27,
+          "time": 0.9,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.4998468920153294e-7,
+          "maxRotationErrorDegrees": 0.000020773209379101157,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 28,
+          "time": 0.9333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.644408602438984e-7,
+          "maxRotationErrorDegrees": 0.00001366037834002551,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 29,
+          "time": 0.9666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9369540498809974e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 30,
+          "time": 1.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        }
+      ],
+      "landmarkSummaryRows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 15,
+          "time": 0.5,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 3.997865768360649e-7,
+          "maxRotationErrorDegrees": 0.000009352621701108683,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 30,
+          "time": 1.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.331862793183983e-7,
+          "maxRotationErrorDegrees": 0.000011952831047522321,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.6213555079355012e-7,
+          "maxRotationErrorDegrees": 0.000009195423586105977,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4651771831667655e-7,
+          "maxRotationErrorDegrees": 0.000014286365630539068,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.988695088898719e-7,
+          "maxRotationErrorDegrees": 0.000017745352001653195,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3029255013508756e-7,
+          "maxRotationErrorDegrees": 0.000014886052178675774,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "Head"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.4716189410702885e-7,
+          "maxRotationErrorDegrees": 0.000016989881043060962,
+          "worstPositionJoint": "RightFoot",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.555097741535748e-7,
+          "maxRotationErrorDegrees": 0.000014080795695456205,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "Cape"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7841200534756341e-7,
+          "maxRotationErrorDegrees": 0.000011581149199548747,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.774285491078101e-7,
+          "maxRotationErrorDegrees": 0.000017908907090463308,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.940114162743129e-7,
+          "maxRotationErrorDegrees": 0.00001183023466776879,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "LeftLeg"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.0979974330612957e-7,
+          "maxRotationErrorDegrees": 0.00001637821826586816,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 11,
+          "time": 0.36666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9121503201012746e-7,
+          "maxRotationErrorDegrees": 0.000013115919625095424,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightToe"
+        },
+        {
+          "frame": 12,
+          "time": 0.4,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.3366322984251956e-7,
+          "maxRotationErrorDegrees": 0.000016288963005921602,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftArm"
+        },
+        {
+          "frame": 13,
+          "time": 0.43333333333333335,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.1904806012925356e-7,
+          "maxRotationErrorDegrees": 0.00001601821346280157,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 14,
+          "time": 0.4666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 3.3975917878334465e-7,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "LeftHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 16,
+          "time": 0.5333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.9877840631117436e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightToe",
+          "worstRotationJoint": "RightHand"
+        },
+        {
+          "frame": 17,
+          "time": 0.5666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.92335097394881e-7,
+          "maxRotationErrorDegrees": 0.00001387217978202806,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "RightArm"
+        },
+        {
+          "frame": 18,
+          "time": 0.6,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.8087180815043326e-7,
+          "maxRotationErrorDegrees": 0.0000127781138805208,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 19,
+          "time": 0.6333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.790414564884339e-7,
+          "maxRotationErrorDegrees": 0.000018070981951380425,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftHand"
+        },
+        {
+          "frame": 20,
+          "time": 0.6666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 4.157275159312322e-7,
+          "maxRotationErrorDegrees": 0.00001145457546249854,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftToe"
+        },
+        {
+          "frame": 21,
+          "time": 0.7,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.9405649136608746e-7,
+          "maxRotationErrorDegrees": 0.000013004292747236518,
+          "worstPositionJoint": "RightHand",
+          "worstRotationJoint": "LeftArm"
+        }
+      ]
+    },
+    {
+      "fixtureId": "prepost_rotation",
+      "fixtureFile": "prepost_rotation.fbx",
+      "fixtureSha256": "94217b55ad1f912596f6ec77ad6513dfc22ff70b0c8dc65e4260e53bba0897d6",
+      "takeId": "PrePostTake",
+      "rawActionName": "PrePostRig|PrePostRig|PrePostTake",
+      "blenderVersion": "4.2.2",
+      "blenderExecutable": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "sourceFps": 30.0,
+      "frameCount": 11,
+      "durationSeconds": 0.3333333333333333,
+      "skeletonJoints": 3,
+      "sampledTimes": 11,
+      "endpoints": [
+        0,
+        10
+      ],
+      "extrema": [
+        5
+      ],
+      "interiorFramesTested": 9,
+      "maxPositionErrorMetres": 2.449310362163222e-7,
+      "maxRotationErrorDegrees": 0.000018705243402217382,
+      "worstPositionFrame": 9,
+      "worstPositionJoint": "Tip",
+      "worstRotationFrame": 7,
+      "worstRotationJoint": "Mid",
+      "rows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 6.107294732189468e-8,
+          "maxRotationErrorDegrees": 0.000016466989746779842,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.2295734220004168e-7,
+          "maxRotationErrorDegrees": 0.000010245283755019128,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.0451784379256309e-7,
+          "maxRotationErrorDegrees": 0.000006389056940260397,
+          "worstPositionJoint": "Mid",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 7.903937835859671e-8,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7487021483677465e-7,
+          "maxRotationErrorDegrees": 0.000014983666681503321,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 8.241934086870695e-8,
+          "maxRotationErrorDegrees": 0.000006830189170012752,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.614902624138185e-7,
+          "maxRotationErrorDegrees": 0.000008189109132934075,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.727661168307011e-7,
+          "maxRotationErrorDegrees": 0.000018705243402217382,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.338119956960814e-7,
+          "maxRotationErrorDegrees": 0.000007636383641665691,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.449310362163222e-7,
+          "maxRotationErrorDegrees": 0.000009956626120759427,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 6.107294732189468e-8,
+          "maxRotationErrorDegrees": 0.000016466989746779842,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        }
+      ],
+      "landmarkSummaryRows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 6.107294732189468e-8,
+          "maxRotationErrorDegrees": 0.000016466989746779842,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 5,
+          "time": 0.16666666666666666,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 8.241934086870695e-8,
+          "maxRotationErrorDegrees": 0.000006830189170012752,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 10,
+          "time": 0.3333333333333333,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 6.107294732189468e-8,
+          "maxRotationErrorDegrees": 0.000016466989746779842,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 1,
+          "time": 0.03333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.2295734220004168e-7,
+          "maxRotationErrorDegrees": 0.000010245283755019128,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 2,
+          "time": 0.06666666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.0451784379256309e-7,
+          "maxRotationErrorDegrees": 0.000006389056940260397,
+          "worstPositionJoint": "Mid",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 3,
+          "time": 0.1,
+          "kind": "interior",
+          "maxPositionErrorMetres": 7.903937835859671e-8,
+          "maxRotationErrorDegrees": 0.000014688877218970409,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 4,
+          "time": 0.13333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.7487021483677465e-7,
+          "maxRotationErrorDegrees": 0.000014983666681503321,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 6,
+          "time": 0.2,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.614902624138185e-7,
+          "maxRotationErrorDegrees": 0.000008189109132934075,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 7,
+          "time": 0.23333333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.727661168307011e-7,
+          "maxRotationErrorDegrees": 0.000018705243402217382,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 8,
+          "time": 0.26666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.338119956960814e-7,
+          "maxRotationErrorDegrees": 0.000007636383641665691,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 9,
+          "time": 0.3,
+          "kind": "interior",
+          "maxPositionErrorMetres": 2.449310362163222e-7,
+          "maxRotationErrorDegrees": 0.000009956626120759427,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        }
+      ]
+    },
+    {
+      "fixtureId": "object_animated",
+      "fixtureFile": "object_animated.fbx",
+      "fixtureSha256": "790e84e656e45c1d6cce11833930b96a72d9c96b147d06a46c60b2ef54f1bf59",
+      "takeId": "ObjectAndBoneTake",
+      "rawActionName": "ObjectAnimRig|ObjectAnimRig|ObjectAndBoneTake",
+      "blenderVersion": "4.2.2",
+      "blenderExecutable": "/Applications/Blender.app/Contents/MacOS/Blender",
+      "sourceFps": 24.0,
+      "frameCount": 13,
+      "durationSeconds": 0.5,
+      "skeletonJoints": 3,
+      "sampledTimes": 13,
+      "endpoints": [
+        0,
+        12
+      ],
+      "extrema": [
+        6
+      ],
+      "interiorFramesTested": 11,
+      "maxPositionErrorMetres": 1.6207845841196527e-7,
+      "maxRotationErrorDegrees": 0.000011326587362040637,
+      "worstPositionFrame": 10,
+      "worstPositionJoint": "Tip",
+      "worstRotationFrame": 2,
+      "worstRotationJoint": "Mid",
+      "rows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.3988811831232696e-14,
+          "maxRotationErrorDegrees": 0.000009956626120759427,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 1,
+          "time": 0.041666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.83364884027512e-8,
+          "maxRotationErrorDegrees": 0.000009195423586105977,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 2,
+          "time": 0.08333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.41017990926381e-7,
+          "maxRotationErrorDegrees": 0.000011326587362040637,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 3,
+          "time": 0.125,
+          "kind": "interior",
+          "maxPositionErrorMetres": 8.208881748611163e-8,
+          "maxRotationErrorDegrees": 0.000005122641877509564,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 4,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.000587783465883e-7,
+          "maxRotationErrorDegrees": 0.000005915117333884393,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 5,
+          "time": 0.20833333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 5.212210582407159e-8,
+          "maxRotationErrorDegrees": 0.00000887267600082659,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 6,
+          "time": 0.25,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 3.274338666263775e-8,
+          "maxRotationErrorDegrees": 0.000011326587362040637,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 7,
+          "time": 0.2916666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.131524189388487e-8,
+          "maxRotationErrorDegrees": 0.000005915117333884393,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 8,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.1271294865354994e-7,
+          "maxRotationErrorDegrees": 0.000007636383641665691,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 9,
+          "time": 0.375,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.662294405159095e-8,
+          "maxRotationErrorDegrees": 0.000010245283755019128,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 10,
+          "time": 0.4166666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.6207845841196527e-7,
+          "maxRotationErrorDegrees": 0.000009035490975690204,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 11,
+          "time": 0.4583333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.986244397325654e-8,
+          "maxRotationErrorDegrees": 0.000006389056940260397,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 12,
+          "time": 0.5,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.3988811831232696e-14,
+          "maxRotationErrorDegrees": 0.000009956626120759427,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        }
+      ],
+      "landmarkSummaryRows": [
+        {
+          "frame": 0,
+          "time": 0.0,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.3988811831232696e-14,
+          "maxRotationErrorDegrees": 0.000009956626120759427,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 6,
+          "time": 0.25,
+          "kind": "extreme",
+          "maxPositionErrorMetres": 3.274338666263775e-8,
+          "maxRotationErrorDegrees": 0.000011326587362040637,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 12,
+          "time": 0.5,
+          "kind": "endpoint",
+          "maxPositionErrorMetres": 1.3988811831232696e-14,
+          "maxRotationErrorDegrees": 0.000009956626120759427,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 1,
+          "time": 0.041666666666666664,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.83364884027512e-8,
+          "maxRotationErrorDegrees": 0.000009195423586105977,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 2,
+          "time": 0.08333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.41017990926381e-7,
+          "maxRotationErrorDegrees": 0.000011326587362040637,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 3,
+          "time": 0.125,
+          "kind": "interior",
+          "maxPositionErrorMetres": 8.208881748611163e-8,
+          "maxRotationErrorDegrees": 0.000005122641877509564,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 4,
+          "time": 0.16666666666666666,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.000587783465883e-7,
+          "maxRotationErrorDegrees": 0.000005915117333884393,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 5,
+          "time": 0.20833333333333334,
+          "kind": "interior",
+          "maxPositionErrorMetres": 5.212210582407159e-8,
+          "maxRotationErrorDegrees": 0.00000887267600082659,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 7,
+          "time": 0.2916666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.131524189388487e-8,
+          "maxRotationErrorDegrees": 0.000005915117333884393,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 8,
+          "time": 0.3333333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.1271294865354994e-7,
+          "maxRotationErrorDegrees": 0.000007636383641665691,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 9,
+          "time": 0.375,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.662294405159095e-8,
+          "maxRotationErrorDegrees": 0.000010245283755019128,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Tip"
+        },
+        {
+          "frame": 10,
+          "time": 0.4166666666666667,
+          "kind": "interior",
+          "maxPositionErrorMetres": 1.6207845841196527e-7,
+          "maxRotationErrorDegrees": 0.000009035490975690204,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        },
+        {
+          "frame": 11,
+          "time": 0.4583333333333333,
+          "kind": "interior",
+          "maxPositionErrorMetres": 6.986244397325654e-8,
+          "maxRotationErrorDegrees": 0.000006389056940260397,
+          "worstPositionJoint": "Tip",
+          "worstRotationJoint": "Mid"
+        }
+      ]
+    }
+  ]
+}

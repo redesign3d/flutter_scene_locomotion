@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "skeleton": "../fixtures/e2e_character.glb",
+  "animations": [
+    "../fixtures/external_gltf/step.gltf"
+  ],
+  "output": "../out/external_gltf",
+  "profile": "mixamo",
+  "clips": [
+    {
+      "clipId": "step_ext",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "external"
+      ]
+    }
+  ],
+  "basis": {
+    "rightAxis": "+X",
+    "upAxis": "+Y",
+    "forwardAxis": "-Z",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0,
+    "facingOffsetRadians": 0.0
+  }
+}

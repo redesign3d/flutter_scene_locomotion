@@ -1,0 +1,4 @@
+cold: fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/out
+rename: exit=0 files=['character.glb', 'clips/breath.motion', 'clips/run.motion', 'clips/user_keep.motion', 'clips/walk.motion', 'import-report.json', 'library.json', 'skeleton.json']
+removal: exit=0 files=['character.glb', 'clips/breath.motion', 'clips/user_keep.motion', 'clips/walk.motion', 'import-report.json', 'library.json', 'notes.txt', 'skeleton.json']
+force: exit=0 rewritten=['character.glb', 'import-report.json', 'library.json', 'skeleton.json', 'clips/breath.motion', 'clips/walk.motion']

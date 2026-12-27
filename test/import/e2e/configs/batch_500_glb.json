@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "skeleton": "../fixtures/e2e_character.glb",
+  "animations": [
+    "../fixtures/batch_500.glb"
+  ],
+  "output": "../out/batch_500",
+  "profile": "mixamo",
+  "basis": {
+    "rightAxis": "+X",
+    "upAxis": "+Y",
+    "forwardAxis": "-Z",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0,
+    "facingOffsetRadians": 0.0
+  }
+}

@@ -1,0 +1,44 @@
+$ fvm flutter test --reporter expanded test/import/e2e
+00:00 +0: loading /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart
+00:00 +0: /Users/simon/development/scene_locomotion/test/import/e2e/fixtures_manifest_test.dart: e2e fixture manifests match committed bytes and provenance
+00:00 +1: /Users/simon/development/scene_locomotion/test/import/e2e/import_cache_test.dart: ImportDependencyKey digest is order independent and covers every category
+00:00 +2: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish publishes payloads, manifest, metadata in order and prunes only owned paths
+00:00 +3: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish publishes payloads, manifest, metadata in order and prunes only owned paths
+00:00 +4: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish publishes payloads, manifest, metadata in order and prunes only owned paths
+00:00 +5: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish publishes payloads, manifest, metadata in order and prunes only owned paths
+00:00 +6: /Users/simon/development/scene_locomotion/test/import/e2e/import_cache_test.dart: ImportCache persistence and lookup lookup validates dependency material and on-disk content
+00:00 +7: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish rejects traversal, missing manifest and unstaged metadata
+00:00 +8: /Users/simon/development/scene_locomotion/test/import/e2e/import_cache_test.dart: ImportCache persistence and lookup invalidation is scoped to affected clips only
+00:00 +9: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish abort discards staging without touching published outputs
+00:00 +10: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish abort discards staging without touching published outputs
+00:00 +11: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging publish failed publish restores replaced payloads and creates nothing
+00:00 +12: /Users/simon/development/scene_locomotion/test/import/e2e/import_staging_test.dart: ImportStaging recovery interrupted staging leaves prior library untouched and is discarded
+00:00 +13: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:00 +14: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:00 +14: /Users/simon/development/scene_locomotion/test/import/e2e/compat_fixes_test.dart: F2: FlutterSceneBinding accepts float32 node rest TRS for double-precision rest values
+Unpacking glTF (nodes: 2, meshes: 0, materials: 0, skins: 0, animations: 0)
+00:00 +15: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:01 +16: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:01 +17: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:01 +18: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:02 +19: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:02 +20: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: GLB bundle cold run publishes and unchanged warm reimport rewrites nothing
+00:04 +21: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_fbx_test.dart: FBX sample config imports animation-only FBX takes onto the target rig and caches them
+Shell: SL016_FBX_EVIDENCE={"blenderVersion":"4.2.2","skeletonFingerprint":"skel-v1-842935097969da53","clips":{"run":{"duration":0.6,"skeletonFingerprint":"skel-v1-842935097969da53","trackCount":40,"poseDeltaQuarter":1.5274708411965918,"leftUpperLegRotationDeltaQuarter":0.3978015661030182,"hasRootTrack":true},"walk":{"duration":1.0,"skeletonFingerprint":"skel-v1-842935097969da53","trackCount":40,"poseDeltaQuarter":0.888292640040747,"leftUpperLegRotationDeltaQuarter":0.23858517176528893,"hasRootTrack":true}}}
+00:08 +22: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_fbx_test.dart: FBX sample config imports animation-only FBX takes onto the target rig and caches them
+00:14 +23: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_fbx_test.dart: FBX sample config imports animation-only FBX takes onto the target rig and caches them
+00:14 +24: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: rename and removal prune only owned outputs, keep unrelated files and --force bypasses cache
+00:17 +25: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: rename and removal prune only owned outputs, keep unrelated files and --force bypasses cache
+00:21 +26: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: failed import and interrupted publish leave a usable prior library
+00:28 +27: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: 500-entry batch yields 500 distinct addressable clip IDs without copying the character
+00:42 +28: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: standalone consumer package imports outside the repository working directory
+00:48 +29: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: sample configs convert multi-take GLB, external glTF and BVH sources
+00:52 +30: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: multi-take GLB invalidates only the changed take; shared reference skeleton invalidates all takes
+00:58 +31: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: referenced external buffer and sidecar override invalidate only affected clips
+01:05 +32: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: converter version change in cached dependency material invalidates every artifact
+01:09 +33: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: adding one clip from a new source updates the library without touching existing outputs
+01:12 +34: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: equivalent workspaces produce identical library/payloads and remain cache hits after move
+01:17 +35: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: cancellation leaves prior outputs intact, cleans staging, and SIGINT reports import.cancelled
+01:21 +36: /Users/simon/development/scene_locomotion/test/import/e2e/e2e_pipeline_test.dart: crash mid-publish keeps prior library loadable through MotionLibrary before and after recovery
+01:25 +37: All tests passed!
+E2E_EXIT=0

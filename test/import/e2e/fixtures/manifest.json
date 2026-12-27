@@ -1,0 +1,277 @@
+{
+  "generator": "scene_locomotion SL-016 e2e fixture generator",
+  "rights": "CC0-1.0 (authored synthetic data, no third-party assets)",
+  "basis": {
+    "rightAxis": "+X",
+    "upAxis": "+Y",
+    "forwardAxis": "-Z",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0
+  },
+  "joints": [
+    "Hips",
+    "Spine",
+    "Spine1",
+    "Spine2",
+    "Neck",
+    "Head",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot"
+  ],
+  "jointRestWorld": {
+    "Hips": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "Spine": [
+      0.0,
+      1.25,
+      0.0
+    ],
+    "Spine1": [
+      0.0,
+      1.5,
+      0.0
+    ],
+    "Spine2": [
+      0.0,
+      1.75,
+      0.0
+    ],
+    "Neck": [
+      0.0,
+      1.875,
+      0.0
+    ],
+    "Head": [
+      0.0,
+      2.0,
+      0.0
+    ],
+    "LeftShoulder": [
+      0.0625,
+      1.875,
+      0.0
+    ],
+    "LeftUpperArm": [
+      0.1875,
+      1.875,
+      0.0
+    ],
+    "LeftLowerArm": [
+      0.4375,
+      1.875,
+      0.0
+    ],
+    "LeftHand": [
+      0.6875,
+      1.875,
+      0.0
+    ],
+    "RightShoulder": [
+      -0.0625,
+      1.875,
+      0.0
+    ],
+    "RightUpperArm": [
+      -0.1875,
+      1.875,
+      0.0
+    ],
+    "RightLowerArm": [
+      -0.4375,
+      1.875,
+      0.0
+    ],
+    "RightHand": [
+      -0.6875,
+      1.875,
+      0.0
+    ],
+    "LeftUpperLeg": [
+      0.125,
+      0.9375,
+      0.0
+    ],
+    "LeftLowerLeg": [
+      0.125,
+      0.4375,
+      0.0
+    ],
+    "LeftFoot": [
+      0.125,
+      -0.0625,
+      0.0
+    ],
+    "RightUpperLeg": [
+      -0.125,
+      0.9375,
+      0.0
+    ],
+    "RightLowerLeg": [
+      -0.125,
+      0.4375,
+      0.0
+    ],
+    "RightFoot": [
+      -0.125,
+      -0.0625,
+      0.0
+    ]
+  },
+  "files": {
+    "e2e_character.glb": {
+      "kind": "skinned character",
+      "format": "glb",
+      "joints": 20,
+      "takes": [],
+      "byteLength": 4196,
+      "sha256": "34065d54b746b3f88f2674837de0c5b4ba5399ee9b52560cfb32a60d4d5426e2"
+    },
+    "e2e_character_rest_shift.glb": {
+      "kind": "skinned character with shifted Hips rest height (1.125 m)",
+      "format": "glb",
+      "joints": 20,
+      "takes": [],
+      "byteLength": 4200,
+      "sha256": "0e536030ffa8558e3d6b3d8eb8f6a4cf2bc2744269de446b721e0bae5acd8cea"
+    },
+    "motions/walk.glb": {
+      "kind": "animation-only",
+      "format": "glb",
+      "fps": 10,
+      "duration": 1.0,
+      "takes": [
+        "walk"
+      ],
+      "byteLength": 6648,
+      "sha256": "753ccfc34f3a88701588e868895ad9ba21ecedb65048d9cff06b8e634b8e4fa9"
+    },
+    "motions/run.glb": {
+      "kind": "animation-only",
+      "format": "glb",
+      "fps": 10,
+      "duration": 0.6,
+      "takes": [
+        "run"
+      ],
+      "byteLength": 5648,
+      "sha256": "0ab399fcacf6852d805eca2b9fc03fbd7de7a9bf69055e73ddbe36b1a94b6152"
+    },
+    "motions/idle.glb": {
+      "kind": "animation-only",
+      "format": "glb",
+      "fps": 10,
+      "duration": 1.5,
+      "takes": [
+        "idle"
+      ],
+      "byteLength": 4848,
+      "sha256": "76848061adcf4bf30bfa7e91a1b8c0467e6817ceaf23caff82667dd26559f90f"
+    },
+    "extras/jump.glb": {
+      "kind": "animation-only (added later)",
+      "format": "glb",
+      "fps": 10,
+      "duration": 1.0,
+      "takes": [
+        "jump"
+      ],
+      "byteLength": 5444,
+      "sha256": "28f2bc388c80598ea9f9fecf9103c6cb044ce1336c074e144d6bbac3bde52520"
+    },
+    "multi_take.glb": {
+      "kind": "multi-take",
+      "format": "glb",
+      "fps": 10,
+      "takes": [
+        "step",
+        "wave"
+      ],
+      "durations": {
+        "step": 0.8,
+        "wave": 1.2
+      },
+      "byteLength": 5968,
+      "sha256": "d048c17ac3c0aa2ce21c3706c4a47baee37765a9f6ab638163a86a70b5006319"
+    },
+    "extras/multi_take_step_changed.glb": {
+      "kind": "multi-take with only the step take modified",
+      "format": "glb",
+      "fps": 10,
+      "takes": [
+        "step",
+        "wave"
+      ],
+      "byteLength": 5968,
+      "sha256": "ba8d4222546a86051df4494a899fdad69f24fd4d547fc949fbc45c204fc18add"
+    },
+    "extras/multi_take_ref_shift.glb": {
+      "kind": "multi-take with shared reference skeleton Hips rest shifted",
+      "format": "glb",
+      "fps": 10,
+      "takes": [
+        "step",
+        "wave"
+      ],
+      "byteLength": 5972,
+      "sha256": "f726f85746cd1f443246e3cb5c79a704ef9f2cd6793a289cb60205d36f46a66b"
+    },
+    "external_gltf/step.gltf": {
+      "kind": "external glTF 2.0 with step.bin",
+      "format": "gltf",
+      "fps": 10,
+      "duration": 0.8,
+      "takes": [
+        "step_external"
+      ],
+      "byteLength": 6079,
+      "sha256": "b8f2999b9dd51fa8001aa0088be9ff53455a7ca140574570dfd191d7c12eb730"
+    },
+    "bvh/walk.bvh": {
+      "kind": "BVH motion",
+      "format": "bvh",
+      "fps": 30,
+      "frames": 31,
+      "duration": 1.0,
+      "byteLength": 16460,
+      "sha256": "aac2c79cc55b9b5b4a25c7fcce8a9de00fa2f4486ab5e2dc050c2e1f03b5e250"
+    },
+    "bvh/run.bvh": {
+      "kind": "BVH motion",
+      "format": "bvh",
+      "fps": 30,
+      "frames": 19,
+      "duration": 0.6,
+      "byteLength": 11140,
+      "sha256": "9bcef339b0cb8bff174bafcf57f39ba3970e329b7a9b47d962edb2113384ed89"
+    },
+    "batch_500.glb": {
+      "kind": "500-take batch source",
+      "format": "glb",
+      "takes": 500,
+      "duration": 0.2,
+      "byteLength": 237404,
+      "sha256": "fd113a631dd0f022f2473a8e0471c99afe43b7f92530aa3032bf44999feb79d6"
+    },
+    "external_gltf/step.bin": {
+      "kind": "external glTF binary buffer referenced by step.gltf",
+      "format": "bin",
+      "byteLength": 1784,
+      "sha256": "e01162386b78c9b5c4867a756c712022b0981915bef3e662ec1c19921c3424f1"
+    }
+  }
+}

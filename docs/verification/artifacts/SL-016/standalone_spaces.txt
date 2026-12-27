@@ -1,0 +1,8 @@
+consumer dir contains spaces/non-ASCII; cwd=consumer; exit=0
+imported 3 clip(s) to /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 standalone café 空間 gg05xzow/out
+clip idle: clips/idle.motion
+clip run: clips/run.motion
+clip walk: clips/walk.motion
+report: /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 standalone café 空間 gg05xzow/out/import-report.json
+
+files=['character.glb', 'clips/idle.motion', 'clips/run.motion', 'clips/walk.motion', 'import-report.json', 'library.json', 'skeleton.json']

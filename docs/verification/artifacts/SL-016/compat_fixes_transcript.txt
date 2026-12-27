@@ -1,0 +1,7 @@
+$ fvm flutter test test/import/e2e/compat_fixes_test.dart
+00:00 +0: loading /Users/simon/development/scene_locomotion/test/import/e2e/compat_fixes_test.dart
+00:00 +0: F1: arbitrary non-axis quaternion skeleton.json round-trips without fingerprint drift
+00:00 +1: F2: FlutterSceneBinding accepts float32 node rest TRS for double-precision rest values
+Unpacking glTF (nodes: 2, meshes: 0, materials: 0, skins: 0, animations: 0)
+00:00 +2: All tests passed!
+COMPAT_EXIT=0

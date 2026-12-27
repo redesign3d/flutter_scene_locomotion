@@ -1,0 +1,3 @@
+roots A/B distinct with spaces+non-ASCII; byte-identical library+payloads=True
+cache keys equal=True
+moved warm rewritten=['import-report.json', 'library.json']

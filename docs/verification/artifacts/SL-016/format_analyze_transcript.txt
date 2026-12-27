@@ -1,0 +1,8 @@
+$ fvm dart format --output=none --set-exit-if-changed lib/src/import/import_cache.dart lib/src/import/import_pipeline.dart bin/import.dart test/import/e2e
+Formatted 14 files (0 changed) in 0.12 seconds.
+FORMAT_EXIT=0
+
+$ fvm dart analyze (whole workspace)
+Analyzing scene_locomotion...
+No issues found!
+ANALYZE_ALL_EXIT=0

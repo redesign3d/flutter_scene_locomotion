@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fixture": "object_animated.fbx",
+  "fixtureSha256": "790e84e656e45c1d6cce11833930b96a72d9c96b147d06a46c60b2ef54f1bf59",
+  "takeId": "ObjectAndBoneTake",
+  "rawActionName": "ObjectAnimRig|ObjectAnimRig|ObjectAndBoneTake",
+  "actionObjectLevel": true,
+  "frameCount": 13,
+  "fps": 24.0,
+  "durationSeconds": 0.5,
+  "framesCompared": [
+    0,
+    6,
+    12
+  ],
+  "startRootPositionRuntimeMetres": [
+    0.0,
+    0.0,
+    -0.0
+  ],
+  "peakRootPositionRuntimeMetres": [
+    0.3999999761581421,
+    0.04999999701976776,
+    -0.19999998807907104
+  ],
+  "endRootPositionRuntimeMetres": [
+    0.0,
+    0.0,
+    -0.0
+  ],
+  "objectRotationPeakDegrees": 20.05352173028514,
+  "midPeakRotationDeltaDegrees": 38.793761195002666,
+  "tipPeakRotationDeltaDegrees": 48.519888551070025,
+  "evaluatedDepsgraphSourceAssertions": [
+    "evaluated_depsgraph_get",
+    "evaluated_get",
+    "pose_bone.matrix"
+  ]
+}

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import '../animation/motion_clip.dart';
+import '../animation/motion_clip_decode.dart';
 import '../skeleton/skeleton_definition.dart';
 import 'motion_diagnostics.dart';
 import 'motion_hash.dart';
@@ -14,6 +15,7 @@ const List<int> _magic = <int>[0x53, 0x4c, 0x4d, 0x4f, 0x54, 0x49, 0x4f, 0x4e];
 const int _majorVersion = 1;
 const int _minorVersion = 0;
 const int _codecCanonical = 1;
+const int _codecCompressed = 2;
 const int _optionalSectionBit = 0x80000000;
 const int _nullStringSentinel = 0xffffffff;
 const int _wordBase = 0x100000000;
@@ -26,6 +28,7 @@ const int _sectionContacts = 5;
 const int _sectionRoot = 6;
 const int _sectionStrings = 7;
 const int _sectionData = 8;
+const int _sectionCompressed = 9;
 
 const List<int> _coreSectionOrder = <int>[
   _sectionMeta,
@@ -47,6 +50,7 @@ const Map<int, String> _sectionNames = <int, String>{
   _sectionRoot: 'ROOT',
   _sectionStrings: 'STRINGS',
   _sectionData: 'DATA',
+  _sectionCompressed: 'COMPRESSED',
 };
 
 const Map<int, int> _sectionStrides = <int, int>{
@@ -58,6 +62,7 @@ const Map<int, int> _sectionStrides = <int, int>{
   _sectionRoot: motionClipRootRecordBytes,
   _sectionStrings: 0,
   _sectionData: 0,
+  _sectionCompressed: 0,
 };
 
 /// Versioned little-endian, animation-only clip payload codec.
@@ -505,6 +510,50 @@ final class MotionClipCodec {
     return out;
   }
 
+  /// Encodes [clip] as a codec 2 compressed payload: the canonical codec 1
+  /// shell (META/TRACKS/CURVES/MARKERS/CONTACTS/ROOT/STRINGS/DATA with empty
+  /// tracks) plus a `COMPRESSED` section (id 9, codec 2).
+  ///
+  /// Pose tracks are simplified and quantized by [MotionClipCompression] until
+  /// [settings] world, angular, scale and root budgets hold. [decode] and
+  /// [inspect] transparently accept both codec 1 and codec 2 payloads; the
+  /// content ID remains the SHA-256 digest of the complete payload with the
+  /// 32-byte header content-ID field treated as zero.
+  static Uint8List encodeCompressed(
+    MotionClip clip, {
+    required SkeletonDefinition skeleton,
+    CompressionSettings settings = const CompressionSettings(),
+  }) {
+    _validateClipForEncode(clip);
+    if (clip.skeletonFingerprint != skeleton.fingerprint) {
+      throwMotionFormatError(
+        'motion.fingerprint_mismatch',
+        'Clip rig fingerprint "${clip.skeletonFingerprint}" does not match '
+            'skeleton fingerprint "${skeleton.fingerprint}"',
+        resourceId: clip.id,
+      );
+    }
+    final body = MotionClipCompression.encodeBody(
+      clip: clip,
+      skeleton: skeleton,
+      settings: settings,
+    ).bodyBytes;
+    final shell = encode(
+      MotionClip(
+        id: clip.id,
+        skeletonFingerprint: clip.skeletonFingerprint,
+        duration: clip.duration,
+        tracks: const <MotionTrack>[],
+        curves: clip.curves,
+        markers: clip.markers,
+        contactWindows: clip.contactWindows,
+        rootTrack: clip.rootTrack,
+        metadata: clip.metadata,
+      ),
+    );
+    return _assembleCompressedPayload(shell, body);
+  }
+
   /// Decodes and validates [bytes], then constructs a [MotionClip] bound to
   /// [skeleton]'s fingerprint and joint indices.
   static MotionClip decode(
@@ -522,15 +571,17 @@ final class MotionClipCodec {
       );
     }
     final jointCount = skeleton.jointCount;
-    for (final track in parsed.tracks) {
-      if (track.jointIndex >= jointCount) {
-        throwMotionFormatError(
-          'motion.invalid_joint_index',
-          'Track jointIndex ${track.jointIndex} is out of range for '
-              '$jointCount joints',
-          resourceId: parsed.id,
-          fieldPath: r'$.tracks.jointIndex',
-        );
+    if (parsed.compressedBody == null) {
+      for (final track in parsed.tracks) {
+        if (track.jointIndex >= jointCount) {
+          throwMotionFormatError(
+            'motion.invalid_joint_index',
+            'Track jointIndex ${track.jointIndex} is out of range for '
+                '$jointCount joints',
+            resourceId: parsed.id,
+            fieldPath: r'$.tracks.jointIndex',
+          );
+        }
       }
     }
     final root = parsed.rootTrack;
@@ -545,16 +596,23 @@ final class MotionClipCodec {
     }
 
     final view = ByteData.sublistView(bytes);
-    final tracks = <MotionTrack>[
-      for (final track in parsed.tracks)
-        MotionTrack(
-          jointIndex: track.jointIndex,
-          channel: _channelFromCode(track.channelCode),
-          interpolation: _interpolationFromCode(track.interpolationCode),
-          times: _readFloat64s(view, track.timeOffset, track.keyCount),
-          values: _readFloat64s(view, track.valueOffset, track.valueCount),
-        ),
-    ];
+    final compressedBody = parsed.compressedBody;
+    final tracks = compressedBody != null
+        ? compressedBody.decodeTracks(skeleton, resourceId: parsed.id)
+        : <MotionTrack>[
+            for (final track in parsed.tracks)
+              MotionTrack(
+                jointIndex: track.jointIndex,
+                channel: _channelFromCode(track.channelCode),
+                interpolation: _interpolationFromCode(track.interpolationCode),
+                times: _readFloat64s(view, track.timeOffset, track.keyCount),
+                values: _readFloat64s(
+                  view,
+                  track.valueOffset,
+                  track.valueCount,
+                ),
+              ),
+          ];
     final curves = <ScalarCurve>[
       for (final curve in parsed.curves)
         ScalarCurve(
@@ -626,6 +684,7 @@ final class MotionClipCodec {
   /// skeleton later in [decode].
   static Map<String, Object?> inspect(Uint8List bytes) {
     final parsed = _parsePayload(bytes);
+    final compressedBody = parsed.compressedBody;
     final sections = <Object?>[];
     for (final section in parsed.allSections) {
       final isCore = _sectionNames.containsKey(section.id);
@@ -647,6 +706,7 @@ final class MotionClipCodec {
       'magic': 'SLMOTION',
       'major': _majorVersion,
       'minor': _minorVersion,
+      'codec': compressedBody == null ? _codecCanonical : _codecCompressed,
       'contentId': parsed.contentId,
       'byteLength': bytes.length,
       'id': parsed.id,
@@ -657,25 +717,30 @@ final class MotionClipCodec {
       'rootPolicy': parsed.rootPolicy,
       'metadataReferences': parsed.metadataReferences,
       'metadata': parsed.metadata,
+      if (compressedBody != null) 'compressed': compressedBody.inspectSummary(),
       'counts': <String, Object?>{
         'sections': parsed.allSections.length,
-        'tracks': parsed.tracks.length,
+        'tracks': compressedBody == null
+            ? parsed.tracks.length
+            : compressedBody.trackCount,
         'curves': parsed.curves.length,
         'markers': parsed.markers.length,
         'contactWindows': parsed.contacts.length,
         'hasRootTrack': parsed.rootTrack != null,
       },
       'sections': sections,
-      'tracks': <Object?>[
-        for (final track in parsed.tracks)
-          <String, Object?>{
-            'jointIndex': track.jointIndex,
-            'channel': _channelName(track.channelCode),
-            'interpolation': _interpolationName(track.interpolationCode),
-            'keys': track.keyCount,
-            'components': track.componentCount,
-          },
-      ],
+      'tracks': compressedBody != null
+          ? compressedBody.describeTracks()
+          : <Object?>[
+              for (final track in parsed.tracks)
+                <String, Object?>{
+                  'jointIndex': track.jointIndex,
+                  'channel': _channelName(track.channelCode),
+                  'interpolation': _interpolationName(track.interpolationCode),
+                  'keys': track.keyCount,
+                  'components': track.componentCount,
+                },
+            ],
       'rootTrack': parsed.rootTrack == null
           ? null
           : <String, Object?>{
@@ -684,6 +749,173 @@ final class MotionClipCodec {
             },
     };
   }
+}
+
+/// Rebuilds a canonical 9-section codec 2 payload around the codec 1 shell
+/// sections (ids 1..8, with TRACKS empty) and the compressed body (id 9).
+Uint8List _assembleCompressedPayload(Uint8List shell, Uint8List body) {
+  final shellView = ByteData.sublistView(shell);
+  final shellFlags = shellView.getUint32(16, Endian.little);
+  final shellSections = shellView.getUint32(28, Endian.little);
+  if (shellSections != _coreSectionOrder.length) {
+    throwMotionFormatError(
+      'motion.invalid_header',
+      'Canonical shell must contain ${_coreSectionOrder.length} sections',
+      fieldPath: r'$.sectionCount',
+    );
+  }
+  final tableOffset = shellView.getUint32(32, Endian.little);
+  final tableBytes = shellView.getUint32(36, Endian.little);
+  if (tableOffset != motionClipHeaderBytes ||
+      tableBytes != shellSections * motionClipSectionDescriptorBytes) {
+    throwMotionFormatError(
+      'motion.invalid_header',
+      'Canonical shell section table is malformed',
+      fieldPath: r'$.sectionTable',
+    );
+  }
+  const sectionCount = 9;
+  const tableSize = sectionCount * motionClipSectionDescriptorBytes;
+  final bodies = <Uint8List>[];
+  final descriptors = <List<int>>[];
+  for (var i = 0; i < shellSections; i++) {
+    final base = tableOffset + i * motionClipSectionDescriptorBytes;
+    final id = shellView.getUint32(base, Endian.little);
+    final codec = shellView.getUint32(base + 4, Endian.little);
+    final flags = shellView.getUint32(base + 8, Endian.little);
+    final offset = shellView.getUint32(base + 12, Endian.little);
+    final length = shellView.getUint32(base + 16, Endian.little);
+    final count = shellView.getUint32(base + 20, Endian.little);
+    final stride = shellView.getUint32(base + 24, Endian.little);
+    final reserved = shellView.getUint32(base + 28, Endian.little);
+    if (flags != 0 || reserved != 0) {
+      throwMotionFormatError(
+        'motion.invalid_descriptor',
+        'Canonical shell section descriptor flags must be zero',
+        fieldPath: '\$.sections[$i]',
+      );
+    }
+    bodies.add(Uint8List.sublistView(shell, offset, offset + length));
+    descriptors.add(<int>[id, codec, offset, length, count, stride]);
+  }
+  bodies.add(body);
+  descriptors.add(<int>[
+    _sectionCompressed,
+    _codecCompressed,
+    0,
+    body.length,
+    body.length,
+    0,
+  ]);
+
+  var cursor = motionClipHeaderBytes + tableSize;
+  final offsets = <int>[];
+  for (final descriptor in descriptors) {
+    cursor = _align8(cursor);
+    offsets.add(cursor);
+    cursor += _align8(descriptor[3]);
+  }
+  final totalLength = cursor;
+  if (totalLength > motionMaxPayloadBytes) {
+    throwMotionFormatError(
+      'motion.unsafe_size',
+      'Encoded compressed clip is $totalLength bytes; limit is '
+          '$motionMaxPayloadBytes',
+      fieldPath: r'$',
+    );
+  }
+  // Shell section bytes embed absolute payload offsets into STRINGS and DATA;
+  // relocate them for the 9-section layout (the table grew by 32 bytes).
+  final shellOffsets = <int, int>{
+    for (final descriptor in descriptors)
+      if (descriptor[0] >= _sectionMeta && descriptor[0] <= _sectionData)
+        descriptor[0]: descriptor[2],
+  };
+  final newOffsets = <int, int>{
+    for (var i = 0; i < descriptors.length; i++) descriptors[i][0]: offsets[i],
+  };
+  final stringDelta =
+      newOffsets[_sectionStrings]! - shellOffsets[_sectionStrings]!;
+  final dataDelta = newOffsets[_sectionData]! - shellOffsets[_sectionData]!;
+  for (var i = 0; i < bodies.length; i++) {
+    final id = descriptors[i][0];
+    if (id != _sectionCurves &&
+        id != _sectionMarkers &&
+        id != _sectionContacts &&
+        id != _sectionRoot) {
+      continue;
+    }
+    final copy = Uint8List.fromList(bodies[i]);
+    final copyView = ByteData.sublistView(copy);
+    void shift(int byteOffset, int delta) {
+      if (delta == 0) return;
+      copyView.setUint32(
+        byteOffset,
+        copyView.getUint32(byteOffset, Endian.little) + delta,
+        Endian.little,
+      );
+    }
+
+    if (id == _sectionCurves) {
+      for (var r = 0; r < descriptors[i][4]; r++) {
+        final base = r * motionClipCurveRecordBytes;
+        shift(base, stringDelta);
+        shift(base + 24, dataDelta);
+        shift(base + 32, dataDelta);
+      }
+    } else if (id == _sectionMarkers) {
+      for (var r = 0; r < descriptors[i][4]; r++) {
+        final base = r * motionClipMarkerRecordBytes;
+        shift(base, stringDelta);
+        if (copyView.getUint32(base + 12, Endian.little) != 0xffffffff) {
+          shift(base + 8, stringDelta);
+        }
+        if (copyView.getUint32(base + 20, Endian.little) != 0xffffffff) {
+          shift(base + 16, stringDelta);
+        }
+        shift(base + 40, stringDelta);
+      }
+    } else if (id == _sectionContacts) {
+      for (var r = 0; r < descriptors[i][4]; r++) {
+        final base = r * motionClipContactRecordBytes;
+        shift(base, stringDelta);
+        shift(base + 8, stringDelta);
+      }
+    } else if (id == _sectionRoot && descriptors[i][4] == 1) {
+      shift(24, dataDelta);
+      shift(32, dataDelta);
+      shift(40, dataDelta);
+    }
+    bodies[i] = copy;
+  }
+  final out = Uint8List(totalLength);
+  final view = ByteData.sublistView(out);
+  out.setRange(0, _magic.length, _magic);
+  view.setUint16(8, _majorVersion, Endian.little);
+  view.setUint16(10, _minorVersion, Endian.little);
+  view.setUint32(12, motionClipHeaderBytes, Endian.little);
+  view.setUint32(16, shellFlags, Endian.little);
+  _writeUint64Le(view, 20, totalLength);
+  view.setUint32(28, sectionCount, Endian.little);
+  view.setUint32(32, motionClipHeaderBytes, Endian.little);
+  view.setUint32(36, tableSize, Endian.little);
+  for (var i = 0; i < sectionCount; i++) {
+    final descriptor = descriptors[i];
+    final offset = offsets[i];
+    final base = motionClipHeaderBytes + i * motionClipSectionDescriptorBytes;
+    view.setUint32(base, descriptor[0], Endian.little);
+    view.setUint32(base + 4, descriptor[1], Endian.little);
+    view.setUint32(base + 8, 0, Endian.little);
+    view.setUint32(base + 12, offset, Endian.little);
+    view.setUint32(base + 16, descriptor[3], Endian.little);
+    view.setUint32(base + 20, descriptor[4], Endian.little);
+    view.setUint32(base + 24, descriptor[5], Endian.little);
+    view.setUint32(base + 28, 0, Endian.little);
+    out.setRange(offset, offset + bodies[i].length, bodies[i]);
+  }
+  final digest = motionSha256BytesWithZeroedRange(out, 40, 32);
+  out.setRange(40, 72, digest);
+  return out;
 }
 
 void _validateClipForEncode(MotionClip clip) {
@@ -1309,6 +1541,7 @@ final class _ParsedClip {
     required this.markers,
     required this.contacts,
     required this.rootTrack,
+    required this.compressedBody,
   });
 
   final String contentId;
@@ -1326,6 +1559,7 @@ final class _ParsedClip {
   final List<_MarkerInfo> markers;
   final List<_ContactInfo> contacts;
   final _RootInfo? rootTrack;
+  final CompressedClipBody? compressedBody;
 }
 
 final class _SectionInfo {
@@ -1617,7 +1851,10 @@ _ParsedClip _parsePayload(Uint8List bytes) {
         fieldPath: '\$.sections[$i]',
       );
     }
-    if (codec != _codecCanonical) {
+    final expectedCodec = id == _sectionCompressed
+        ? _codecCompressed
+        : _codecCanonical;
+    if (codec != expectedCodec) {
       throwMotionFormatError(
         'motion.invalid_descriptor',
         'Unsupported codec $codec for section ${_sectionNames[id]}',
@@ -1700,6 +1937,15 @@ _ParsedClip _parsePayload(Uint8List bytes) {
           throwMotionFormatError(
             'motion.invalid_descriptor',
             'DATA section must contain f64 elements and count == length / 8',
+            fieldPath: '\$.sections[$i]',
+          );
+        }
+      case _sectionCompressed:
+        if (count != length || length < 32 || length > motionMaxPayloadBytes) {
+          throwMotionFormatError(
+            'motion.invalid_descriptor',
+            'COMPRESSED section count must equal its byte length and be at '
+                'least 32 bytes',
             fieldPath: '\$.sections[$i]',
           );
         }
@@ -2364,6 +2610,36 @@ _ParsedClip _parsePayload(Uint8List bytes) {
     );
   }
 
+  CompressedClipBody? compressedBody;
+  final compressedSection = sections[_sectionCompressed];
+  if (compressedSection != null) {
+    if (tracks.isNotEmpty) {
+      throwMotionFormatError(
+        'motion.invalid_descriptor',
+        'TRACKS section must be empty when a COMPRESSED section is present',
+        fieldPath: r'$.sections',
+        resourceId: id,
+      );
+    }
+    final bodyBytes = Uint8List.sublistView(
+      bytes,
+      compressedSection.offset,
+      compressedSection.offset + compressedSection.length,
+    );
+    compressedBody = CompressedClipBody.parse(bodyBytes, resourceId: id);
+    if (compressedBody.clipId != id ||
+        compressedBody.skeletonFingerprint != skeletonFingerprint ||
+        compressedBody.duration != duration) {
+      throwMotionFormatError(
+        'motion.invalid_field',
+        'COMPRESSED body metadata does not match META clip id, fingerprint or '
+            'duration',
+        fieldPath: r'$.sections.COMPRESSED',
+        resourceId: id,
+      );
+    }
+  }
+
   return _ParsedClip(
     contentId: storedContentId,
     id: id,
@@ -2380,6 +2656,7 @@ _ParsedClip _parsePayload(Uint8List bytes) {
     markers: List<_MarkerInfo>.unmodifiable(markers),
     contacts: List<_ContactInfo>.unmodifiable(contacts),
     rootTrack: rootTrack,
+    compressedBody: compressedBody,
   );
 }
 

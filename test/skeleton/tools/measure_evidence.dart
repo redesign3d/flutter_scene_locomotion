@@ -10,6 +10,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:scene_locomotion/src/core/diagnostics.dart';
 import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
@@ -57,6 +58,368 @@ List<Map<String, Object?>> _captureDiagnostics(void Function() action) {
     ];
   }
   throw StateError('Expected SceneLocomotionException but none was thrown.');
+}
+
+double _float32(double value) {
+  final data = ByteData(4)..setFloat32(0, value, Endian.big);
+  return data.getFloat32(0, Endian.big);
+}
+
+List<double> _quatMultiply(List<double> a, List<double> b) {
+  final ax = a[0], ay = a[1], az = a[2], aw = a[3];
+  final bx = b[0], by = b[1], bz = b[2], bw = b[3];
+  final x = aw * bx + ax * bw + ay * bz - az * by;
+  final y = aw * by - ax * bz + ay * bw + az * bx;
+  final z = aw * bz + ax * by - ay * bx + az * bw;
+  final w = aw * bw - ax * bx - ay * by - az * bz;
+  final norm = math.sqrt(x * x + y * y + z * z + w * w);
+  return <double>[x / norm, y / norm, z / norm, w / norm];
+}
+
+List<double> _rotatedByDegrees(List<double> rotation, double degrees) {
+  final half = degrees * math.pi / 180 / 2;
+  return _quatMultiply(rotation, <double>[
+    0,
+    0,
+    math.sin(half),
+    math.cos(half),
+  ]);
+}
+
+List<SkeletonJointInput> _replaceRestInput(
+  List<SkeletonJointInput> joints,
+  String id, {
+  List<double>? translation,
+  List<double>? rotation,
+  List<double>? scale,
+}) {
+  return <SkeletonJointInput>[
+    for (final joint in joints)
+      if (joint.id == id)
+        SkeletonJointInput(
+          id: joint.id,
+          name: joint.name,
+          path: joint.path,
+          parentId: joint.parentId,
+          restTranslation: translation ?? joint.restTranslation,
+          restRotation: rotation ?? joint.restRotation,
+          restScale: scale ?? joint.restScale,
+          tags: joint.tags,
+        )
+      else
+        joint,
+  ];
+}
+
+bool _sameList(List<double> a, List<double> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
+Map<String, Object?> _quaternionRoundTripEvidence() {
+  SkeletonDefinition buildOne(List<double> rotation) {
+    return SkeletonDefinition.build(
+      joints: <SkeletonJointInput>[
+        SkeletonJointInput(
+          id: 'root',
+          name: 'Root',
+          path: 'Root',
+          restTranslation: const <double>[0, 0, 0],
+          restRotation: rotation,
+          restScale: const <double>[1, 1, 1],
+        ),
+      ],
+    );
+  }
+
+  bool idempotent(List<double> rotation) {
+    final built = buildOne(rotation);
+    final json1 = jsonEncode(built.toJson());
+    final rebuilt = SkeletonDefinition.fromJson(
+      jsonDecode(json1) as Map<String, Object?>,
+    );
+    final json2 = jsonEncode(rebuilt.toJson());
+    return json1 == json2 &&
+        rebuilt.fingerprint == built.fingerprint &&
+        _sameList(rebuilt[0].restRotation, built[0].restRotation);
+  }
+
+  final known = <List<double>>[
+    <double>[
+      0.5050690295939699,
+      0.5337461005479683,
+      0.43968226594909016,
+      -0.5164299376534217,
+    ],
+    <double>[
+      -0.25804635202040216,
+      0.606631644974029,
+      -0.33978473828885725,
+      -0.6707879390321796,
+    ],
+    <double>[1, 0, 0, 1e-16],
+    <double>[0.7071067811865476, 0.7071067811865476, 0, -1e-16],
+    qRotZ90,
+  ];
+  final knownEvidence = <Map<String, Object?>>[];
+  for (final q in known) {
+    final built = buildOne(q);
+    knownEvidence.add(<String, Object?>{
+      'input': q,
+      'stored': List<double>.of(built[0].restRotation),
+      'fingerprint': built.fingerprint,
+      'roundTripIdempotent': idempotent(q),
+    });
+  }
+
+  final random = math.Random(0x5EED003);
+  var randomCases = 0;
+  var randomIdempotent = 0;
+  for (var i = 0; i < 128; i++) {
+    final raw = <double>[
+      for (var k = 0; k < 4; k++) random.nextDouble() * 2 - 1,
+    ];
+    final norm = math.sqrt(
+      raw[0] * raw[0] + raw[1] * raw[1] + raw[2] * raw[2] + raw[3] * raw[3],
+    );
+    final unit = <double>[for (final x in raw) x / norm];
+    randomCases += 1;
+    if (idempotent(unit)) randomIdempotent += 1;
+  }
+
+  final base = known.first;
+  final scaled = <double>[for (final x in base) x * 1.00005];
+  final builtScaled = buildOne(scaled);
+  final storedScaled = builtScaled[0].restRotation;
+  final scaledNorm = math.sqrt(
+    storedScaled[0] * storedScaled[0] +
+        storedScaled[1] * storedScaled[1] +
+        storedScaled[2] * storedScaled[2] +
+        storedScaled[3] * storedScaled[3],
+  );
+  final scaledJson1 = jsonEncode(builtScaled.toJson());
+  final scaledRebuilt = SkeletonDefinition.fromJson(
+    jsonDecode(scaledJson1) as Map<String, Object?>,
+  );
+  return <String, Object?>{
+    'randomUnitCases': randomCases,
+    'randomUnitIdempotent': randomIdempotent,
+    'known': knownEvidence,
+    'nonUnitNormalizedOnce': <String, Object?>{
+      'inputScale': 1.00005,
+      'stored': List<double>.of(storedScaled),
+      'normDeltaFrom1': (scaledNorm - 1).abs(),
+      'roundTripIdempotent':
+          jsonEncode(scaledRebuilt.toJson()) == scaledJson1 &&
+          scaledRebuilt.fingerprint == builtScaled.fingerprint,
+    },
+  };
+}
+
+Map<String, Object?> _compatibilityEvidence() {
+  final fixture = loadFixture('humanoid_scaled_root');
+  final baseline = fixture.build();
+
+  Map<String, Object?> reportSummary(
+    SkeletonCompatibility report, {
+    required bool requireOk,
+  }) => <String, Object?>{
+    'compatible': report.compatible,
+    'requiresRetargeting': report.requiresRetargeting,
+    'diagnosticsCount': report.diagnostics.length,
+    'diagnosticCodes': <String>[
+      for (final diagnostic in report.diagnostics) diagnostic.code,
+    ],
+    'maxRestTranslationDelta': report.maxRestTranslationDelta,
+    'maxRestRotationDegrees': report.maxRestRotationDegrees,
+    'maxRestScaleDelta': report.maxRestScaleDelta,
+    'requireCompatibleOk': requireOk,
+  };
+
+  bool requireOk(SkeletonDefinition expected, SkeletonDefinition other) {
+    try {
+      expected.requireCompatible(other);
+      return true;
+    } on SceneLocomotionException {
+      return false;
+    }
+  }
+
+  final quantizedJoints = <SkeletonJointInput>[
+    for (final joint in fixture.joints)
+      SkeletonJointInput(
+        id: joint.id,
+        name: joint.name,
+        path: joint.path,
+        parentId: joint.parentId,
+        restTranslation: <double>[
+          for (final value in joint.restTranslation) _float32(value),
+        ],
+        restRotation: <double>[
+          for (final value in joint.restRotation) _float32(value),
+        ],
+        restScale: <double>[
+          for (final value in joint.restScale) _float32(value),
+        ],
+        tags: joint.tags,
+      ),
+  ];
+  final quantized = SkeletonDefinition.build(
+    joints: quantizedJoints,
+    skinPalettes: fixture.palettes,
+  );
+  final quantizedReport = baseline.compareCompatibility(quantized);
+
+  final at015 = SkeletonDefinition.build(
+    joints: _replaceRestInput(
+      fixture.joints,
+      'chest',
+      translation: const <double>[0, 0.15, 0],
+    ),
+    skinPalettes: fixture.palettes,
+  );
+  final at015f = SkeletonDefinition.build(
+    joints: _replaceRestInput(
+      fixture.joints,
+      'chest',
+      translation: <double>[0, _float32(0.15), 0],
+    ),
+    skinPalettes: fixture.palettes,
+  );
+  final report015 = at015.compareCompatibility(at015f);
+
+  final at030f = SkeletonDefinition.build(
+    joints: _replaceRestInput(
+      fixture.joints,
+      'chest',
+      translation: const <double>[0, 0.3000000119, 0],
+    ),
+    skinPalettes: fixture.palettes,
+  );
+  final report030 = baseline.compareCompatibility(at030f);
+
+  final spine = baseline[baseline.indexOfId('spine')!];
+  final within = SkeletonDefinition.build(
+    joints: _replaceRestInput(
+      _replaceRestInput(
+        _replaceRestInput(
+          fixture.joints,
+          'chest',
+          translation: const <double>[0.00005, 0.3, 0],
+        ),
+        'spine',
+        rotation: _rotatedByDegrees(spine.restRotation, 0.04),
+      ),
+      'head',
+      scale: const <double>[1.00005, 1, 1],
+    ),
+    skinPalettes: fixture.palettes,
+  );
+  final withinReport = baseline.compareCompatibility(within);
+
+  final overTranslation = baseline.compareCompatibility(
+    SkeletonDefinition.build(
+      joints: _replaceRestInput(
+        fixture.joints,
+        'chest',
+        translation: const <double>[0.0002, 0.3, 0],
+      ),
+      skinPalettes: fixture.palettes,
+    ),
+  );
+  final overRotation = baseline.compareCompatibility(
+    SkeletonDefinition.build(
+      joints: _replaceRestInput(
+        fixture.joints,
+        'spine',
+        rotation: _rotatedByDegrees(spine.restRotation, 0.06),
+      ),
+      skinPalettes: fixture.palettes,
+    ),
+  );
+  final overScale = baseline.compareCompatibility(
+    SkeletonDefinition.build(
+      joints: _replaceRestInput(
+        fixture.joints,
+        'head',
+        scale: const <double>[1.0002, 1, 1],
+      ),
+      skinPalettes: fixture.palettes,
+    ),
+  );
+  final materialTranslationSkeleton = SkeletonDefinition.build(
+    joints: _replaceRestInput(
+      fixture.joints,
+      'chest',
+      translation: const <double>[0, 0.55, 0],
+    ),
+    skinPalettes: fixture.palettes,
+  );
+  final materialTranslation = baseline.compareCompatibility(
+    materialTranslationSkeleton,
+  );
+  final materialRotation = baseline.compareCompatibility(
+    SkeletonDefinition.build(
+      joints: _replaceRestInput(
+        fixture.joints,
+        'spine',
+        rotation: _rotatedByDegrees(spine.restRotation, 30),
+      ),
+      skinPalettes: fixture.palettes,
+    ),
+  );
+  final materialScale = baseline.compareCompatibility(
+    SkeletonDefinition.build(
+      joints: _replaceRestInput(
+        fixture.joints,
+        'head',
+        scale: const <double>[1.25, 1, 1],
+      ),
+      skinPalettes: fixture.palettes,
+    ),
+  );
+
+  return <String, Object?>{
+    'tolerances': <String, Object?>{
+      'translationMetres':
+          SkeletonDefinition.compatibilityTranslationToleranceMetres,
+      'rotationDegrees':
+          SkeletonDefinition.compatibilityRotationToleranceDegrees,
+      'scale': SkeletonDefinition.compatibilityScaleTolerance,
+    },
+    'float32QuantizedWholeRig': <String, Object?>{
+      'fingerprintChanged': quantized.fingerprint != baseline.fingerprint,
+      ...reportSummary(
+        quantizedReport,
+        requireOk: requireOk(baseline, quantized),
+      ),
+    },
+    'translation015VsFloat32': <String, Object?>{
+      'float32Of015': _float32(0.15),
+      'fingerprintChanged': at015f.fingerprint != at015.fingerprint,
+      ...reportSummary(report015, requireOk: requireOk(at015, at015f)),
+    },
+    'translation030Vs03000000119': <String, Object?>{
+      'fingerprintChanged': at030f.fingerprint != baseline.fingerprint,
+      ...reportSummary(report030, requireOk: requireOk(baseline, at030f)),
+    },
+    'withinBudgets': reportSummary(
+      withinReport,
+      requireOk: requireOk(baseline, within),
+    ),
+    'justOverTranslation': reportSummary(overTranslation, requireOk: false),
+    'justOverRotation': reportSummary(overRotation, requireOk: false),
+    'justOverScale': reportSummary(overScale, requireOk: false),
+    'materialTranslation025m': reportSummary(
+      materialTranslation,
+      requireOk: requireOk(baseline, materialTranslationSkeleton),
+    ),
+    'materialRotation30deg': reportSummary(materialRotation, requireOk: false),
+    'materialScale025': reportSummary(materialScale, requireOk: false),
+  };
 }
 
 Map<String, Object?> _fixtureEvidence(String id) {
@@ -529,12 +892,47 @@ void main() {
   negativeDiagnostics['non_invertible_rest_transform'] = _captureDiagnostics(
     () => overflowSkeleton.restTransformBetween(0, 1),
   );
+  final humanoidNoPalette = SkeletonDefinition.build(
+    joints: humanoidFixture.joints,
+  );
+  final renamedHead = SkeletonDefinition.build(
+    joints: <SkeletonJointInput>[
+      for (final joint in humanoidFixture.joints)
+        if (joint.id == 'head')
+          SkeletonJointInput(
+            id: 'head_v2',
+            name: joint.name,
+            path: joint.path,
+            parentId: joint.parentId,
+            restTranslation: joint.restTranslation,
+            restRotation: joint.restRotation,
+            restScale: joint.restScale,
+            tags: joint.tags,
+          )
+        else
+          joint,
+    ],
+  );
+  negativeDiagnostics['incompatible_topology_ids'] = _captureDiagnostics(
+    () => humanoidNoPalette.requireCompatible(renamedHead),
+  );
+  final reducedHead = SkeletonDefinition.build(
+    joints: <SkeletonJointInput>[
+      for (final joint in humanoidFixture.joints)
+        if (joint.id != 'head') joint,
+    ],
+  );
+  negativeDiagnostics['incompatible_topology_count'] = _captureDiagnostics(
+    () => humanoidNoPalette.requireCompatible(reducedHead),
+  );
 
   final evidence = <String, Object?>{
     'fixtures': fixtures,
     'handChain': _handChainEvidence(),
     'restTransformBetween': between,
     'scaleAwareBoundary': scaleBoundary,
+    'quaternionRoundTrip': _quaternionRoundTripEvidence(),
+    'compatibility': _compatibilityEvidence(),
     'negativeDiagnostics': negativeDiagnostics,
   };
   stdout.writeln(const JsonEncoder.withIndent('  ').convert(evidence));

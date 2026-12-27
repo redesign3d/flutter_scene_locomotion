@@ -1,0 +1,2 @@
+buffer change: stepExtRewritten=True walkUnchanged=True stepCats=['referencedFiles']
+sidecar: walkRewritten=True walkCats=['settings', 'sidecars']

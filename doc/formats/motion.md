@@ -31,7 +31,7 @@ sequences are rejected, not replaced).
 | Clip version | major `1`, minor `0` |
 | Manifest schema | `schemaVersion: 1` |
 | Deterministic content ID | SHA-256 of the complete clip payload with the 32-byte content ID field zeroed, formatted as 64 lowercase hex characters; also embedded in the header |
-| Codec IDs | `1` — canonical codec for each section kind (see below) |
+| Codec IDs | `1` — canonical codec for each section kind; `2` — compressed quantized clip codec in the `COMPRESSED` section (id 9), see [Compressed clip codec](#compressed-clip-codec-codec-id-2) |
 | Alignment | Desktop offsets are 8-byte aligned; section descriptors and tables are fixed stride |
 
 `codec = 1` means, by section:
@@ -44,8 +44,11 @@ sequences are rejected, not replaced).
 | `DATA` | raw IEEE-754 `f64le` arrays |
 
 Track, curve and root descriptors carry explicit `timeCodec` and value codec
-fields; only codec `1` (`f64le`, eight bytes per value) is defined in v1.0.
-Unknown codec IDs are rejected.
+fields; only codec `1` (`f64le`, eight bytes per value) is defined in the
+canonical track/curve/root codecs. Unknown codec IDs are rejected. Codec `2` is
+defined only for the optional-addition required section `COMPRESSED` (id 9);
+when present, the payload is a codec 2 compressed clip payload (below). Codec 1
+payloads (no `COMPRESSED` section) remain byte-identical.
 
 ## Limits enforced before allocation
 
@@ -115,7 +118,10 @@ inside `totalLength`, 8-byte aligned at the start, and non-overlapping.
 Sections are padded to the next 8-byte boundary; `totalLength` includes the
 final padding. Unknown section IDs with bit 31 (`0x80000000`) set are optional
 extensions: their range is validated and their bytes are skipped. All eight
-core sections must be present exactly once, even when empty.
+canonical sections (`META(1)`..`DATA(8)`) must be present exactly once, even
+when empty. Section `COMPRESSED` (id 9, codec `2`) is an additive known required
+section; a payload containing it is a compressed codec 2 clip payload and its
+`TRACKS` section must be empty.
 
 ### Section `META` (id 1)
 
@@ -282,6 +288,94 @@ modified by clip encoding.
 
 ---
 
+## Compressed clip codec (codec id 2)
+
+A codec 2 clip payload keeps the exact 72-byte `SLMOTION` header (magic, major
+`1`, minor `0`, `headerBytes = 72`, flags bit 0 = has root track, other flag
+bits `0`), the same `contentId` rule (SHA-256 of the complete payload with bytes
+40..72 zeroed) and the same `META`, `CURVES`, `MARKERS`, `CONTACTS`, `ROOT`,
+`STRINGS` and `DATA` layouts as codec 1. It differs only by adding the
+`COMPRESSED` section:
+
+| Section | ID | Codec | Count | Stride | Content |
+|---|---:|---:|---|---:|---|
+| `COMPRESSED` | 9 | 2 | byte length | 0 | compact quantized track body (`SLQ1`) |
+
+The canonical writer emits sections in ascending ID order `1..9`, an empty
+`TRACKS` section (`count = 0`, `length = 0`) and the `COMPRESSED` body after
+`DATA`. `META` carries the same fields and metadata as codec 1, so markers,
+curves, contact windows, root track and metadata round-trip unchanged. All
+absolute `STRINGS`/`DATA` offsets inside `CURVES`, `MARKERS`, `CONTACTS` and
+`ROOT` records point at the codec 2 payload's own sections. Codec 1 readers
+reject the unknown required section id 9 with
+`motion.unsupported_required_feature`; codec 2 readers accept both codecs
+transparently (`MotionClipCodec.decode`, `MotionLibrary`, `inspect`).
+
+### Compressed body (`SLQ1`)
+
+All integers are unsigned little-endian; floats are IEEE-754 `f64le`.
+
+| Offset | Size | Field | Meaning |
+|---:|---:|---|---|
+| 0 | 4 | `magic` | ASCII `SLQ1` |
+| 4 | 2 | `bodyVersion` | `1` |
+| 6 | 2 | `reserved` | `0` |
+| 8 | 8 | `duration` | finite, `>= 0`, seconds; equals META `duration` |
+| 16 | 4 | `skeletonFingerprintLength` | `1..1024` UTF-8 bytes |
+| 20 | 4 | `clipIdLength` | `1..512` UTF-8 bytes |
+| 24 | 4 | `trackCount` | `0..65536` (`motionMaxTrackRecords`) |
+| 28 | 4 | `reserved` | `0` |
+| 32 | ... | strings | strict UTF-8 `skeletonFingerprint`, then `clipId` |
+| ... | ... | tracks | `trackCount` variable-length track records, sorted strictly by `jointIndex` then channel | 
+
+Each track record:
+
+| Size | Field | Meaning |
+|---:|---|---|
+| 4 | `jointIndex` | runtime joint index, validated `< skeleton.jointCount` at decode |
+| 1 | `channel` | `0 translation`, `1 rotation`, `2 scale` |
+| 1 | `interpolation` | `0 constant`, `1 step`, `2 linear`, `3 cubicSpline` |
+| 1 | `quantMode` | `0 f64`, `1 u16`, `2 u32` |
+| 1 | `flags` | `0` (reserved) |
+| 4 | `keyCount` | `>= 1`, `<= 1,000,000` |
+| 4 | `valueStride` | `components * (cubicSpline ? 3 : 1)` |
+| `8 * 2 * components` | `bounds` | present when `quantMode != 0`: `[min, max]` per component, finite, `min <= max` |
+| `8 * keyCount` | `times` | `f64le` seconds, finite, non-negative, strictly increasing |
+| `values` | values | `keyCount * valueStride` values: `f64le` (`quantMode 0`), `u16le` (`quantMode 1`) or `u32le` (`quantMode 2`) |
+
+Rules:
+
+- `cubicSpline` tracks use `quantMode 0` (`f64`) and retain all keys/tangents
+  unchanged; `constant` and zero-duration tracks require exactly one key.
+- Quantized value at component `c` with code `i` in `0..maxCode` (65535 for
+  `u16`, 4294967295 for `u32`) is
+  `min_c + (max_c - min_c) * (i / maxCode)`, with code `0` returning `min_c`
+  and code `maxCode` returning `max_c` exactly. Rotation keys are normalized
+  and sign-continued along the track before quantization and normalized again
+  when materialized; sampling uses the same shortest-arc slerp and cubic
+  Hermite semantics as codec 1. Translation/scale keys are component-wise
+  bounded per track.
+- Bodies are rejected (`motion.truncated`, `motion.invalid_times`,
+  `motion.invalid_track_order`, `motion.invalid_descriptor`,
+  `motion.unsafe_size`, `motion.non_finite`, `motion.invalid_range`) for any
+  range, count, order, finiteness, stride, quant code or trailing-byte
+  violation before allocating value arrays. `inspect` validates the body
+  structurally without a skeleton; `decode` and `CompressedClipDecoder` check
+  `skeletonFingerprint` and joint index ranges.
+- `CompressedClipDecoder` (`lib/src/animation/motion_clip_decode.dart`) samples
+  the `SLQ1` body directly into caller `PoseBuffer` slots with one binary search
+  per track (`O(tracks * log keys)`) and no full pose-track expansion; its
+  materialized tracks equal `MotionClipCodec.decode` output.
+- The direct decoder (`CompressedClipDecoder`, `MotionClipDecode.decode`,
+  `MotionClipDecode.readBody`) validates the same codec 2 envelope rules as
+  full `MotionClipCodec.decode` before sampling: header/version/flags/limits,
+  content ID, section table and per-section codec/stride/count/length ranges,
+  required sections, section overlap, META required fields/consistency,
+  `TRACKS` empty requirement, ROOT-policy consistency and body
+  clip-id/fingerprint/duration equality with META. It does not parse
+  curve/marker/contact payload contents (those are not needed for pose
+  sampling); full decode validates them too.
+
 ## Manifest layout (schemaVersion 1)
 
 UTF-8 JSON object, compact and canonical on write (keys sorted recursively):
@@ -384,7 +478,7 @@ one `Diagnostic` (severity `error`). Stable codes include:
 `motion.invalid_track_order`, `motion.invalid_track`,
 `motion.invalid_root_policy`, `motion.invalid_utf8`, `motion.invalid_json`,
 `motion.invalid_metadata`, `motion.invalid_path`, `motion.fingerprint_mismatch`,
-`motion.invalid_joint_index`, `motion.invalid_field`,
+`motion.invalid_joint_index`, `motion.invalid_field`, `motion.not_compressed`,
 `motion.manifest_invalid_json`, `motion.manifest_invalid_field`,
 `motion.duplicate_clip_id`, `motion.metadata_too_deep`.
 
@@ -400,10 +494,18 @@ fvm dart run bin/inspect_motion.dart <clip.motion | manifest.json> [--json]
 ```
 
 - A clip payload (starts with `SLMOTION`) is validated with
-  `MotionClipCodec.inspect`; the command prints magic/version/content ID, id,
-  rig fingerprint, duration, units, source timebase, root policy, metadata
-  references, counts, section table and track descriptor summary in a
-  human-readable form (or canonical JSON with `--json`).
+  `MotionClipCodec.inspect`; both codec 1 and codec 2 payloads are accepted.
+  The canonical JSON form (`--json`) contains the full inspect map, including
+  top-level `codec` (`1` for canonical, `2` for compressed), a `compressed`
+  body summary for codec 2, and per-track `storage` (`f64`/`u16`/`u32`/`omitted`)
+  and `precisionBits`. The default human-readable form (`bin/inspect_motion.dart`,
+  not part of the codec module) prints file, format, contentId, byteLength, id,
+  skeletonFingerprint, duration, units, sourceTimebase, rootPolicy,
+  metadataReferences, metadata, counts, the section table (where a codec 2
+  `COMPRESSED` section is visible with `codec=2`), track descriptors
+  (`jointIndex`/`channel`/`interpolation`/`keys`/`components`) and rootTrack;
+  it does not print the top-level `codec` field, `compressed` summary, or
+  per-track `storage`/`precisionBits` — use `--json` for those.
 - A manifest JSON is parsed with `MotionManifest.fromJsonString` and printed as
   catalog metadata plus per-clip id/path/contentId/byteLength/duration. It does
   not open any clip payload, so running it on a manifest decodes zero tracks.
