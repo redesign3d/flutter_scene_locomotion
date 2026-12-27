@@ -1151,6 +1151,16 @@ void main() {
     expect(lease.clip.skeletonFingerprint, skeleton.fingerprint);
     expect(lease.clip.markers.length, clip.markers.length);
     expect(lease.clip.contactWindows.length, clip.contactWindows.length);
+    final decodedTracks = lease.clip.tracks.fold<int>(
+      0,
+      (n, track) => n + track.values.lengthInBytes + track.times.lengthInBytes,
+    );
+    expect(library.stats.pinnedBytes, greaterThanOrEqualTo(decodedTracks));
+    expect(
+      () => lease.clip.tracks.first.values[0] = 99,
+      throwsUnsupportedError,
+    );
+    expect(() => lease.clip.rootTrack!.times[0] = 1, throwsUnsupportedError);
     expect(lease.clip.rootTrack, isNotNull);
     final decoder = CompressedClipDecoder(payload, skeleton: skeleton);
     final fromLibrary = PoseBuffer(skeleton);

@@ -102,7 +102,7 @@ void main() {
   });
 
   test(
-    'GLB bundle cold run publishes and unchanged warm reimport rewrites nothing',
+    'GLB bundle cold run publishes and warm reimport preserves payload mtimes and output bytes',
     () async {
       final out = ws.output('out');
       final cold = await ws.runCli(<String>[
@@ -433,6 +433,105 @@ void main() {
         expect(rewarmed[path], warmed[path], reason: path);
       }
       expect(fileInventory(Directory(out)), inventory);
+    },
+  );
+
+  test('a stopped rig replacement remains playable before recovery', () async {
+    final out = ws.output('prior');
+    final replacement = ws.output('next');
+    final config = ws.config('e2e_glb_bundle.json');
+    expect(
+      (await ws.runCli(['--config', config, '--output', out])).exitCode,
+      0,
+    );
+    final prior = fileInventory(Directory(out));
+    final priorRig = _decodeMap('$out/library.json')['skeletonFingerprint'];
+    File(
+      ws.fixture('e2e_character_rest_shift.glb'),
+    ).copySync(ws.fixture('e2e_character.glb'));
+    final next = await ws.runCli(['--config', config, '--output', replacement]);
+    expect(next.exitCode, 0, reason: next.toString());
+    final newRig = _decodeMap(
+      '$replacement/library.json',
+    )['skeletonFingerprint'];
+    expect(newRig, isNot(priorRig));
+
+    final spec = File('${ws.root}/rig-crash.json');
+    spec.writeAsStringSync(
+      jsonEncode({
+        'manifestPath': 'library.json',
+        'files': [
+          for (final path in prior.keys)
+            if (path != 'import-report.json')
+              {
+                'path': path,
+                'contentBase64': base64Encode(
+                  File('$replacement/$path').readAsBytesSync(),
+                ),
+              },
+        ],
+      }),
+    );
+    final crash = await Process.run(dartExecutable(), [
+      'run',
+      '${repoRoot()}/test/import/e2e/support/crash_publish.dart',
+      out,
+      'manifest',
+      spec.path,
+    ], workingDirectory: repoRoot());
+    expect(crash.exitCode, 137, reason: crash.stderr.toString());
+    expect(
+      SkeletonDefinition.fromJson(_decodeMap('$out/skeleton.json')).fingerprint,
+      newRig,
+    );
+    final opened = await openMotionLibrary(out);
+    expect(opened.skeleton.fingerprint, priorRig);
+    final model = File('$out/${opened.library.characterAssetPath}');
+    expect(
+      importBytesSha256Hex(model.readAsBytesSync()),
+      prior['character.glb']!.sha256,
+    );
+    for (final id in opened.library.clipIds) {
+      final lease = await opened.library.acquire(id);
+      expect(lease.clip.skeletonFingerprint, priorRig);
+      lease.release();
+    }
+    opened.library.dispose();
+    expect(ImportStaging.recover(out), ImportRecoveryAction.rolledBack);
+    expect(fileInventory(Directory(out)), prior);
+  });
+
+  test(
+    'removing a clip preserves a user replacement at its former path',
+    () async {
+      final out = ws.output('repurposed');
+      final config = ws.config('e2e_glb_bundle.json');
+      expect(
+        (await ws.runCli(['--config', config, '--output', out])).exitCode,
+        0,
+      );
+      final oldClip = File('$out/clips/idle.motion');
+      final replacement = Uint8List(oldClip.lengthSync())
+        ..fillRange(0, oldClip.lengthSync(), 42);
+      oldClip.writeAsBytesSync(replacement);
+      final updated = _decodeMap(config);
+      (updated['clips']! as List).removeWhere(
+        (clip) => clip['clipId'] == 'idle',
+      );
+      File(ws.fixture('motions/idle.glb')).deleteSync();
+      ws.writeConfig('repurposed.json', updated);
+      final rerun = await ws.runCli([
+        '--config',
+        ws.config('repurposed.json'),
+        '--output',
+        out,
+      ]);
+      expect(rerun.exitCode, 0, reason: rerun.toString());
+      expect(
+        _clipContentIds(_decodeMap('$out/library.json')),
+        isNot(contains('idle')),
+      );
+      expect(oldClip.readAsBytesSync(), replacement);
     },
   );
 

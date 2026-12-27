@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -297,6 +298,167 @@ void main() {
         );
         expect(library.clipIds.length, 4);
         library.dispose();
+      },
+    );
+  });
+
+  group('manifest binding and publication', () {
+    test(
+      'cancel and dispose drop decoded clips awaiting the next tick',
+      () async {
+        final fixture = LibraryFixture.standard();
+        final library = await MotionLibrary.open(
+          skeleton: fixture.skeleton,
+          source: ControlledByteSource(fixture.files),
+          manifestPath: fixture.manifestPath,
+          options: const MotionLibraryOptions(deferPublication: true),
+        );
+        final cancel = MotionLoadCancellation();
+        final cancelled = expectLater(
+          library.acquire('Walk', cancel: cancel),
+          diagnostic('cancelled'),
+        );
+        final disposed = expectLater(
+          library.acquire('Run'),
+          diagnostic('disposed'),
+        );
+        await flush();
+        expect(library.stats.pendingRequestCount, 2);
+        cancel.cancel();
+        await cancelled;
+        expect(library.stats.pendingRequestCount, 1);
+        library.dispose();
+        await disposed;
+        library.publishPending();
+        expect(library.stats.inFlightBytes, 0);
+        expect(library.stats.residentClipCount, 0);
+      },
+    );
+
+    test('failed admission preserves unpinned residents', () async {
+      const large = 'A_clip_with_a_deliberately_long_name';
+      final fixture = LibraryFixture.build(ids: ['A', large]);
+      final bytes = fixture.bytesFor('A').length;
+      expect(fixture.bytesFor(large).length, greaterThan(bytes));
+      final library = await MotionLibrary.open(
+        skeleton: fixture.skeleton,
+        source: ControlledByteSource(fixture.files),
+        manifestPath: fixture.manifestPath,
+        options: MotionLibraryOptions(maxResidentBytes: bytes),
+      );
+      addTearDown(library.dispose);
+      (await library.acquire('A')).release();
+      await expectLater(library.acquire(large), diagnostic('pressure'));
+      expect(library.stats.evictions, 0);
+      (await library.acquire('A')).release();
+      expect(library.stats.cacheHits, 1);
+    });
+
+    test(
+      'a valid same-rig clip at the wrong path cannot poison the cache',
+      () async {
+        final fixture = LibraryFixture.standard();
+        final source = ControlledByteSource(fixture.files);
+        final path = fixture.assetPathFor('Walk');
+        source.setBytes(path, fixture.bytesFor('Idle'));
+        final library = await MotionLibrary.open(
+          skeleton: fixture.skeleton,
+          source: source,
+          manifestPath: fixture.manifestPath,
+        );
+        addTearDown(library.dispose);
+        await expectLater(
+          library.acquire('walk_cycle'),
+          diagnostic('motion.manifest_mismatch'),
+        );
+        expect(library.stats.residentClipCount, 0);
+        expect(library.stats.inFlightBytes, 0);
+        source.setBytes(path, fixture.bytesFor('Walk'));
+        final lease = await library.acquire('Walk');
+        expect(lease.clip.id, 'Walk');
+        lease.release();
+      },
+    );
+
+    for (final field in ['id', 'byteLength', 'contentId', 'duration']) {
+      test(
+        'valid payload with stale manifest $field fails before publication',
+        () async {
+          final fixture = LibraryFixture.build(ids: ['Walk']);
+          final manifest =
+              jsonDecode(utf8.decode(fixture.manifestBytes)) as Map;
+          final row = (manifest['clips'] as List).single as Map;
+          row[field] = switch (field) {
+            'id' => 'Stale',
+            'contentId' => 'stale',
+            'byteLength' => (row[field] as int) + 1,
+            _ => (row[field] as num) + 1,
+          };
+          final files = fixture.files;
+          files[fixture.manifestPath] = Uint8List.fromList(
+            utf8.encode(jsonEncode(manifest)),
+          );
+          final library = await MotionLibrary.open(
+            skeleton: fixture.skeleton,
+            source: ControlledByteSource(files),
+            manifestPath: fixture.manifestPath,
+          );
+          addTearDown(library.dispose);
+          await expectLater(
+            library.acquire(row['id'] as String),
+            diagnostic('motion.manifest_mismatch'),
+          );
+          expect(library.stats.residentBytes, 0);
+        },
+      );
+    }
+
+    test(
+      'tick publishes coalesced leases and discards invalidated ready data',
+      () async {
+        final fixture = LibraryFixture.standard();
+        final source = ControlledByteSource(fixture.files);
+        final library = await MotionLibrary.open(
+          skeleton: fixture.skeleton,
+          source: source,
+          manifestPath: fixture.manifestPath,
+          options: const MotionLibraryOptions(deferPublication: true),
+        );
+        addTearDown(library.dispose);
+        final first = library.acquire('Walk');
+        await flush();
+        final second = library.acquire('walk_cycle');
+        expect(library.stats.residentClipCount, 0);
+        expect(library.stats.inFlightBytes, greaterThan(0));
+        expect(library.stats.pendingRequestCount, 2);
+        library.publishPending();
+        final a = await first;
+        final b = await second;
+        expect(identical(a.clip, b.clip), isTrue);
+        expect(
+          () => a.clip.tracks.single.values[0] = 9,
+          throwsUnsupportedError,
+        );
+        expect(() => a.clip.tracks.single.times[0] = 1, throwsUnsupportedError);
+        expect(() => a.clip.metadata.clear(), throwsUnsupportedError);
+        final tags = library.entryFor('Walk')!.metadata['tags'] as List;
+        expect(() => tags.clear(), throwsUnsupportedError);
+        expect(b.clip.tracks.single.values.first, 0);
+        expect(source.callsFor(fixture.assetPathFor('Walk')), 1);
+        expect(library.stats.inFlightBytes, 0);
+        final stale = expectLater(
+          library.acquire('Run'),
+          diagnostic('stale_generation'),
+        );
+        await flush();
+        expect(library.stats.residentClipCount, 1);
+        library.reset();
+        library.publishPending();
+        await stale;
+        expect(library.stats.residentClipCount, 0);
+        expect(library.stats.inFlightBytes, 0);
+        a.release();
+        b.release();
       },
     );
   });

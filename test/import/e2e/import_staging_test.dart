@@ -139,6 +139,7 @@ void main() {
           'backup:library.json',
           'backup:import-cache.json',
           'backup:import-report.json',
+          'backup:clips/old.motion',
           'payload:clips/run.motion',
           'payload:clips/walk.motion',
           'manifest:library.json',
@@ -485,6 +486,39 @@ void main() {
         final staging = await ImportStaging.open(tempDir.path);
         expect(staging.recoveryAction, ImportRecoveryAction.none);
         await staging.abort();
+      },
+    );
+
+    test(
+      'a failure on the second prune restores the first stale clip',
+      () async {
+        await _publish(
+          tempDir,
+          files: {
+            'clips/a.motion': 'old-a',
+            'clips/b.motion': 'old-b',
+            'library.json': '{"clips":["a","b"]}',
+          },
+        );
+        final staging = await ImportStaging.open(tempDir.path);
+        await staging.writeString('library.json', '{"clips":[]}');
+        await expectLater(
+          staging.publish(
+            manifestPath: 'library.json',
+            ownedPaths: {'clips/a.motion', 'clips/b.motion'},
+            onEvent: (event) {
+              if (event.phase == ImportPublishPhase.prune &&
+                  event.path == 'clips/b.motion') {
+                expect(_exists(tempDir.path, 'clips/a.motion'), isFalse);
+                throw StateError('injected prune failure');
+              }
+            },
+          ),
+          throwsStateError,
+        );
+        expect(_read(tempDir.path, 'clips/a.motion'), 'old-a\n');
+        expect(_read(tempDir.path, 'clips/b.motion'), 'old-b\n');
+        expect(_read(tempDir.path, 'library.json'), '{"clips":["a","b"]}\n');
       },
     );
 

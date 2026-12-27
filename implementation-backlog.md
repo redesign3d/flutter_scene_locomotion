@@ -19,7 +19,13 @@
 
 ### Agent handoff
 
-Begin with **SL-001**. Read the delivery rules, engineering contract, the selected story and its predecessor reports. Use the ticket index below to locate the story. Do not copy this entire file into every agent handoff. For one story, extract from its `### SL-xxx` heading to the next heading.
+Resume with the [Epic A and B review](docs/verification/epics-a-b-review.md).
+The review covers SL-001–016 on `a83e347`. The hosted CPU job failed,
+and fixes and new assertions await execution. The affected stories are in
+**Review**. Existing checked rows record scoped evidence, not a passed
+priority gate. SL-017 is the next new story after predecessor review.
+
+Read the delivery rules, engineering contract, the selected story and its predecessor reports. Use the ticket index below to locate the story. Do not copy this entire file into every agent handoff. For one story, extract from its `### SL-xxx` heading to the next heading.
 
 1. Check the current revision, outstanding edits and every blocking link. A range such as `SL-009–015` includes **all** IDs from 009 through 015. Where an item refers to a later integration test, the earlier item must still prove its own behavior with an independent fixture.
 2. Before implementation, assign IDs in document order to each work item (W1, W2, …) and acceptance row (A1, A2, …). Split compound rows into A1a, A1b, … in the verification report. Identify production entry point, input, failure mode, reference value and failing test for each. A single green test name cannot stand in for several unmeasured claims.
@@ -211,13 +217,15 @@ P0 proves the core playback and graph portions of R1–R3 and R7 with recorded h
 
 ### SL-001 · Freeze existing behavior and build the fixture harness
 
+> **[Review](docs/verification/epics-a-b-review.md)** · Attach a green hosted CPU and GPU run after fixing Blender provisioning. The prior run passed GPU only.
+
 **Requires** none. **Files** `test/legacy/`, `test/fixtures/`, `tool/fixtures/`, `.github/workflows/verify.yml`.
 
 Protect current consumers before moving code. Make CPU pose verification independent of a GPU and separate it from tests of actual skinned meshes.
 
 **Work**
 
-- [x] Add Flutter test tooling, lint/format checks, deterministic fixture generation and a manifest recording source, rights, hash, axes, units, frame rate, duration and expected joints. Keep generated evidence separate from runtime assets.
+- [ ] Add Flutter test tooling, lint/format checks, deterministic fixture generation and a manifest recording source, rights, hash, axes, units, frame rate, duration and expected joints. Keep generated evidence separate from runtime assets.
 - [x] Author a three-joint chain, a branched non-humanoid, two humanoids with distinct proportions/rest poses, a visible weighted mesh, and analytic motion curves. Include duplicate display names, a transformed ancestor, negative quaternion signs and a malformed input family. Make a tiny GLB with Idle, Walk, Run and Jump, independent of Y Bot.
 - [x] Record baseline outputs before refactoring. Drive rest → walk → sprint → windup → flight → landing → stop → reset, plus a ledge drop without windup. Cover invalid names, duplicate clip arguments, zero durations, nonfinite values, invalid gait ranges and jump times.
 
@@ -316,6 +324,8 @@ A MotionClip contains reusable animation data. Each playing node owns its own ti
 
 ### SL-006 · Define versioned, animation-only storage
 
+> **[Review](docs/verification/epics-a-b-review.md)** · Replay decoding and library tests for same-rig substitutions, mismatched manifest fields and immutable decoded arrays.
+
 **Requires** SL-003, SL-005. **Files** `lib/src/serialization/motion_*`, `doc/formats/`, `test/serialization/`.
 
 Make a large library inspectable without decoding its motion data. Allow rebuilding and migrating assets without repacking the character.
@@ -324,7 +334,7 @@ Make a large library inspectable without decoding its motion data. Allow rebuild
 
 - [x] Specify a versioned UTF-8 manifest and little-endian binary clip payloads. Include magic, major/minor, rig fingerprint, channel descriptors, counts, offsets, lengths, codecs, units, source timebase, root policy, metadata references and deterministic content identifiers. Store mesh, material and texture data only in the character asset.
 - [x] Validate lengths, alignment, ranges, overflow, finite values, schema versions and fingerprint before constructing buffers. Define migration of known older revisions, safe handling of optional unknown fields and rejection of unsupported required fields.
-- [x] Provide memory and byte-source decoders, lazy per-clip indexing, stable encode order and a human-readable inspection command. Keep platform paths and run timestamps out of deterministic payloads.
+- [ ] Provide memory and byte-source decoders, lazy per-clip indexing, stable encode order and a human-readable inspection command. Keep platform paths and run timestamps out of deterministic payloads.
 
 **Accept**
 
@@ -337,6 +347,8 @@ Make a large library inspectable without decoding its motion data. Allow rebuild
 
 ### SL-007 · Load, share and evict motion assets on demand
 
+> **[Review](docs/verification/epics-a-b-review.md)** · Verify actual tick publication and reset, read-only sharing and compressed-memory pressure. Await alone is insufficient.
+
 **Requires** SL-006. **Files** `lib/src/animation/motion_library*`, `lib/src/flutter_scene/asset_source*`, `test/library/`.
 
 Separate a catalog of available motions from the small set contributing to a character this frame.
@@ -344,19 +356,21 @@ Separate a catalog of available motions from the small set contributing to a cha
 **Work**
 
 - [x] Support Flutter asset bundles, in-memory sources and a caller-provided async byte source. Add IDs, tags, aliases with collision checks, lookup without decoding, preload groups, cancellation, retry and reference-counted leases.
-- [x] Implement configurable byte-budgeted LRU eviction. Pin active transitions, montages and selected poses until their last reader releases. Account for decoder scratch, resident payloads and in-flight requests separately. Return explicit pressure when pins exceed budget.
-- [x] Coalesce identical requests. On late completion after graph change, reset or disposal, check generation and ownership. Publish completed loads only at a simulation boundary. Pending content holds the last valid state or an explicitly configured substitute, never a silent bind pose.
+- [ ] Implement configurable byte-budgeted LRU eviction. Pin active transitions, montages and selected poses until their last reader releases. Account for decoder scratch, resident payloads and in-flight requests separately. Return explicit pressure when pins exceed budget.
+- [ ] Coalesce identical requests. On late completion after graph change, reset or disposal, check generation and ownership. Publish completed loads only at a simulation boundary. Pending content holds the last valid state or an explicitly configured substitute, never a silent bind pose.
 
 **Accept**
 
 - [x] Ten simultaneous requests for one clip perform one read. Cancelling one caller does not cancel other leases. A failed read is recoverable. Disposal during a read leaves no callback into a dead instance.
-- [x] With 500 entries, three loaded players and a forced small budget, no inactive track is sampled. Released data becomes evictable, active data survives and the budget recovers after release. Two instances share decoded bytes and have independent state.
+- [ ] With 500 entries, three loaded players and a forced small budget, no inactive track is sampled. Released data becomes evictable, active data survives and the budget recovers after release. Two instances share decoded bytes and have independent state.
 
 **Evidence** — deterministic fake-source trace, memory counters and an eviction/retry timeline.
 
 <a id="sl-008"></a>
 
 ### SL-008 · Bind poses to Flutter Scene and verify actual skinning
+
+> **[Review](docs/verification/epics-a-b-review.md)** · Retain the seven measured landmarks. Record a reviewer verdict on normal and quarter-speed playback.
 
 **Requires** SL-004, SL-005, SL-007. **Files** `lib/src/flutter_scene/`, `integration_test/binding*`, `test/binding/`.
 
@@ -383,6 +397,8 @@ Bridge the graph to production renderer nodes. Support existing GLB animation us
 
 ### SL-009 · Ship a repeatable import CLI and source manifest
 
+> **[Review](docs/verification/epics-a-b-review.md)** · Recheck the FBX CLI and atomic publication after the staging and runtime changes.
+
 **Requires** SL-002, SL-006. **Files** `bin/import.dart`, `lib/src/import/`, `doc/import.md`, `test/import/cli*`.
 
 Support the common workflow of one download with skin followed by a folder of animation-only files. No manual Blender work for a normal batch.
@@ -391,7 +407,7 @@ Support the common workflow of one download with skin followed by a folder of an
 
 - [x] Implement the following command and equivalent versioned configuration file. Expose `--config`, `--profile`, `--blender`, `--dry-run`, `--strict`, `--report` and `--force`. Define precedence as explicit CLI flags, then config, then documented defaults. Resolve relative config paths from the config file.
 - [x] Discover nested supported files in stable order. Accept explicit includes, excludes, take names, clip IDs, trims, loop flags, source rig overrides, semantic tags and per-clip root/contact policies. Fail case-insensitive ID collisions. Preserve source files.
-- [x] Define output `character.glb`, `skeleton.json`, `library.json`, `clips/<id>.motion` and `import-report.json`. Use a staging directory and publish atomically. Reject writes over inputs, path traversal and ambiguous destinations. Return nonzero on any failed required take.
+- [ ] Define output `character.glb`, `skeleton.json`, `library.json`, `clips/<id>.motion` and `import-report.json`. Use a staging directory and publish atomically. Reject writes over inputs, path traversal and ambiguous destinations. Return nonzero on any failed required take.
 
 ```sh
 dart run scene_locomotion:import \
@@ -404,13 +420,15 @@ dart run scene_locomotion:import \
 **Accept**
 
 - [x] Run from a consuming package with spaces and non-ASCII characters in paths. Dry run lists every selected take and writes no assets. Strict mode promotes unresolved warnings to errors. Failed jobs leave previous good outputs intact.
-- [x] An actionable report records each source, take, selected profile, clip ID, settings, tool versions, result and diagnostics. Missing optional tools do not block unrelated formats.
+- [ ] An actionable report records each source, take, selected profile, clip ID, settings, tool versions, result and diagnostics. Missing optional tools do not block unrelated formats.
 
 **Evidence** — example config, command transcript, dry-run diff, error codes, failure recovery and report schema.
 
 <a id="sl-010"></a>
 
 ### SL-010 · Import FBX and Mixamo through headless Blender
+
+> **[Review](docs/verification/epics-a-b-review.md)** · Run the pinned Linux two-version bridge suite and retain the independent Blender comparisons.
 
 **Requires** SL-009. **Files** `tool/blender/`, `lib/src/import/fbx*`, `test/import/fbx*`.
 
@@ -421,11 +439,11 @@ Replace the Y Bot-specific frame and rig assumptions with a reproducible bridge.
 - [x] Resolve the packaged bridge independently of current directory. Probe executable and supported version, record the tested version and fail unsupported configurations. Invoke Blender headless with factory startup, disabled auto-execution, explicit exit-on-script-error, isolated temporary files, cancellation and timeout. Pass arguments without a shell.
 - [x] Enumerate rigs, mesh associations and actions. Require selection for ambiguous armatures or takes. Respect FBX pre/post-rotations, bind and rest transforms, pivots, bone roll, FPS including fractional rates and first/last frame inclusivity. Evaluate the actual animated dependency graph.
 - [x] Export the character once with original weights, materials, bind data and nonanimated bones. Extract sampled transforms from animation-only sources with their reference skeletons. Support common Mixamo namespaces with and without prefixes, and explicit overrides for collisions.
-- [x] Isolate Blender-specific code and test it separately. The runtime never shells out. Include a redistributable FBX test rig and two takes of different duration and frame rate.
+- [ ] Isolate Blender-specific code and test it separately. The runtime never shells out. Include a redistributable FBX test rig and two takes of different duration and frame rate.
 
 **Accept**
 
-- [x] One skinned FBX plus two unskinned FBXs produces one mesh-bearing character and all selected motions. An additional embedded action can be included or excluded. No reference to a 62-frame minimum, fixed FPS or hardcoded joint count is required.
+- [ ] One skinned FBX plus two unskinned FBXs produces one mesh-bearing character and all selected motions. An additional embedded action can be included or excluded. No reference to a 62-frame minimum, fixed FPS or hardcoded joint count is required.
 - [x] Compare sampled world transforms against an independent Blender scene evaluation at endpoints, extrema and at least 20 interior times. Joint error ≤2 mm and rotation error ≤0.5° after coordinate conversion. A missing executable, invalid action, failed import or timeout reports the source and exits cleanly.
 
 **Evidence** — bridge invocation, version matrix, source/converted landmark table and zero-mesh animation inspection.
@@ -518,6 +536,8 @@ Make gait synchronization and foot locking independent of arbitrary first frames
 
 ### SL-015 · Compress keyframes with measured error limits
 
+> **[Review](docs/verification/epics-a-b-review.md)** · Keep the numeric error table. Supply the actual real-time and quarter-speed comparison and replay codec 2 lease tests.
+
 **Requires** SL-006, SL-013, SL-014. **Files** `lib/src/import/compress*`, `lib/src/animation/decode*`, `benchmarks/compression/`.
 
 Reduce storage and decode work without sacrificing hands, feet, root trajectories or event timing.
@@ -539,20 +559,22 @@ Reduce storage and decode work without sacrificing hands, feet, root trajectorie
 
 ### SL-016 · Validate batch import, caching and delivery
 
+> **[Review](docs/verification/epics-a-b-review.md)** · Repeat the stopped rig swap and failed prune cases, then attach GLB and FBX frame readbacks and playback review.
+
 **Requires** SL-007, SL-008, SL-009–015. **Files** `bin/import.dart`, `test/import/e2e/`, `doc/import.md`.
 
 Prove the authoring pipeline works as a single supported product from a new checkout.
 
 **Work**
 
-- [x] Cache by source contents, referenced files, rig, converter versions, settings and sidecar hashes. Invalidate affected dependencies only. Publish manifest last. Handle rename, removal, replacement, cancellation and recovery of interrupted staging without deleting unrelated files.
+- [ ] Cache by source contents, referenced files, rig, converter versions, settings and sidecar hashes. Invalidate affected dependencies only. Publish manifest last. Handle rename, removal, replacement, cancellation and recovery of interrupted staging without deleting unrelated files.
 - [x] Provide sample configs for a skinned Mixamo base plus motion folder, multi-take GLB, external glTF and BVH. Include export instructions for skin versus animation-only files, original versus in-place travel, FPS, namespaces, overrides and troubleshooting.
-- [x] Build an end-to-end fixture from one skinned model and individually named motions. Load it using the public library and renderer adapter. Add one clip without editing Dart source or re-exporting the mesh.
+- [ ] Build an end-to-end fixture from one skinned model and individually named motions. Load it using the public library and renderer adapter. Add one clip without editing Dart source or re-exporting the mesh.
 
 **Accept**
 
-- [x] Unchanged reimport does no conversion work. Changing a single clip regenerates only that clip and metadata that depends on it. A rest-rig change invalidates all dependent payloads. Interrupted import still leaves a usable prior library.
-- [x] A cold run from the documented command, including an animation-only FBX, plays on the target rig. A 500-entry batch produces 500 distinct addressable IDs without copying the character. Verify standalone use outside the repository working directory.
+- [ ] Unchanged reimport does no conversion work. Changing a single clip regenerates only that clip and metadata that depends on it. A rest-rig change invalidates all dependent payloads. Interrupted import still leaves a usable prior library.
+- [ ] A cold run from the documented command, including an animation-only FBX, plays on the target rig. A 500-entry batch produces 500 distinct addressable IDs without copying the character. Verify standalone use outside the repository working directory.
 
 **Evidence** — cold/warm transcripts, directory byte inventory, manifest diff, rendered action selection and failure recovery log.
 

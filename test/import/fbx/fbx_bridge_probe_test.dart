@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scene_locomotion/src/import/fbx_bridge.dart';
 
+import '../e2e/support/e2e_support.dart' show dartExecutable;
 import 'fbx_test_support.dart';
 
 Future<Map<String, Object?>> runProbeChild({
@@ -37,12 +38,8 @@ Future<void> main() async {
 }
 ''');
     final result = await Process.run(
-      'fvm',
-      <String>[
-        'dart',
-        '--packages=.dart_tool/package_config.json',
-        script.path,
-      ],
+      dartExecutable(),
+      <String>['--packages=.dart_tool/package_config.json', script.path],
       workingDirectory: repositoryRoot,
       environment: <String, String>{...Platform.environment, ...environment},
     );

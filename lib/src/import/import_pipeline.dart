@@ -690,21 +690,40 @@ final class _RunContext {
 
   String _cacheFilePath(String output) => importCacheFilePath(output);
 
-  Set<String> _ownedPathsFromExistingManifest(String output) {
+  // The cache can outlive an output directory. Neither a cached filename
+  // nor a path from another tool's manifest grants ownership of a user file.
+  Set<String> _obsoleteClips(String output, Set<String> current) {
     final manifestFile = File('$output/$importLibraryJsonFileName');
-    if (!manifestFile.existsSync()) return const <String>{};
+    if (!manifestFile.existsSync()) return const {};
+    final MotionManifest previous;
     try {
-      final manifest = MotionManifest.fromJsonString(
-        manifestFile.readAsStringSync(),
-      );
-      return <String>{
-        importCharacterGlbFileName,
-        importSkeletonJsonFileName,
-        for (final entry in manifest.clips) entry.path,
-      };
-    } catch (_) {
-      return const <String>{};
+      previous = MotionManifest.fromJsonString(manifestFile.readAsStringSync());
+    } on SceneLocomotionException {
+      return const {};
     }
+    if (previous.metadata['generator'] != 'scene_locomotion:import') {
+      return const {};
+    }
+    final obsolete = <String>{};
+    for (final entry in previous.clips) {
+      if (current.contains(entry.path) ||
+          !isValidClipId(entry.id) ||
+          entry.path != 'clips/${entry.id}.motion') {
+        continue;
+      }
+      _validateGeneratedPath(output, entry.path, expectDirectory: false);
+      final file = File(importJoinPath(output, entry.path));
+      if (!file.existsSync() || file.lengthSync() != entry.byteLength) continue;
+      try {
+        final info = MotionClipCodec.inspect(file.readAsBytesSync());
+        if (info['id'] == entry.id && info['contentId'] == entry.contentId) {
+          obsolete.add(entry.path);
+        }
+      } on SceneLocomotionException {
+        // The user replaced the former output. Leave the file alone.
+      }
+    }
+    return obsolete;
   }
 
   Future<bool> _ensureSourceAsset(_TakeReportBuilder entry) async {
@@ -1063,6 +1082,9 @@ final class _RunContext {
 
     if (!_dryRun) {
       final output = importNormalizePath(config.outputDirectory);
+      // Recover before any reuse decisions. A staged rig or clip may still
+      // occupy a canonical path while the previous library is authoritative.
+      ImportStaging.recover(output);
       _previousCache = await ImportCache.loadFromPath(_cacheFilePath(output));
       if (_hasFbxSources()) {
         try {
@@ -2554,10 +2576,9 @@ final class _RunContext {
       await staging.writeBytes(importLibraryJsonFileName, libraryBytes);
       await staging.writeBytes(reportRelative, reportBytes);
       _checkCancelled();
-      final previousOwned = <String>{
-        ..._previousCache.ownedPaths,
-        ..._ownedPathsFromExistingManifest(output),
-      };
+      final previousOwned = _obsoleteClips(output, {
+        for (final entry in clipEntries) entry.path,
+      });
       await staging.publish(
         manifestPath: importLibraryJsonFileName,
         afterManifest: <String>[reportRelative],

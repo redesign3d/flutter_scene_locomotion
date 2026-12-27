@@ -327,13 +327,20 @@ new payload bytes. Payloads are then atomically renamed in deterministic order
 manifest) is published last among library payloads, and `import-report.json`
 is published after it. Unchanged outputs reused from the cache are never
 restaged or rewritten. Previously owned clip paths that are no longer in the
-manifest are pruned after the manifest publish; unrelated files in the output
-directory are never deleted. Any failure before or during publish restores the
+manifest are pruned after the manifest publish if they still match the old
+entry ID, content ID and size. Their bytes are backed up through the last
+prune. A stale cache record alone never authorizes deletion. Unrelated files
+remain untouched. Any failure before or during publish restores the
 backed-up files, removes files created by the failed publish and discards the
 staging/object directories. If the process dies after a payload rename but
 before the manifest publish, the old manifest points at immutable old copies
-and remains loadable through `MotionLibrary` immediately; if it dies after the
-manifest publish, the new canonical library is complete and loadable. The next
+and remains loadable through `MotionLibrary.openImported` immediately. Resolve
+the character with `library.characterAssetPath` and use `library.skeleton`.
+This matters when the rig itself changes. The loader reads the redirected
+bundle paths from the old manifest. Reading fixed filenames independently
+can mix generations. See [the runtime example](api.md#opening-an-imported-character).
+When the writer stops after the manifest publish, the new canonical library
+is complete and loadable. The next
 import (`ImportStaging.open`) or `ImportStaging.recover(output)` rolls back to
 the prior library or rolls forward the published one and removes staging and
 object directories. The import cache file (`<output>.import-cache.json`) is
@@ -683,7 +690,10 @@ All cache/staging behavior is covered by `test/import/e2e/`:
   test/import/e2e/renderer_load_check.dart`) that loads the published GLB and
   FBX `character.glb` outputs through `Node.fromGlbBytes` +
   `FlutterSceneBinding` (FBX without `jointOverrides`), selects clips from
-  `MotionLibrary` and commits sampled poses to the scene nodes.
+  `MotionLibrary` and commits sampled poses to the scene nodes. It renders
+  640×480 RGBA frames at 0%, 25% and 50% and compares actions at 25%. Set
+  `SL016_FRAME_DIR` to retain PNGs. The JSON reports include foreground
+  counts, a repeated-frame noise baseline and pairwise pixel changes.
 - `compat_fixes_test.dart` — F1 arbitrary non-axis quaternion
   `SkeletonDefinition` JSON round-trip and F2 float32 node rest TRS binding.
 - `fixtures_manifest_test.dart` — fixture provenance/hash verification.
@@ -842,3 +852,15 @@ library ID.
   manifest/report metadata are written. `test/import/e2e/e2e_pipeline_test.dart`
   exercises this with `extras/jump.glb` (3 → 4 clips, existing outputs
   untouched).
+
+### FBX verification environment
+
+Production imports accept the supported versions described above. The
+cross-version tests compare two specific releases. Set `BLENDER_42_BIN` to
+the Blender 4.2.2 executable, `BLENDER_53_BIN` to 5.3.0 and `BLENDER_BIN` to
+the primary 4.2.2 executable for CLI tests. The hosted workflow provisions
+both builds on Linux and the primary build for the macOS GPU test. The
+distribution checksums come from the official
+[4.2.2](https://download.blender.org/release/Blender4.2/blender-4.2.2.sha256)
+and [5.3.0](https://download.blender.org/release/Blender5.3/blender-5.3.0.sha256)
+release lists.

@@ -1,7 +1,14 @@
 # scene_locomotion
 
-Local Flutter Scene package for a controllable character. It mixes four
-in-place clips on a single rig through Flutter Scene’s animation player.
+A Flutter Scene animation package with a four-clip character mixer and a
+separate [motion import pipeline](doc/import.md) for GLB, glTF, BVH and FBX.
+The [library API](doc/api.md#opening-an-imported-character) loads named clips
+on demand and binds a sampled pose to a model. User-defined graph evaluation
+is still planned.
+
+## Four-clip character mixer
+
+The mixer plays four in-place clips on one rig through Flutter Scene.
 Each character needs its own model instance and mixer. The caller owns input,
 movement, collision, foot IK and interactions with the world.
 
@@ -34,12 +41,11 @@ final mixer = LocomotionMixer(
    effects. Call `reset()` and `apply()` on respawn.
 
 See [the demo controller](https://github.com/redesign3d/scene_lightveil/blob/main/example/lib/player_character.dart) for a
-complete integration. No Atmos dependency or model assets are required by
-this package.
+complete integration. The mixer has no Lightveil dependency.
 
 ## Development plan
 
-The [implementation backlog](implementation-backlog.md) covers the planned
-animation graph runtime, import pipeline, gameplay layers, character controllers
-and motion matching. Start with [SL-001](implementation-backlog.md#sl-001)
-to preserve the current mixer’s behavior before extending it.
+The [implementation backlog](implementation-backlog.md) tracks the graph
+runtime, gameplay layers, controllers and motion matching. See the
+[runtime and import review](docs/verification/epics-a-b-review.md) for
+which results have evidence and which still need verification.

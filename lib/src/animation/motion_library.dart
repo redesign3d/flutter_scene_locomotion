@@ -20,6 +20,7 @@ final class MotionLibraryOptions {
     this.maxResidentBytes = 64 * 1024 * 1024,
     this.decoderScratchBytesPerClip = 1 << 20,
     this.readRetries = 0,
+    this.deferPublication = false,
     this.substituteClipId,
   });
 
@@ -30,6 +31,10 @@ final class MotionLibraryOptions {
   /// [MotionLibraryStats.decoderScratchBytes] during decode and as a peak
   /// afterwards.
   final int decoderScratchBytesPerClip;
+
+  /// Fixed-step hosts opt in and call [MotionLibrary.publishPending] at
+  /// each tick before evaluating poses. Standalone tools can await directly.
+  final bool deferPublication;
 
   /// Extra source read attempts after the first failed attempt.
   final int readRetries;
@@ -69,14 +74,14 @@ final class MotionLibraryStats {
 
   final int maxResidentBytes;
 
-  /// Sum of manifest-declared payload bytes for currently resident clips.
+  /// Sum of per-clip charges, the larger of the verified payload length and
+  /// decoded numeric arrays. Excludes Dart object and allocator overhead.
   final int residentBytes;
 
   /// Resident payload bytes held by clips with at least one active lease.
   final int pinnedBytes;
 
-  /// Manifest-declared payload bytes of loads awaiting bytes, decode or
-  /// publication.
+  /// Declared bytes during reads, raised to the decoded charge while queued.
   final int inFlightBytes;
 
   /// Decoder scratch bytes currently in use (non-zero only during a decode).
@@ -184,12 +189,9 @@ final class MotionClipLease {
 /// Lookup ([contains], [resolveId], [clipIds], [idsWithTag], [entryFor])
 /// reads only the manifest and never decodes a clip payload.
 ///
-/// Publication boundary: this library owns no simulation clock. Decoded data
-/// becomes observable to callers only when the awaited [acquire] future
-/// completes, so callers await leases at their simulation boundary. Pending
-/// requests never expose a placeholder or bind pose, existing leases keep
-/// their last valid clip until released, and the library has no ambient
-/// callback or pose-binding side effect.
+/// With [MotionLibraryOptions.deferPublication], decoded clips remain
+/// in flight until [publishPending]. Existing leases remain usable during
+/// a load. Standalone consumers may instead await [acquire] directly.
 final class MotionLibrary {
   MotionLibrary._({
     required this.skeleton,
@@ -246,6 +248,47 @@ final class MotionLibrary {
     required String manifestPath,
     MotionLibraryOptions options = const MotionLibraryOptions(),
   }) async {
+    final manifest = await _readManifest(source, manifestPath, options);
+    return _bindManifest(skeleton, source, manifestPath, manifest, options);
+  }
+
+  /// Open an imported bundle from a single manifest snapshot. This also
+  /// works after a writer stopped between replacing the rig and committing
+  /// the new manifest. Use [characterAssetPath] to load the matching model.
+  static Future<MotionLibrary> openImported({
+    required MotionByteSource source,
+    required String manifestPath,
+    MotionLibraryOptions options = const MotionLibraryOptions(),
+  }) async {
+    final manifest = await _readManifest(source, manifestPath, options);
+    final path = _relativeAsset(manifestPath, manifest.skeletonPath);
+    final SkeletonDefinition skeleton;
+    try {
+      final json = jsonDecode(utf8.decode(await source.load(path)));
+      if (json is! Map<String, Object?>) {
+        throw const FormatException('Expected a skeleton JSON object');
+      }
+      skeleton = SkeletonDefinition.fromJson(json);
+    } on SceneLocomotionException {
+      rethrow;
+    } catch (error) {
+      throw _libraryError(
+        'skeleton_read_failed',
+        'Failed to load imported skeleton "$path": $error',
+        resourceId: path,
+      );
+    }
+    return _bindManifest(skeleton, source, manifestPath, manifest, options);
+  }
+
+  /// Asset key resolved against the same manifest as the loaded skeleton.
+  String get characterAssetPath => _resolveAssetPath(manifest.characterPath);
+
+  static Future<MotionManifest> _readManifest(
+    MotionByteSource source,
+    String manifestPath,
+    MotionLibraryOptions options,
+  ) async {
     _validateOptions(options);
     if (manifestPath.isEmpty) {
       throw _libraryError(
@@ -265,9 +308,8 @@ final class MotionLibrary {
         remediation: 'Check the manifest path and MotionByteSource.',
       );
     }
-    MotionManifest manifest;
     try {
-      manifest = MotionManifest.fromJsonString(utf8.decode(manifestBytes));
+      return MotionManifest.fromJsonString(utf8.decode(manifestBytes));
     } on FormatException catch (error) {
       throw _libraryError(
         'manifest_invalid_utf8',
@@ -275,6 +317,15 @@ final class MotionLibrary {
         resourceId: manifestPath,
       );
     }
+  }
+
+  static MotionLibrary _bindManifest(
+    SkeletonDefinition skeleton,
+    MotionByteSource source,
+    String manifestPath,
+    MotionManifest manifest,
+    MotionLibraryOptions options,
+  ) {
     if (manifest.skeletonFingerprint != skeleton.fingerprint) {
       throw _libraryError(
         'skeleton_mismatch',
@@ -358,10 +409,10 @@ final class MotionLibrary {
     for (final record in _records.values) {
       if (record.clip == null) continue;
       residentCount++;
-      residentBytes += record.entry.byteLength;
+      residentBytes += record.charge;
       if (record.leaseCount > 0) {
         pinnedCount++;
-        pinnedBytes += record.entry.byteLength;
+        pinnedBytes += record.charge;
       }
     }
     var pending = 0;
@@ -405,9 +456,8 @@ final class MotionLibrary {
   /// one decode. A resident clip resolves immediately without a read. The
   /// returned future completes only after the decoded clip is published
   /// atomically (budget check, resident install and waiter completion in one
-  /// synchronous block). Publication is tied to this await rather than a
-  /// simulation tick, so callers await during their simulation boundary; a
-  /// pending request never resolves with a placeholder or bind pose.
+  /// synchronous block). Deferred hosts must keep ticking while requests
+  /// are pending, including during preload. Never block the tick on a lease.
   Future<MotionClipLease> acquire(
     String idOrAlias, {
     MotionLoadCancellation? cancel,
@@ -726,10 +776,13 @@ final class MotionLibrary {
     return out;
   }
 
-  String _resolveAssetPath(String relative) {
-    final slash = _manifestPath.lastIndexOf('/');
+  String _resolveAssetPath(String relative) =>
+      _relativeAsset(_manifestPath, relative);
+
+  static String _relativeAsset(String manifestPath, String relative) {
+    final slash = manifestPath.lastIndexOf('/');
     if (slash < 0) return relative;
-    return '${_manifestPath.substring(0, slash + 1)}$relative';
+    return '${manifestPath.substring(0, slash + 1)}$relative';
   }
 
   // ---------------------------------------------------------------------------
@@ -817,7 +870,11 @@ final class MotionLibrary {
         _scratchBytes,
       );
       try {
-        clip = MotionClipCodec.decode(bytes, skeleton: skeleton);
+        clip = MotionClipCodec.decode(
+          bytes,
+          skeleton: skeleton,
+          expectedEntry: entry,
+        );
       } on SceneLocomotionException catch (error) {
         _failedDecodes++;
         _failOperation(op, error);
@@ -848,43 +905,91 @@ final class MotionLibrary {
         _discardStale(op);
         return;
       }
-      if (!_makeRoomFor(entry.byteLength)) {
-        _pressureEvents++;
-        final pinned = _pinnedBytes();
-        _failOperation(
-          op,
-          _libraryError(
-            'pressure',
-            'Cannot publish motion clip "${entry.id}" (${entry.byteLength} '
-                'bytes): pinned clips occupy $pinned of the '
-                '${options.maxResidentBytes} byte resident budget.',
-            resourceId: entry.id,
-            remediation:
-                'Release inactive leases or raise '
-                'MotionLibraryOptions.maxResidentBytes.',
-          ),
-        );
-        return;
+      final decoded = _decodedBytes(clip);
+      if (decoded > op.charge) {
+        _inFlightBytes += decoded - op.charge;
+        op.charge = decoded;
+        _peakInFlightBytes = math.max(_peakInFlightBytes, _inFlightBytes);
       }
-      // Publication boundary: budget check, resident install and waiter
-      // completion run in one synchronous block when the awaited load finishes.
-      // This library has no simulation clock or pose-binding callback.
-      final waiters = _closeOperation(op);
-      record.clip = clip;
-      record.epoch++;
-      record.lastAccess = ++_accessCounter;
-      final epoch = record.epoch;
-      var issued = 0;
-      for (final waiter in waiters) {
-        issued++;
-        waiter.completer.complete(
-          MotionClipLease._(this, record, epoch, clip, entry.id),
-        );
+      if (options.deferPublication) {
+        op.ready = clip;
+      } else {
+        _publish(op, clip);
       }
-      record.leaseCount += issued;
-      _peakResidentBytes = math.max(_peakResidentBytes, _residentBytes());
       return;
     }
+  }
+
+  /// Publish ready loads in request order at the start of a simulation step.
+  /// Hits on existing residents need no publication. Failed reads, cancelled
+  /// requests and invalidated generations never wait for the next tick.
+  void publishPending() {
+    if (_disposed || !options.deferPublication || _activeOps.isEmpty) return;
+    for (final op in _activeOps.toList(growable: false)) {
+      final clip = op.ready;
+      if (clip == null || op.settled) continue;
+      if (op.generation != _generation) {
+        _discardStale(op);
+        continue;
+      }
+      _publish(op, clip);
+    }
+  }
+
+  // Codec 2 can expand substantially into the runtime's Float64 arrays.
+  static int _decodedBytes(MotionClip clip) {
+    var bytes = 0;
+    for (final track in clip.tracks) {
+      bytes += track.times.lengthInBytes + track.values.lengthInBytes;
+    }
+    for (final curve in clip.curves) {
+      bytes += curve.times.lengthInBytes + curve.values.lengthInBytes;
+    }
+    if (clip.rootTrack case final root?) {
+      bytes +=
+          root.times.lengthInBytes +
+          root.translations.lengthInBytes +
+          root.rotations.lengthInBytes;
+    }
+    return bytes;
+  }
+
+  void _publish(_LoadOperation op, MotionClip clip) {
+    final record = op.record;
+    final entry = record.entry;
+    if (!_makeRoomFor(op.charge)) {
+      _pressureEvents++;
+      final pinned = _pinnedBytes();
+      _failOperation(
+        op,
+        _libraryError(
+          'pressure',
+          'Cannot publish motion clip "${entry.id}" (${op.charge} '
+              'bytes): pinned clips occupy $pinned of the '
+              '${options.maxResidentBytes} byte resident budget.',
+          resourceId: entry.id,
+          remediation:
+              'Release inactive leases or raise '
+              'MotionLibraryOptions.maxResidentBytes.',
+        ),
+      );
+      return;
+    }
+    final waiters = _closeOperation(op);
+    record.charge = op.charge;
+    record.clip = clip;
+    record.epoch++;
+    record.lastAccess = ++_accessCounter;
+    final epoch = record.epoch;
+    var issued = 0;
+    for (final waiter in waiters) {
+      issued++;
+      waiter.completer.complete(
+        MotionClipLease._(this, record, epoch, clip, entry.id),
+      );
+    }
+    record.leaseCount += issued;
+    _peakResidentBytes = math.max(_peakResidentBytes, _residentBytes());
   }
 
   /// Marks [op] settled, detaches it from accounting and returns its pending
@@ -892,11 +997,12 @@ final class MotionLibrary {
   List<_Waiter> _closeOperation(_LoadOperation op) {
     if (op.settled) return const <_Waiter>[];
     op.settled = true;
+    op.ready = null;
     _activeOps.remove(op);
     if (op.record.load == op) op.record.load = null;
     if (op.accounted) {
       op.accounted = false;
-      _inFlightBytes -= op.record.entry.byteLength;
+      _inFlightBytes -= op.charge;
       if (_inFlightBytes < 0) _inFlightBytes = 0;
     }
     final waiters = <_Waiter>[];
@@ -958,7 +1064,7 @@ final class MotionLibrary {
   int _residentBytes() {
     var total = 0;
     for (final record in _records.values) {
-      if (record.clip != null) total += record.entry.byteLength;
+      if (record.clip != null) total += record.charge;
     }
     return total;
   }
@@ -967,7 +1073,7 @@ final class MotionLibrary {
     var total = 0;
     for (final record in _records.values) {
       if (record.clip != null && record.leaseCount > 0) {
-        total += record.entry.byteLength;
+        total += record.charge;
       }
     }
     return total;
@@ -979,9 +1085,14 @@ final class MotionLibrary {
   // ponytail: O(n) LRU scan over manifest records; replace with a linked
   // resident index if catalogs grow beyond a few thousand loaded clips.
   bool _makeRoomFor(int incomingBytes) {
-    while (_residentBytes() + incomingBytes > options.maxResidentBytes) {
+    var excess = _residentBytes() + incomingBytes - options.maxResidentBytes;
+    if (excess <= 0) return true;
+    // A request that cannot possibly fit must not flush healthy residents.
+    if (incomingBytes > options.maxResidentBytes - _pinnedBytes()) return false;
+    while (excess > 0) {
       final victim = _pickEvictionCandidate();
       if (victim == null) return false;
+      excess -= victim.charge;
       _evict(victim);
     }
     return true;
@@ -1080,6 +1191,7 @@ final class _ClipRecord {
   final List<String> tags;
 
   MotionClip? clip;
+  int charge = 0;
   int leaseCount = 0;
   int lastAccess = 0;
   int epoch = 0;
@@ -1097,10 +1209,14 @@ final class _Waiter {
 }
 
 final class _LoadOperation {
-  _LoadOperation(this.record, this.generation);
+  _LoadOperation(this.record, this.generation)
+    : charge = record.entry.byteLength;
+
+  int charge;
 
   final _ClipRecord record;
   final int generation;
+  MotionClip? ready;
   final List<_Waiter> waiters = <_Waiter>[];
   bool settled = false;
   bool accounted = false;

@@ -95,6 +95,18 @@ final class MotionManifest {
   final int schemaVersion;
   final Map<String, Object?> metadata;
 
+  /// Bundle paths, relative to the manifest. An interrupted reimport may
+  /// temporarily redirect either asset to the previous generation.
+  String get skeletonPath => _bundlePath('skeletonPath', 'skeleton.json');
+  String get characterPath => _bundlePath('characterPath', 'character.glb');
+
+  String _bundlePath(String key, String fallback) {
+    if (!metadata.containsKey(key)) return fallback;
+    final path = _readString(metadata, key, r'$.metadata');
+    _validateRelativePath(path, '\$.metadata.$key');
+    return path;
+  }
+
   factory MotionManifest.fromJson(Map<String, Object?> json) {
     final version = _readVersion(json);
     if (version < 0 || version > currentSchemaVersion) {
@@ -379,7 +391,7 @@ Map<String, Object?> _readMetadata(Object? raw, String fieldPath) {
   if (raw == null) return const <String, Object?>{};
   final map = _asStringKeyedMap(raw, fieldPath);
   validateMotionJsonValue(map, fieldPath: fieldPath);
-  return map;
+  return freezeMotionMetadata(map);
 }
 
 void _validateFingerprint(String fingerprint, String fieldPath) {

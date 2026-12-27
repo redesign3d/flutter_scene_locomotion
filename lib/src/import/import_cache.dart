@@ -767,7 +767,16 @@ final class ImportStaging {
       _deleteReservedDirectory(outputDirectory, importStagingDirectoryName);
       return ImportRecoveryAction.rolledForward;
     }
-    for (final entry in journal.backups.entries) {
+    // Keep the compatibility manifest in place until the prior payloads
+    // are back, even when journal serialization sorted its keys.
+    final committedPath = journal.manifestPath;
+    final restore = journal.backups.entries.toList()
+      ..sort(
+        (a, b) => (a.key == committedPath ? 1 : 0).compareTo(
+          b.key == committedPath ? 1 : 0,
+        ),
+      );
+    for (final entry in restore) {
       _ensureContainedOutputPath(outputDirectory, entry.key);
       final backup = File(_joinRelative(staging, entry.value));
       if (!backup.existsSync()) continue;
@@ -911,7 +920,9 @@ final class ImportStaging {
 
     final backups = <String, String>{};
     final created = <String>[];
-    for (final path in ordered) {
+    // A later prune can fail after earlier stale files have been removed.
+    // They too are still needed by the previous manifest on rollback.
+    for (final path in [...ordered, ...pruneCandidates]) {
       final targetPath = _outputPath(outputDirectory, path);
       final type = FileSystemEntity.typeSync(targetPath, followLinks: false);
       if (type == FileSystemEntityType.file) {
@@ -921,7 +932,7 @@ final class ImportStaging {
         File(targetPath).copySync(backupFile.path);
         backups[path] = backupRel;
         onEvent?.call(ImportPublishEvent(ImportPublishPhase.backup, path));
-      } else {
+      } else if (orderedSet.contains(path)) {
         created.add(path);
       }
     }
@@ -1021,7 +1032,12 @@ final class ImportStaging {
       try {
         _atomicWriteString(journalFile.path, journal.toCanonicalJson());
       } catch (_) {}
-      for (final path in ordered) {
+      for (final path in [
+        ...payloads,
+        ...pruneCandidates.where(backups.containsKey),
+        ...metadataPaths,
+        manifest,
+      ]) {
         final backupRel = backups[path];
         if (backupRel != null) {
           final backup = File(_joinRelative(stagingDirectory, backupRel));
@@ -1245,34 +1261,38 @@ List<int>? _repointManifestPaths(
   } catch (_) {
     return null;
   }
+  if (decoded is! Map<String, dynamic>) return null;
   var changed = false;
-  Object? walk(Object? value) {
-    if (value is String) {
-      final replacement = replacements[value];
-      if (replacement != null) {
-        changed = true;
-        return replacement;
-      }
-      return value;
+  // Only rewrite resource references. A clip ID, tag or author note may
+  // happen to equal a filename and must not be changed by a publish.
+  final legacy = decoded.containsKey('tracks') && !decoded.containsKey('clips');
+  final rows = decoded[legacy ? 'tracks' : 'clips'];
+  final field = legacy ? 'file' : 'path';
+  if (rows is List) {
+    for (final row in rows) {
+      if (row is! Map<String, dynamic>) continue;
+      final replacement = replacements[row[field]];
+      if (replacement == null) continue;
+      row[field] = replacement;
+      changed = true;
     }
-    if (value is Map) {
-      final out = <String, Object?>{};
-      for (final entry in value.entries) {
-        final key = entry.key;
-        if (key is! String) return value;
-        out[key] = walk(entry.value);
-      }
-      return out;
-    }
-    if (value is List) {
-      return <Object?>[for (final item in value) walk(item)];
-    }
-    return value;
   }
-
-  final rewritten = walk(decoded);
+  final metaKey = legacy && decoded.containsKey('meta') ? 'meta' : 'metadata';
+  for (final (key, fallback) in const [
+    ('skeletonPath', 'skeleton.json'),
+    ('characterPath', 'character.glb'),
+  ]) {
+    final metadata = decoded[metaKey];
+    if (metadata != null && metadata is! Map<String, dynamic>) continue;
+    final fields = metadata as Map<String, dynamic>? ?? <String, dynamic>{};
+    final replacement = replacements[fields[key] ?? fallback];
+    if (replacement == null) continue;
+    fields[key] = replacement;
+    decoded[metaKey] = fields;
+    changed = true;
+  }
   if (!changed) return null;
-  return utf8.encode(canonicalMotionJsonEncode(rewritten));
+  return utf8.encode(canonicalMotionJsonEncode(decoded));
 }
 
 void _restoreAllBackups(String staging, String outputDirectory) {
