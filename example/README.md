@@ -8,14 +8,14 @@ The view follows the character. The collision course is simulated off camera.
 [Playground](lib/scenarios/gameplay.dart) also accepts an external motor frame.
 
 
-Run from the root of scene_locomotion on macOS with Xcode and the pinned Flutter SDK on PATH.
+Run from the root of scene_locomotion with Xcode or the Android SDK and the pinned Flutter SDK on PATH.
 
 ```sh
 flutter pub get
 bash tool/verify_consumer.sh --demo
 ```
 
-The launcher creates a temporary macOS host with Flutter GPU enabled. It copies the files in this directory and points the host at the package in this checkout. Exit Flutter to remove that host. Edit the sources here and relaunch to test edits.
+The launcher creates a temporary host with Flutter GPU enabled. It copies the files in this directory and points the host at the package in this checkout. macOS is the default device; set `DEVICE` to an iOS or Android device or simulator ID to run there. Exit Flutter to remove that host. Edit the sources here and relaunch to test edits.
 
 ## What to try
 

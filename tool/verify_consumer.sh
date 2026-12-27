@@ -5,10 +5,20 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 workspace="$(mktemp -d)"
 trap 'rm -rf "$workspace"' EXIT
 cd "$workspace"
-flutter create --platforms=web,macos --no-pub --project-name motion_workshop app
+flutter create --platforms=web,macos,ios,android --no-pub --project-name motion_workshop app
 cd app
 cp -R "$root/example/lib/." lib/
 cp -R "$root/example/assets" assets
+/usr/libexec/PlistBuddy -c 'Add :FLTEnableFlutterGPU bool true' ios/Runner/Info.plist
+python3 - <<'PY'
+from pathlib import Path
+p = Path('android/app/src/main/AndroidManifest.xml')
+s = p.read_text()
+if 'EnableFlutterGPU' not in s:
+    s = s.replace("        <!-- Don't delete the meta-data below.", '        <meta-data android:name="io.flutter.embedding.android.EnableFlutterGPU" android:value="true" />\n        <!-- Don\'t delete the meta-data below.', 1)
+    p.write_text(s)
+PY
+device="${DEVICE:-macos}"
 mode="${1:-}"
 if [[ "$mode" = "--demo" || "$mode" = "--demo-local" ]]; then
   sed "s|path: \.\.$|path: $root|" "$root/example/pubspec.yaml" > pubspec.yaml
@@ -24,7 +34,7 @@ if [[ "$mode" = "--demo" || "$mode" = "--demo-local" ]]; then
     flags+=(--dart-define=LOCAL_MOTION=true)
   fi
   flutter pub get
-  flutter run -d macos --enable-flutter-gpu ${flags[@]+"${flags[@]}"}
+  flutter run -d "$device" --enable-flutter-gpu ${flags[@]+"${flags[@]}"}
   exit
 fi
 mkdir -p integration_test
