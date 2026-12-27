@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter_scene/scene.dart';
 
 export 'src/animation/motion_clip.dart';
-export 'src/animation/motion_library.dart';
+export 'src/animation/motion_library.dart' hide PlaybackLoad;
 export 'src/animation/pose_buffer.dart';
 export 'src/animation/pose_math.dart';
 export 'src/core/diagnostics.dart';

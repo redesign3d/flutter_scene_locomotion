@@ -1,0 +1,3236 @@
+{
+  "version": 1,
+  "id": "workshop",
+  "rig": null,
+  "output": "body",
+  "parameters": [
+    {
+      "key": "acceleration",
+      "kind": "scalar",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "aimPitch",
+      "kind": "scalar",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "aimYaw",
+      "kind": "scalar",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "aiming",
+      "kind": "boolean",
+      "default": false,
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "clearance",
+      "kind": "boolean",
+      "default": true,
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "crouching",
+      "kind": "boolean",
+      "default": false,
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "grounded",
+      "kind": "boolean",
+      "default": true,
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "impact",
+      "kind": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "jump",
+      "kind": "trigger",
+      "default": false,
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [],
+      "lifetime": 0.12
+    },
+    {
+      "key": "leftNext",
+      "kind": "boolean",
+      "default": true,
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "localForward",
+      "kind": "scalar",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "localRight",
+      "kind": "scalar",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "movementMode",
+      "kind": "choice",
+      "default": "walk",
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [
+        "walk",
+        "air",
+        "swim"
+      ],
+      "lifetime": 0.0
+    },
+    {
+      "key": "reversing",
+      "kind": "boolean",
+      "default": false,
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "speed",
+      "kind": "scalar",
+      "default": 0,
+      "min": 0,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "stance",
+      "kind": "choice",
+      "default": "stand",
+      "min": null,
+      "max": null,
+      "clamp": false,
+      "choices": [
+        "stand",
+        "crouch"
+      ],
+      "lifetime": 0.0
+    },
+    {
+      "key": "strideScale",
+      "kind": "scalar",
+      "default": 1,
+      "min": 0.5,
+      "max": 1.5,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "turnRate",
+      "kind": "scalar",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    },
+    {
+      "key": "verticalVelocity",
+      "kind": "scalar",
+      "default": 0,
+      "min": -1000,
+      "max": 1000,
+      "clamp": true,
+      "choices": [],
+      "lifetime": 0.0
+    }
+  ],
+  "names": [],
+  "nodes": [
+    {
+      "id": "accelerate",
+      "type": "clip",
+      "clip": "accelerate",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "aim.down",
+      "type": "clip",
+      "clip": "aim.down",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "aim.left",
+      "type": "clip",
+      "clip": "aim.left",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "aim.neutral",
+      "type": "clip",
+      "clip": "aim.neutral",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "aim.right",
+      "type": "clip",
+      "clip": "aim.right",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "aim.up",
+      "type": "clip",
+      "clip": "aim.up",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "aimGraph",
+      "type": "space2",
+      "x": "localRight",
+      "y": "localForward",
+      "points": {
+        "idle": [
+          0.0,
+          0.0
+        ],
+        "walk.forward": [
+          0.0,
+          1.5
+        ],
+        "walk.rightForward": [
+          1.0606601717798212,
+          1.0606601717798214
+        ],
+        "walk.right": [
+          1.5,
+          9.184850993605148e-17
+        ],
+        "walk.rightBack": [
+          1.0606601717798214,
+          -1.0606601717798212
+        ],
+        "walk.back": [
+          1.8369701987210297e-16,
+          -1.5
+        ],
+        "walk.leftBack": [
+          -1.0606601717798212,
+          -1.0606601717798214
+        ],
+        "walk.left": [
+          -1.5,
+          -2.755455298081545e-16
+        ],
+        "walk.leftForward": [
+          -1.0606601717798214,
+          1.060660171779821
+        ],
+        "jog.forward": [
+          0.0,
+          3.0
+        ],
+        "jog.rightForward": [
+          2.1213203435596424,
+          2.121320343559643
+        ],
+        "jog.right": [
+          3.0,
+          1.8369701987210297e-16
+        ],
+        "jog.rightBack": [
+          2.121320343559643,
+          -2.1213203435596424
+        ],
+        "jog.back": [
+          3.6739403974420594e-16,
+          -3.0
+        ],
+        "jog.leftBack": [
+          -2.1213203435596424,
+          -2.121320343559643
+        ],
+        "jog.left": [
+          -3.0,
+          -5.51091059616309e-16
+        ],
+        "jog.leftForward": [
+          -2.121320343559643,
+          2.121320343559642
+        ],
+        "run.forward": [
+          0.0,
+          5.0
+        ],
+        "run.rightForward": [
+          3.5355339059327373,
+          3.5355339059327378
+        ],
+        "run.right": [
+          5.0,
+          3.061616997868383e-16
+        ],
+        "run.rightBack": [
+          3.5355339059327378,
+          -3.5355339059327373
+        ],
+        "run.back": [
+          6.123233995736766e-16,
+          -5.0
+        ],
+        "run.leftBack": [
+          -3.5355339059327373,
+          -3.5355339059327386
+        ],
+        "run.left": [
+          -5.0,
+          -9.184850993605148e-16
+        ],
+        "run.leftForward": [
+          -3.5355339059327386,
+          3.535533905932737
+        ],
+        "sprint.forward": [
+          0.0,
+          8.0
+        ],
+        "sprint.rightForward": [
+          5.65685424949238,
+          5.656854249492381
+        ],
+        "sprint.right": [
+          8.0,
+          4.898587196589413e-16
+        ],
+        "sprint.rightBack": [
+          5.656854249492381,
+          -5.65685424949238
+        ],
+        "sprint.back": [
+          9.797174393178826e-16,
+          -8.0
+        ],
+        "sprint.leftBack": [
+          -5.65685424949238,
+          -5.6568542494923815
+        ],
+        "sprint.left": [
+          -8.0,
+          -1.4695761589768238e-15
+        ],
+        "sprint.leftForward": [
+          -5.6568542494923815,
+          5.656854249492379
+        ]
+      },
+      "heading": false,
+      "filter": 0.05,
+      "rates": {}
+    },
+    {
+      "id": "anticipate",
+      "type": "clip",
+      "clip": "anticipate",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "apex",
+      "type": "clip",
+      "clip": "apex",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "body",
+      "type": "slot",
+      "base": "reaction",
+      "group": "body",
+      "mask": null,
+      "root": true,
+      "additive": false
+    },
+    {
+      "id": "breathing",
+      "type": "clip",
+      "clip": "breath",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.back",
+      "type": "clip",
+      "clip": "crouch.back",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.forward",
+      "type": "clip",
+      "clip": "crouch.forward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.left",
+      "type": "clip",
+      "clip": "crouch.left",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.leftBack",
+      "type": "clip",
+      "clip": "crouch.leftBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.leftForward",
+      "type": "clip",
+      "clip": "crouch.leftForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.right",
+      "type": "clip",
+      "clip": "crouch.right",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.rightBack",
+      "type": "clip",
+      "clip": "crouch.rightBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouch.rightForward",
+      "type": "clip",
+      "clip": "crouch.rightForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "crouchGraph",
+      "type": "space2",
+      "x": "localRight",
+      "y": "localForward",
+      "points": {
+        "crouchedIdle": [
+          0.0,
+          0.0
+        ],
+        "crouch.forward": [
+          0.0,
+          1.0
+        ],
+        "crouch.rightForward": [
+          0.7071067811865475,
+          0.7071067811865476
+        ],
+        "crouch.right": [
+          1.0,
+          6.123233995736766e-17
+        ],
+        "crouch.rightBack": [
+          0.7071067811865476,
+          -0.7071067811865475
+        ],
+        "crouch.back": [
+          1.2246467991473532e-16,
+          -1.0
+        ],
+        "crouch.leftBack": [
+          -0.7071067811865475,
+          -0.7071067811865477
+        ],
+        "crouch.left": [
+          -1.0,
+          -1.8369701987210297e-16
+        ],
+        "crouch.leftForward": [
+          -0.7071067811865477,
+          0.7071067811865474
+        ]
+      },
+      "heading": false,
+      "filter": 0.05,
+      "rates": {}
+    },
+    {
+      "id": "crouchedIdle",
+      "type": "clip",
+      "clip": "crouchedIdle",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "decelerate",
+      "type": "clip",
+      "clip": "decelerate",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "face",
+      "type": "slot",
+      "base": "layered",
+      "group": "face",
+      "mask": "head",
+      "root": false,
+      "additive": true
+    },
+    {
+      "id": "fall",
+      "type": "clip",
+      "clip": "fall",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "gait",
+      "type": "select",
+      "key": "crouching",
+      "cases": {
+        "false": "upright",
+        "true": "crouchGraph"
+      },
+      "fallback": null,
+      "fade": 0.15,
+      "fades": {},
+      "easing": "linear"
+    },
+    {
+      "id": "gesture",
+      "type": "slot",
+      "base": "motion",
+      "group": "upper",
+      "mask": "arms",
+      "root": false,
+      "additive": false
+    },
+    {
+      "id": "heavyLand",
+      "type": "clip",
+      "clip": "heavyLand",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [
+        {
+          "id": "landing",
+          "time": 0.04,
+          "normalized": true
+        }
+      ],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "idle",
+      "type": "clip",
+      "clip": "idle",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog",
+      "type": "clip",
+      "clip": "jog",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.back",
+      "type": "clip",
+      "clip": "jog.back",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.forward",
+      "type": "clip",
+      "clip": "jog.forward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.left",
+      "type": "clip",
+      "clip": "jog.left",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.leftBack",
+      "type": "clip",
+      "clip": "jog.leftBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.leftForward",
+      "type": "clip",
+      "clip": "jog.leftForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.right",
+      "type": "clip",
+      "clip": "jog.right",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.rightBack",
+      "type": "clip",
+      "clip": "jog.rightBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "jog.rightForward",
+      "type": "clip",
+      "clip": "jog.rightForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.2,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "land",
+      "type": "clip",
+      "clip": "land",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [
+        {
+          "id": "landing",
+          "time": 0.04,
+          "normalized": true
+        }
+      ],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "layered",
+      "type": "layers",
+      "base": "gesture",
+      "layers": [
+        {
+          "input": "breathing",
+          "mask": "arms",
+          "weight": 1,
+          "component": false,
+          "events": false,
+          "curve": null,
+          "reference": "rest",
+          "frame": null
+        },
+        {
+          "input": "look",
+          "mask": "head",
+          "weight": 1,
+          "component": false,
+          "events": false,
+          "curve": null,
+          "reference": "rest",
+          "frame": null
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "type": "space2",
+      "x": "aimYaw",
+      "y": "aimPitch",
+      "points": {
+        "aim.neutral": [
+          0.0,
+          0.0
+        ],
+        "aim.left": [
+          -1.0,
+          0.0
+        ],
+        "aim.right": [
+          1.0,
+          0.0
+        ],
+        "aim.up": [
+          0.0,
+          0.7
+        ],
+        "aim.down": [
+          0.0,
+          -0.7
+        ]
+      },
+      "heading": false,
+      "filter": 0.0,
+      "rates": {}
+    },
+    {
+      "id": "motion",
+      "type": "machine",
+      "entry": "ground",
+      "states": {
+        "move": "gait",
+        "startLeft": "startLeft",
+        "startRight": "startRight",
+        "stopLeft": "stopLeft",
+        "stopRight": "stopRight",
+        "turnLeft": "turnLeft",
+        "turnRight": "turnRight",
+        "pivotLeft": "pivotLeft",
+        "pivotRight": "pivotRight",
+        "reverseLeft": "reverseLeft",
+        "reverseRight": "reverseRight",
+        "anticipate": "anticipate",
+        "takeoff": "takeoff",
+        "takeoffMoving": "takeoffMoving",
+        "rise": "rise",
+        "apex": "apex",
+        "fall": "fall",
+        "land": "land",
+        "heavyLand": "heavyLand",
+        "accelerate": "accelerate",
+        "decelerate": "decelerate"
+      },
+      "edges": [
+        {
+          "id": "accel.false",
+          "from": "move",
+          "to": "decelerate",
+          "when": {
+            "all": [
+              {
+                "gt": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "lt": [
+                  "acceleration",
+                  -3
+                ]
+              }
+            ]
+          },
+          "priority": -2,
+          "minTime": 0.1,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.1,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.5,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "accel.true",
+          "from": "move",
+          "to": "accelerate",
+          "when": {
+            "all": [
+              {
+                "gt": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "gt": [
+                  "acceleration",
+                  3
+                ]
+              }
+            ]
+          },
+          "priority": -2,
+          "minTime": 0.1,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.1,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.5,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "accelerate.done",
+          "from": "accelerate",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "apex.heavy",
+          "from": "apex",
+          "to": "heavyLand",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "grounded",
+                  true
+                ]
+              },
+              {
+                "ge": [
+                  "impact",
+                  6.0
+                ]
+              }
+            ]
+          },
+          "priority": 90,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "apex.land",
+          "from": "apex",
+          "to": "land",
+          "when": {
+            "eq": [
+              "grounded",
+              true
+            ]
+          },
+          "priority": 89,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.09,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "decelerate.done",
+          "from": "decelerate",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "down",
+          "from": "apex",
+          "to": "fall",
+          "when": {
+            "lt": [
+              "verticalVelocity",
+              -0.35
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.08,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "drop",
+          "from": "ground",
+          "to": "fall",
+          "when": {
+            "eq": [
+              "grounded",
+              false
+            ]
+          },
+          "priority": 95,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": true,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.1,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "fall.heavy",
+          "from": "fall",
+          "to": "heavyLand",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "grounded",
+                  true
+                ]
+              },
+              {
+                "ge": [
+                  "impact",
+                  6.0
+                ]
+              }
+            ]
+          },
+          "priority": 90,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "fall.land",
+          "from": "fall",
+          "to": "land",
+          "when": {
+            "eq": [
+              "grounded",
+              true
+            ]
+          },
+          "priority": 89,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.09,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "heavyLand.done",
+          "from": "heavyLand",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "heavyLand.recover",
+          "from": "heavyLand",
+          "to": "move",
+          "when": {
+            "gt": [
+              "speed",
+              0.08
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.09,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.15,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "jump",
+          "from": "ground",
+          "to": "anticipate",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "grounded",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "clearance",
+                  true
+                ]
+              },
+              {
+                "trigger": "jump"
+              }
+            ]
+          },
+          "priority": 100,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.06,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": true,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "jumpMoving",
+          "from": "anticipate",
+          "to": "takeoffMoving",
+          "when": {
+            "gt": [
+              "speed",
+              0.08
+            ]
+          },
+          "priority": 5,
+          "minTime": 0.0,
+          "exit": 0.9,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.04,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "jumpStand",
+          "from": "anticipate",
+          "to": "takeoff",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.9,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.04,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "land.done",
+          "from": "land",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "land.recover",
+          "from": "land",
+          "to": "move",
+          "when": {
+            "gt": [
+              "speed",
+              0.08
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.09,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.15,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "pivot.false",
+          "from": "move",
+          "to": "pivotRight",
+          "when": {
+            "all": [
+              {
+                "ge": [
+                  "turnRate",
+                  0
+                ]
+              },
+              {
+                "gt": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "gt": [
+                  "turnRate",
+                  1.2
+                ]
+              },
+              {
+                "eq": [
+                  "reversing",
+                  false
+                ]
+              },
+              {
+                "eq": [
+                  "aiming",
+                  false
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "pivot.true",
+          "from": "move",
+          "to": "pivotLeft",
+          "when": {
+            "all": [
+              {
+                "lt": [
+                  "turnRate",
+                  0
+                ]
+              },
+              {
+                "gt": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "lt": [
+                  "turnRate",
+                  -1.2
+                ]
+              },
+              {
+                "eq": [
+                  "reversing",
+                  false
+                ]
+              },
+              {
+                "eq": [
+                  "aiming",
+                  false
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "pivotLeft.done",
+          "from": "pivotLeft",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "pivotRight.done",
+          "from": "pivotRight",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "reverse.false",
+          "from": "move",
+          "to": "reverseRight",
+          "when": {
+            "all": [
+              {
+                "ge": [
+                  "turnRate",
+                  0
+                ]
+              },
+              {
+                "gt": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "gt": [
+                  "turnRate",
+                  1.2
+                ]
+              },
+              {
+                "eq": [
+                  "reversing",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "aiming",
+                  false
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "reverse.true",
+          "from": "move",
+          "to": "reverseLeft",
+          "when": {
+            "all": [
+              {
+                "lt": [
+                  "turnRate",
+                  0
+                ]
+              },
+              {
+                "gt": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "lt": [
+                  "turnRate",
+                  -1.2
+                ]
+              },
+              {
+                "eq": [
+                  "reversing",
+                  true
+                ]
+              },
+              {
+                "eq": [
+                  "aiming",
+                  false
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "reverseLeft.done",
+          "from": "reverseLeft",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "reverseRight.done",
+          "from": "reverseRight",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "rise.heavy",
+          "from": "rise",
+          "to": "heavyLand",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "grounded",
+                  true
+                ]
+              },
+              {
+                "ge": [
+                  "impact",
+                  6.0
+                ]
+              }
+            ]
+          },
+          "priority": 90,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "rise.land",
+          "from": "rise",
+          "to": "land",
+          "when": {
+            "eq": [
+              "grounded",
+              true
+            ]
+          },
+          "priority": 89,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "destination",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.09,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "start.false",
+          "from": "move",
+          "to": "startRight",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "leftNext",
+                  false
+                ]
+              },
+              {
+                "rise": [
+                  "speed",
+                  0.08
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "start.true",
+          "from": "move",
+          "to": "startLeft",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "leftNext",
+                  true
+                ]
+              },
+              {
+                "rise": [
+                  "speed",
+                  0.08
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "startLeft.done",
+          "from": "startLeft",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "startRight.done",
+          "from": "startRight",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "stop.false",
+          "from": "move",
+          "to": "stopRight",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "leftNext",
+                  false
+                ]
+              },
+              {
+                "fall": [
+                  "speed",
+                  0.08
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "stop.true",
+          "from": "move",
+          "to": "stopLeft",
+          "when": {
+            "all": [
+              {
+                "eq": [
+                  "leftNext",
+                  true
+                ]
+              },
+              {
+                "fall": [
+                  "speed",
+                  0.08
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "stopLeft.done",
+          "from": "stopLeft",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "stopRight.done",
+          "from": "stopRight",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "takeoff.rise",
+          "from": "takeoff",
+          "to": "rise",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.78,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.08,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "takeoffMoving.rise",
+          "from": "takeoffMoving",
+          "to": "rise",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.78,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.08,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "top",
+          "from": "rise",
+          "to": "apex",
+          "when": {
+            "le": [
+              "verticalVelocity",
+              0.35
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.08,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "turn.false",
+          "from": "move",
+          "to": "turnRight",
+          "when": {
+            "all": [
+              {
+                "ge": [
+                  "turnRate",
+                  0
+                ]
+              },
+              {
+                "le": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "gt": [
+                  "turnRate",
+                  1.2
+                ]
+              },
+              {
+                "eq": [
+                  "aiming",
+                  false
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "turn.true",
+          "from": "move",
+          "to": "turnLeft",
+          "when": {
+            "all": [
+              {
+                "lt": [
+                  "turnRate",
+                  0
+                ]
+              },
+              {
+                "le": [
+                  "speed",
+                  0.08
+                ]
+              },
+              {
+                "lt": [
+                  "turnRate",
+                  -1.2
+                ]
+              },
+              {
+                "eq": [
+                  "aiming",
+                  false
+                ]
+              }
+            ]
+          },
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": null,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.0,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.35,
+          "queue": 0.0,
+          "inertia": {
+            "duration": 0.11,
+            "durations": {},
+            "mask": null,
+            "maxVelocity": 50.0
+          }
+        },
+        {
+          "id": "turnLeft.done",
+          "from": "turnLeft",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        },
+        {
+          "id": "turnRight.done",
+          "from": "turnRight",
+          "to": "move",
+          "when": null,
+          "priority": 0,
+          "minTime": 0.0,
+          "exit": 0.86,
+          "remaining": null,
+          "offset": 0.0,
+          "preserve": false,
+          "fade": 0.14,
+          "easing": "linear",
+          "interrupt": "either",
+          "force": false,
+          "self": false,
+          "cooldown": 0.0,
+          "queue": 0.0,
+          "inertia": null
+        }
+      ],
+      "parents": {
+        "move": "ground",
+        "startLeft": "ground",
+        "startRight": "ground",
+        "stopLeft": "ground",
+        "stopRight": "ground",
+        "turnLeft": "ground",
+        "turnRight": "ground",
+        "pivotLeft": "ground",
+        "pivotRight": "ground",
+        "reverseLeft": "ground",
+        "reverseRight": "ground",
+        "land": "ground",
+        "heavyLand": "ground",
+        "accelerate": "ground",
+        "decelerate": "ground"
+      },
+      "initial": {
+        "ground": "move"
+      },
+      "history": {},
+      "resume": [
+        "move"
+      ],
+      "terminal": []
+    },
+    {
+      "id": "pivotLeft",
+      "type": "clip",
+      "clip": "pivotLeft",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "pivotRight",
+      "type": "clip",
+      "clip": "pivotRight",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "reaction",
+      "type": "slot",
+      "base": "face",
+      "group": "reaction",
+      "mask": "arms",
+      "root": false,
+      "additive": true
+    },
+    {
+      "id": "reverseLeft",
+      "type": "clip",
+      "clip": "reverseLeft",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "reverseRight",
+      "type": "clip",
+      "clip": "reverseRight",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "rise",
+      "type": "clip",
+      "clip": "rise",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run",
+      "type": "clip",
+      "clip": "run",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.back",
+      "type": "clip",
+      "clip": "run.back",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.forward",
+      "type": "clip",
+      "clip": "run.forward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.left",
+      "type": "clip",
+      "clip": "run.left",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.leftBack",
+      "type": "clip",
+      "clip": "run.leftBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.leftForward",
+      "type": "clip",
+      "clip": "run.leftForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.right",
+      "type": "clip",
+      "clip": "run.right",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.rightBack",
+      "type": "clip",
+      "clip": "run.rightBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "run.rightForward",
+      "type": "clip",
+      "clip": "run.rightForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 2.79,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "speedGraph",
+      "type": "space1",
+      "x": "speed",
+      "points": {
+        "idle": 0.0,
+        "walk": 1.5,
+        "jog": 3.0,
+        "run": 5.0,
+        "sprint": 8.0
+      },
+      "wrap": false,
+      "filter": 0.055,
+      "rates": {},
+      "mapping": []
+    },
+    {
+      "id": "sprint",
+      "type": "clip",
+      "clip": "sprint",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.back",
+      "type": "clip",
+      "clip": "sprint.back",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.forward",
+      "type": "clip",
+      "clip": "sprint.forward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.left",
+      "type": "clip",
+      "clip": "sprint.left",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.leftBack",
+      "type": "clip",
+      "clip": "sprint.leftBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.leftForward",
+      "type": "clip",
+      "clip": "sprint.leftForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.right",
+      "type": "clip",
+      "clip": "sprint.right",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.rightBack",
+      "type": "clip",
+      "clip": "sprint.rightBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "sprint.rightForward",
+      "type": "clip",
+      "clip": "sprint.rightForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 3.25,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "startLeft",
+      "type": "clip",
+      "clip": "startLeft",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "startRight",
+      "type": "clip",
+      "clip": "startRight",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "stopLeft",
+      "type": "clip",
+      "clip": "stopLeft",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "stopRight",
+      "type": "clip",
+      "clip": "stopRight",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "takeoff",
+      "type": "clip",
+      "clip": "takeoff",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [
+        {
+          "id": "launch",
+          "time": 0.24,
+          "normalized": true
+        }
+      ],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "takeoffMoving",
+      "type": "clip",
+      "clip": "takeoffMoving",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [
+        {
+          "id": "launch",
+          "time": 0.24,
+          "normalized": true
+        }
+      ],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "turnLeft",
+      "type": "clip",
+      "clip": "turnLeft",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "turnRight",
+      "type": "clip",
+      "clip": "turnRight",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "hold",
+      "inactive": "freeze",
+      "sync": null,
+      "stride": null,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "upright",
+      "type": "select",
+      "key": "aiming",
+      "cases": {
+        "false": "speedGraph",
+        "true": "aimGraph"
+      },
+      "fallback": null,
+      "fade": 0.16,
+      "fades": {},
+      "easing": "smooth"
+    },
+    {
+      "id": "walk",
+      "type": "clip",
+      "clip": "walk",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.back",
+      "type": "clip",
+      "clip": "walk.back",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.forward",
+      "type": "clip",
+      "clip": "walk.forward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.left",
+      "type": "clip",
+      "clip": "walk.left",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.leftBack",
+      "type": "clip",
+      "clip": "walk.leftBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.leftForward",
+      "type": "clip",
+      "clip": "walk.leftForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.right",
+      "type": "clip",
+      "clip": "walk.right",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.rightBack",
+      "type": "clip",
+      "clip": "walk.rightBack",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    },
+    {
+      "id": "walk.rightForward",
+      "type": "clip",
+      "clip": "walk.rightForward",
+      "rate": 1,
+      "start": 0.0,
+      "end": null,
+      "phase": 0.0,
+      "mode": "loop",
+      "inactive": "freeze",
+      "sync": "feet",
+      "stride": 1.77,
+      "events": [],
+      "threshold": 0.0,
+      "root": true
+    }
+  ],
+  "groups": {
+    "feet": {
+      "markers": [
+        "left",
+        "right"
+      ],
+      "distance": true,
+      "hysteresis": 0.1,
+      "priorities": {},
+      "followers": [],
+      "strideScale": "strideScale",
+      "minScale": 0.5,
+      "maxScale": 1.5
+    }
+  },
+  "masks": {
+    "arms": {
+      "subtree": "Spine"
+    },
+    "head": {
+      "weights": {
+        "Head": 1
+      }
+    },
+    "right": {
+      "subtree": "RightUpperArm"
+    }
+  },
+  "actions": [
+    {
+      "id": "carry",
+      "slot": "gesture",
+      "entry": "play",
+      "tracks": {
+        "main": "carry"
+      },
+      "sections": {
+        "play": {
+          "track": "main",
+          "loops": 8
+        }
+      },
+      "blendIn": 0.12,
+      "blendOut": 0.12,
+      "easing": "smooth",
+      "inherit": true
+    },
+    {
+      "id": "hit",
+      "slot": "reaction",
+      "entry": "play",
+      "tracks": {
+        "main": "hit"
+      },
+      "sections": {
+        "play": {
+          "track": "main",
+          "loops": 1
+        }
+      },
+      "blendIn": 0.12,
+      "blendOut": 0.12,
+      "easing": "smooth",
+      "inherit": true
+    },
+    {
+      "id": "interact",
+      "slot": "body",
+      "entry": "reach",
+      "tracks": {
+        "arm": "reach",
+        "hold": "hold",
+        "release": "release"
+      },
+      "sections": {
+        "reach": {
+          "track": "arm",
+          "next": "hold",
+          "events": [
+            {
+              "id": "interaction",
+              "time": 0.12,
+              "end": 0.94,
+              "normalized": true
+            },
+            {
+              "id": "hand",
+              "time": 0.82,
+              "normalized": true,
+              "bone": "RightLowerArm"
+            }
+          ]
+        },
+        "hold": {
+          "track": "hold",
+          "loops": 3,
+          "release": "out",
+          "next": "out",
+          "events": [
+            {
+              "id": "grip",
+              "time": 0.5,
+              "normalized": true
+            }
+          ]
+        },
+        "out": {
+          "track": "release"
+        }
+      },
+      "blendIn": 0.12,
+      "blendOut": 0.12,
+      "easing": "smooth",
+      "inherit": true
+    },
+    {
+      "id": "nod",
+      "slot": "face",
+      "entry": "play",
+      "tracks": {
+        "main": "nod"
+      },
+      "sections": {
+        "play": {
+          "track": "main",
+          "loops": 1
+        }
+      },
+      "blendIn": 0.12,
+      "blendOut": 0.12,
+      "easing": "smooth",
+      "inherit": true
+    },
+    {
+      "id": "wave",
+      "slot": "gesture",
+      "entry": "play",
+      "tracks": {
+        "main": "wave"
+      },
+      "sections": {
+        "play": {
+          "track": "main",
+          "loops": 1
+        }
+      },
+      "blendIn": 0.12,
+      "blendOut": 0.12,
+      "easing": "smooth",
+      "inherit": true
+    }
+  ]
+}

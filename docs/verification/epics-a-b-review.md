@@ -1,5 +1,7 @@
 # Runtime and import review
 
+> **Follow-up** · The [local rerun and new graph evidence](P0.md) supersede the pending local checks below. Hosted Linux and GPU execution on the revised source and temporal review remain outstanding. The rest of this page records the original findings.
+
 Reviewed the work introduced in `4e6f2c1` and `a83e347`, including the dependency changes in `70ab762`. This is a source and existing-evidence review. No new test, analyzer, benchmark, visual playback or GPU result is claimed here. The original reports and archived hashes describe previous working trees. The findings below supersede conflicting status lines and proposed checkboxes in those reports.
 
 ## Evidence by story

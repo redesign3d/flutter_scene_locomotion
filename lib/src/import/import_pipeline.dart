@@ -284,11 +284,11 @@ final class _RunContext {
       'importCacheSchema': '$importCacheSchemaVersion',
       'gltfParser': '1',
       'bvhParser': '1',
-      'fbxBridge': '1',
-      'skeletonNormalizer': '1',
+      'fbxBridge': '2',
+      'skeletonNormalizer': '2',
       'rootMotion': '1',
       'loopRepair': '1',
-      'contactDetector': '1',
+      'contactDetector': '2',
       'compressor': '1',
     };
     if (_hasFbxSources()) {

@@ -3,8 +3,17 @@
 A Flutter Scene animation package with a four-clip character mixer and a
 separate [motion import pipeline](doc/import.md) for GLB, glTF, BVH and FBX.
 The [library API](doc/api.md#opening-an-imported-character) loads named clips
-on demand and binds a sampled pose to a model. User-defined graph evaluation
-is still planned.
+on demand and binds a sampled pose to a model. The [pose graph API](doc/formats/graph.md) adds typed inputs, state
+machines, blend spaces, layered actions, fixed steps and checkpoints.
+
+## Motion workshop
+
+The [interactive example](example/lib/main.dart) reads a serialized graph
+and uses the articulated test model authored in this repository. Its
+synthetic keyframe tracks are independent of any external capture library.
+Follow the [example instructions](example/README.md) to switch between
+scripted and interactive playback or inspect an action at quarter speed.
+See the [verification record](docs/verification/P0.md) for gate status.
 
 ## Four-clip character mixer
 

@@ -26,10 +26,10 @@ jobs:
           node-version: '24'
       - name: Install dependencies
         run: flutter pub get
-      - name: Format check (lib test tool bin integration_test)
+      - name: Format check (lib test tool bin integration_test example/lib)
         run: >-
           dart format --output=none --set-exit-if-changed
-          lib test tool bin integration_test
+          lib test tool bin integration_test example/lib
       - name: Analyze
         run: flutter analyze
       - name: Install pinned Blender builds for the FBX version matrix
@@ -54,6 +54,12 @@ jobs:
           echo "BLENDER_53_BIN=$RUNNER_TEMP/blender-5.3.0-linux-x64/blender" >> "$GITHUB_ENV"
       - name: Full unit tests
         run: flutter test --no-pub --exclude-tags gpu
+      - name: Upload graph traces
+        uses: actions/upload-artifact@v4
+        with:
+          name: graph-traces
+          path: build/graph-evidence/
+          if-no-files-found: error
       - name: Plain Dart CLI smoke (tool/smoke.dart)
         run: dart run tool/smoke.dart
       - name: Portable JS compile check
@@ -118,8 +124,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$SL016_FRAME_DIR"
-          flutter test --no-pub --enable-impeller --enable-flutter-gpu \
-            test/import/e2e/renderer_load_check.dart | tee "$SL016_FRAME_DIR/readback.log"
+          flutter test --no-pub -d macos integration_test/graph_gpu_test.dart | tee "$SL016_FRAME_DIR/readback.log"
+      - name: Upload graph frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: graph-renderer
+          path: build/graph-evidence/
+          if-no-files-found: error
       - name: Upload SL-016 rendered actions
         uses: actions/upload-artifact@v4
         with:
