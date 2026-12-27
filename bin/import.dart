@@ -22,6 +22,7 @@ Options:
   --output <path>       Output directory (required)
   --profile <name>      Rig profile (default: mixamo)
   --blender <path>      Blender executable for FBX sources
+  --progress          Announce when the configured import starts
   --dry-run             List selected takes and write no assets
   --strict              Promote unresolved warnings to errors
   --force               Bypass the import cache and reconvert every output
@@ -80,6 +81,7 @@ Future<int> runImportCli(
     ..addOption('output', valueHelp: 'path')
     ..addOption('profile', valueHelp: 'name')
     ..addOption('blender', valueHelp: 'path')
+    ..addFlag('progress', negatable: false)
     ..addFlag('dry-run', negatable: false)
     ..addFlag('strict', negatable: false)
     ..addFlag('force', negatable: false)
@@ -136,6 +138,10 @@ Future<int> runImportCli(
     return 2;
   }
 
+  if (results['progress'] as bool) {
+    stdoutSink.writeln('import.started');
+    await stdoutSink.flush();
+  }
   final ImportRunResult result;
   try {
     result = await ImportRunner.run(config, cancel: cancel);
