@@ -1579,24 +1579,36 @@ void main() {
         ws.config('batch_500_glb.json'),
         '--output',
         sigOut,
+        '--progress',
       ], workingDirectory: repoRoot());
       final stdoutBuffer = StringBuffer();
       final stderrBuffer = StringBuffer();
-      final outDone = process.stdout
-          .transform(utf8.decoder)
-          .listen(stdoutBuffer.write)
-          .asFuture<void>();
+      final ready = Completer<void>();
+      final outDone = process.stdout.transform(utf8.decoder).listen((text) {
+        stdoutBuffer.write(text);
+        if (!ready.isCompleted &&
+            stdoutBuffer.toString().contains('import.started')) {
+          ready.complete();
+        }
+      }).asFuture<void>();
       final errDone = process.stderr
           .transform(utf8.decoder)
           .listen(stderrBuffer.write)
           .asFuture<void>();
-      await Future<void>.delayed(const Duration(milliseconds: 2000));
-      process.kill(ProcessSignal.sigint);
+      // A cold Linux runner may still be compiling after several seconds.
+      // Signal the actual CLI only once its handler and config are ready.
+      try {
+        await ready.future.timeout(const Duration(seconds: 20));
+        expect(process.kill(ProcessSignal.sigint), isTrue);
+      } catch (_) {
+        process.kill(ProcessSignal.sigkill);
+        rethrow;
+      }
       final exitCode = await process.exitCode.timeout(
         const Duration(seconds: 15),
       );
       await Future.wait<void>(<Future<void>>[outDone, errDone]);
-      expect(exitCode, isNot(0), reason: 'stderr=${stderrBuffer.toString()}');
+      expect(exitCode, 1, reason: 'stderr=${stderrBuffer.toString()}');
       expect(
         '${stdoutBuffer.toString()}${stderrBuffer.toString()}',
         contains('import.cancelled'),
