@@ -6,7 +6,7 @@
   <a href="https://pub.dev/packages/scene_locomotion"><img alt="pub.dev" src="https://img.shields.io/pub/v/scene_locomotion"></a>
   -->
   <a href="https://github.com/redesign3d/scene_locomotion/actions/workflows/verify.yml"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/redesign3d/scene_locomotion/verify.yml?branch=main&amp;label=CI"></a>
-  <a href="#license"><img alt="License not specified" src="https://img.shields.io/badge/license-not%20specified-lightgrey"></a>
+  <a href="#license"><img alt="Code license MIT" src="https://img.shields.io/badge/license-MIT-22863a"></a>
   <a href="https://github.com/redesign3d/scene_locomotion/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/redesign3d/scene_locomotion?style=flat"></a>
 </p>
 
@@ -121,4 +121,4 @@ new controller drives the character. Keep proprietary motion files local.
 
 ## License
 
-No license has been specified for this package.
+Package code is [MIT](LICENSE) © 2026 Simon Daeubler.
