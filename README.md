@@ -1,7 +1,16 @@
 # scene_locomotion
 
-[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-315478)](pubspec.yaml)
-[![Manual verification](https://github.com/redesign3d/scene_locomotion/actions/workflows/verify.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/redesign3d/scene_locomotion/actions/workflows/verify.yml)
+<p>
+  <a href="https://github.com/redesign3d/scene_locomotion/releases"><img alt="Version 0.0.0" src="https://img.shields.io/badge/version-0.0.0-315478"></a>
+  <!-- Enable after publication on pub.dev
+  <a href="https://pub.dev/packages/scene_locomotion"><img alt="pub.dev" src="https://img.shields.io/pub/v/scene_locomotion"></a>
+  -->
+  <a href="https://github.com/redesign3d/scene_locomotion/actions/workflows/verify.yml"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/redesign3d/scene_locomotion/verify.yml?branch=main&amp;label=CI"></a>
+  <a href="#license"><img alt="License not specified" src="https://img.shields.io/badge/license-not%20specified-lightgrey"></a>
+  <a href="https://github.com/redesign3d/scene_locomotion/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/redesign3d/scene_locomotion?style=flat"></a>
+</p>
+
+<p>First planned release · <a href="https://semver.org/">0.1.0-beta</a></p>
 
 Build animated characters and props for Flutter Scene with skeletal animation
 graphs, motion matching, layered actions, collision-aware movement and foot IK.
@@ -90,3 +99,7 @@ graph alongside the mixer. Transfer pose ownership to the graph once the
 new controller drives the character. Keep proprietary motion files local.
 
 [Implementation backlog](implementation-backlog.md) · [Verification workflow](.github/workflows/verify.yml)
+
+## License
+
+No license has been specified for this package.
