@@ -140,7 +140,7 @@ Future<int> runImportCli(
 
   if (results['progress'] as bool) {
     stdoutSink.writeln('import.started');
-    await stdoutSink.flush();
+    if (stdoutSink is IOSink) await stdoutSink.flush();
   }
   final ImportRunResult result;
   try {
