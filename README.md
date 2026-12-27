@@ -10,6 +10,13 @@
   <a href="https://github.com/redesign3d/scene_locomotion/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/redesign3d/scene_locomotion?style=flat"></a>
 </p>
 
+<p>
+  <img alt="macOS supported" src="https://img.shields.io/badge/macOS-supported-315478?style=flat&amp;logo=apple&amp;logoColor=white">
+  <img alt="iOS supported" src="https://img.shields.io/badge/iOS-supported-315478?style=flat&amp;logo=apple&amp;logoColor=white">
+  <img alt="Android supported" src="https://img.shields.io/badge/Android-supported-315478?style=flat&amp;logo=android&amp;logoColor=white">
+  <img alt="Web supported" src="https://img.shields.io/badge/Web-supported-315478?style=flat&amp;logo=googlechrome&amp;logoColor=white">
+</p>
+
 <p>First planned release · <a href="https://semver.org/">0.1.0-beta</a></p>
 
 Build animated characters and props for Flutter Scene with skeletal animation
@@ -21,18 +28,30 @@ Use the four-clip mixer for a simple character or compose a custom graph.
 
 ## Run the workshop
 
-Use Flutter 3.50.4 on macOS with Xcode. The launcher creates a disposable
-host with Flutter GPU enabled and bundled character assets.
+Use Flutter 3.50.4 with Xcode or the Android SDK. The launcher creates a
+disposable host with Flutter GPU enabled and bundled character assets.
 
 ```sh
 flutter pub get
 bash tool/verify_consumer.sh --demo
 ```
 
+For iOS or Android, set `DEVICE` to the simulator, emulator or device ID:
+`DEVICE=<id> bash tool/verify_consumer.sh --demo`.
+
 Start with **Guided run**. Select **Direction changes** and press **M** to
 compare search against authored blends. In **Free movement**, use WASD,
 Shift and Space. Drag to orbit. Press P to pause, period to step and V to
 inspect. Select **Blend lab** to experiment with the action layers.
+
+## Supported platforms
+
+| Platform | Status | Rendering |
+| --- | --- | --- |
+| macOS | Supported | Impeller / Flutter GPU |
+| iOS | Supported | Impeller / Flutter GPU |
+| Android | Supported | Impeller / Flutter GPU |
+| Web | Supported | WebGL 2 |
 
 ## Install from Git
 
