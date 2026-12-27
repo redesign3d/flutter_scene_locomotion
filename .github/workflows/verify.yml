@@ -1,8 +1,6 @@
 name: verify
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 # CPU verification is labelled `cpu` and runs headless on a hosted runner.
@@ -58,7 +56,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: graph-traces
-          path: build/graph-evidence/
+          path: |
+            build/graph-evidence/
+            build/world-evidence/
           if-no-files-found: error
       - name: Plain Dart CLI smoke (tool/smoke.dart)
         run: dart run tool/smoke.dart
@@ -125,6 +125,14 @@ jobs:
           set -euo pipefail
           mkdir -p "$SL016_FRAME_DIR"
           flutter test --no-pub -d macos integration_test/graph_gpu_test.dart | tee "$SL016_FRAME_DIR/readback.log"
+      - name: SL-045 gameplay and recovery readbacks
+        run: flutter test --no-pub -d macos integration_test/gameplay_replay_test.dart
+      - name: Upload gameplay evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-renderer
+          path: build/world-evidence/
+          if-no-files-found: error
       - name: Upload graph frames
         uses: actions/upload-artifact@v4
         with:

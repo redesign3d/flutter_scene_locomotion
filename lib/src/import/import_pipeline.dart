@@ -283,7 +283,7 @@ final class _RunContext {
       'importConfigSchema': '$importConfigSchemaVersion',
       'importCacheSchema': '$importCacheSchemaVersion',
       'gltfParser': '1',
-      'bvhParser': '1',
+      'bvhParser': '2',
       'fbxBridge': '2',
       'skeletonNormalizer': '2',
       'rootMotion': '1',

@@ -71,6 +71,7 @@ void main() {
       final asset = BvhImporter.parse(
         fixtureText('bvh_known.bvh'),
         options: const BvhImportOptions(
+          radianChannels: true,
           sourceId: 'known',
           basis: _fixtureBasis,
         ),
@@ -267,6 +268,7 @@ void main() {
         final zxy = BvhImporter.parse(
           fixtureText('bvh_order_zxy.bvh'),
           options: const BvhImportOptions(
+            radianChannels: true,
             sourceId: 'order_zxy',
             basis: _fixtureBasis,
           ),
@@ -274,6 +276,7 @@ void main() {
         final xyz = BvhImporter.parse(
           fixtureText('bvh_order_xyz.bvh'),
           options: const BvhImportOptions(
+            radianChannels: true,
             sourceId: 'order_xyz',
             basis: _fixtureBasis,
           ),
@@ -447,6 +450,7 @@ Frame Time: 0.25
       final kept = BvhImporter.parse(
         calibration,
         options: const BvhImportOptions(
+          radianChannels: true,
           sourceId: 'calibration',
           basis: _fixtureBasis,
           metadata: <String, Object?>{'takeName': 'Calibration'},
@@ -473,6 +477,7 @@ Frame Time: 0.25
       final removed = BvhImporter.parse(
         calibration,
         options: const BvhImportOptions(
+          radianChannels: true,
           sourceId: 'calibration',
           basis: _fixtureBasis,
           removeReferencePose: true,
@@ -514,6 +519,7 @@ Frame Time: 0.25
       final removedKnown = BvhImporter.parse(
         fixtureText('bvh_known.bvh'),
         options: const BvhImportOptions(
+          radianChannels: true,
           sourceId: 'known',
           basis: _fixtureBasis,
           removeReferencePose: true,
@@ -568,6 +574,7 @@ Frame Time: 0.1
         final single = BvhImporter.parse(
           singleFrame,
           options: const BvhImportOptions(
+            radianChannels: true,
             sourceId: 'single',
             basis: _fixtureBasis,
           ),
@@ -614,6 +621,7 @@ Frame Time: 0.1
         final child = BvhImporter.parse(
           jointPosition,
           options: const BvhImportOptions(
+            radianChannels: true,
             sourceId: 'childPos',
             basis: _fixtureBasis,
           ),
@@ -641,6 +649,7 @@ Frame Time: 0.1
       final named = BvhImporter.parse(
         fixtureText('bvh_known.bvh'),
         options: const BvhImportOptions(
+          radianChannels: true,
           sourceId: 'clip_source',
           basis: _fixtureBasis,
           metadata: <String, Object?>{'takeName': 'Walk', 'custom': 'value'},
@@ -661,6 +670,7 @@ Frame Time: 0.1
       final defaultName = BvhImporter.parse(
         fixtureText('bvh_known.bvh'),
         options: const BvhImportOptions(
+          radianChannels: true,
           sourceId: 'clip_source',
           basis: _fixtureBasis,
         ),
@@ -679,7 +689,10 @@ Frame Time: 0.1
       final error = await _captureError(
         () async => BvhImporter.parse(
           fixtureText('bvh_known.bvh'),
-          options: const BvhImportOptions(sourceId: 'bad'),
+          options: const BvhImportOptions(
+            radianChannels: true,
+            sourceId: 'bad',
+          ),
         ),
         code: 'bvh.missing_basis',
       );
@@ -695,6 +708,7 @@ Frame Time: 0.1
         () async => BvhImporter.parse(
           fixtureText('bvh_known.bvh'),
           options: const BvhImportOptions(
+            radianChannels: true,
             sourceId: 'bad',
             basis: SourceBasis(
               rightAxis: '+X',
@@ -721,6 +735,7 @@ Frame Time: 0.1
             () async => BvhImporter.parse(
               fixtureText(name),
               options: const BvhImportOptions(
+                radianChannels: true,
                 sourceId: 'bad',
                 basis: _fixtureBasis,
               ),
@@ -781,6 +796,7 @@ Frame Time: 0.1
           () async => BvhImporter.parse(
             '',
             options: const BvhImportOptions(
+              radianChannels: true,
               sourceId: 'bad',
               basis: _fixtureBasis,
             ),
@@ -790,7 +806,8 @@ Frame Time: 0.1
         expect(empty.diagnostics.single.fieldPath, 'MOTION');
 
         final badFramesLine = await _captureError(
-          () async => BvhImporter.parse('''HIERARCHY
+          () async => BvhImporter.parse(
+            '''HIERARCHY
 ROOT Hips
 {
   OFFSET 0 0 0
@@ -799,7 +816,13 @@ ROOT Hips
 MOTION
 NotFrames
 Frame Time: 0.1
-''', options: const BvhImportOptions(sourceId: 'bad', basis: _fixtureBasis)),
+''',
+            options: const BvhImportOptions(
+              radianChannels: true,
+              sourceId: 'bad',
+              basis: _fixtureBasis,
+            ),
+          ),
           code: 'bvh.malformed_motion',
         );
         expect(badFramesLine.diagnostics.single.fieldPath, 'MOTION.Frames');
@@ -811,6 +834,7 @@ Frame Time: 0.1
         () async => BvhImporter.parse(
           fixtureText('bvh_known.bvh'),
           options: const BvhImportOptions(
+            radianChannels: true,
             sourceId: 'bad',
             basis: _fixtureBasis,
             takeNames: <String>['MissingTake'],

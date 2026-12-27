@@ -303,6 +303,7 @@ class _Actions {
     final m = h._m, a = r.p.actions[h.name]!.def;
     if (h.status == ActionStatus.paused) return;
     double used = 0;
+    var pathSoFar = const RootMotionDelta();
     int budget = 1024;
     do {
       if (--budget < 0) _bad(h.name, 'section iteration budget');
@@ -348,10 +349,24 @@ class _Actions {
             maskWeight(h, bone),
       );
       if (r.p.slots[a.slot]!.d['root'] == true) {
-        r.proposal =
-            r.proposal +
-            _rootDelta(clip, section.start, section.length, old, m['time']) *
-                h.weight;
+        final node = r.p.slots[a.slot]!;
+        final axes = node.d['axes'] ?? _rootAxes;
+        final path = _rootDelta(
+          clip,
+          section.start,
+          section.length,
+          old,
+          m['time'],
+        );
+        final root = _weightedRoot(path, r.roots, node.i * 3) * h.weight;
+        pathSoFar = pathSoFar.followedBy(
+          RootMotionDelta(
+            x: axes.contains('horizontal') ? root.x : 0,
+            z: axes.contains('horizontal') ? root.z : 0,
+            y: axes.contains('vertical') ? root.y : 0,
+            yaw: axes.contains('yaw') ? root.yaw : 0,
+          ),
+        );
       }
       used += slice;
       if (m['time'] + 1e-10 < section.length) break;
@@ -385,6 +400,7 @@ class _Actions {
         }
       }
     } while (used < dt - 1e-10 && !h.finished);
+    r.proposal = r.proposal + pathSoFar;
   }
 
   BoneMask? mask(ActionHandle h) =>

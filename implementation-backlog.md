@@ -19,9 +19,11 @@
 
 ### Agent handoff
 
-See [local verification through SL-035](docs/verification/P0.md) for reproduction, test results and outstanding gates. The [earlier A and B review](docs/verification/epics-a-b-review.md) explains the original failures. The new implementation reaches the graph and gameplay example. The local CPU suite, native renderer and clean consumer passed. SL-029 remains **Blocked** on hosted verification and temporal review. Epic D is in **Review** pending that gate and the remaining acceptance checks.
+The [P1 world report](docs/verification/P1.md) covers SL-036–045, including replay results, fixture provenance and outstanding checks. Read it alongside the relevant story before promoting any items. The manual workflow has not been dispatched for Epic E.
 
-Each SL-017–035 record links the production path, assertions and public traces. Checked work rows have an implementation path in the linked record. Checked acceptance rows require a verified result for every subcriterion. Unchecked rows remain for review even where the implementation is present. SL-001 still needs hosted runs. SL-029 A1a and A2b depend on that evidence and the playback review. The [playback checklist](docs/verification/P0.md#native-readbacks) identifies the files and criteria. SL-036 begins the next feature epic. Keep external motion files and local recordings out of Git.
+See [local verification through SL-035](docs/verification/P0.md) for reproduction, test results and outstanding gates. The [earlier A and B review](docs/verification/epics-a-b-review.md) explains the original failures. The new implementation reaches the graph and gameplay example. The local CPU suite, native renderer and clean consumer passed. The Linux CPU and macOS GPU jobs both passed at `e63ed7d` in [hosted run 52115442158](https://github.com/redesign3d/scene_locomotion/actions/runs/52115442158). Subsequent verification workflows are manual only. SL-029 remains **Blocked** on temporal review. Epic D is in **Review** pending that gate and the remaining acceptance checks.
+
+Each SL-017–035 record links the production path, assertions and public traces. Checked work rows have an implementation path in the linked record. Checked acceptance rows require a verified result for every subcriterion. Unchecked rows remain for review even where the implementation is present. SL-001 has hosted evidence. SL-029 A1a and A2b still require the playback review. The [playback checklist](docs/verification/P0.md#native-readbacks) identifies the files and criteria. SL-036 begins the next feature epic. Keep external motion files and local recordings out of Git.
 
 Read the delivery rules, engineering contract, the selected story and its predecessor reports. Use the ticket index below to locate the story. Do not copy this entire file into every agent handoff. For one story, extract from its `### SL-xxx` heading to the next heading.
 
@@ -215,7 +217,7 @@ P0 proves the core playback and graph portions of R1–R3 and R7 with recorded h
 
 ### SL-001 · Freeze existing behavior and build the fixture harness
 
-> **[Local follow-up](docs/verification/P0.md#reopened-work)** · The legacy baseline, fixture and native GPU tests passed locally. A green hosted CPU and GPU run is still required.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · The legacy baseline, fixture and native GPU tests passed locally. Both jobs passed in [hosted run 52115442158](https://github.com/redesign3d/scene_locomotion/actions/runs/52115442158) at `e63ed7d`.
 
 **Requires** none. **Files** `test/legacy/`, `test/fixtures/`, `tool/fixtures/`, `.github/workflows/verify.yml`.
 
@@ -223,7 +225,7 @@ Protect current consumers before moving code. Make CPU pose verification indepen
 
 **Work**
 
-- [ ] Add Flutter test tooling, lint/format checks, deterministic fixture generation and a manifest recording source, rights, hash, axes, units, frame rate, duration and expected joints. Keep generated evidence separate from runtime assets.
+- [x] Add Flutter test tooling, lint/format checks, deterministic fixture generation and a manifest recording source, rights, hash, axes, units, frame rate, duration and expected joints. Keep generated evidence separate from runtime assets.
 - [x] Author a three-joint chain, a branched non-humanoid, two humanoids with distinct proportions/rest poses, a visible weighted mesh, and analytic motion curves. Include duplicate display names, a transformed ancestor, negative quaternion signs and a malformed input family. Make a tiny GLB with Idle, Walk, Run and Jump, independent of Y Bot.
 - [x] Record baseline outputs before refactoring. Drive rest → walk → sprint → windup → flight → landing → stop → reset, plus a ledge drop without windup. Cover invalid names, duplicate clip arguments, zero durations, nonfinite values, invalid gait ranges and jump times.
 
@@ -1027,21 +1029,23 @@ Deliver a reusable example of multi-layer gameplay independent of the outdoor en
 
 ### SL-036 · Provide semantic rig profiles and explicit custom mapping
 
+> **[Review](docs/verification/SL-036.md)** · Independent UE4 and VRM exports, additional exporter variants and anatomical overlays remain open.
+
 **Requires** SL-012, SL-029. **Files** `lib/src/skeleton/humanoid*`, `lib/src/skeleton/profiles/`, `test/retargeting/profiles*`.
 
 Identify segments by anatomical meaning without imposing one file naming pattern on every character.
 
 **Work**
 
-- [ ] Supply distinct mapping profiles for Mixamo, UE4 mannequin, UE5 mannequin, Blender Rigify deform skeletons and VRM humanoid metadata. Support custom humanoid definitions and generic non-humanoid chain maps. Version profile data and identify tested variants. Profiles are mappings, not bundled proprietary meshes.
-- [ ] Resolve pelvis, spine chain, shoulders, neck, head, upper/lower limbs, ankle, toe, wrists, optional fingers, twists and auxiliary bones. Define functional requirements per capability. Missing fingers cannot block walking. Missing lower leg must block affected leg IK.
-- [ ] Support T/A reference pose calibration, differing forward axes, namespace handling, semantic left/right, optional helpers, multiple roots and virtual end effectors. Validate topology and scale. Emit mapping confidence and suggested manual patches in the CLI.
+- [x] Supply distinct mapping profiles for Mixamo, UE4 mannequin, UE5 mannequin, Blender Rigify deform skeletons and VRM humanoid metadata. Support custom humanoid definitions and generic non-humanoid chain maps. Version profile data and identify tested variants. Profiles are mappings, not bundled proprietary meshes.
+- [x] Resolve pelvis, spine chain, shoulders, neck, head, upper/lower limbs, ankle, toe, wrists, optional fingers, twists and auxiliary bones. Define functional requirements per capability. Missing fingers cannot block walking. Missing lower leg must block affected leg IK.
+- [x] Support T/A reference pose calibration, differing forward axes, namespace handling, semantic left/right, optional helpers, multiple roots and virtual end effectors. Validate topology and scale. Emit mapping confidence and suggested manual patches in the CLI.
 - [ ] Provide standalone fixtures for every profile with measured hierarchies, axes and characteristic twists or intermediates. Use permitted local rigs to check real exporter behavior. Record exporter/version coverage and unsupported variants honestly.
 
 **Accept**
 
 - [ ] Every profile resolves the expected side, joint roles, chains and rest landmarks in a topology-specific fixture. Mapping just a renamed Mixamo skeleton five times is insufficient. Verify against an independently exported representative rig per supported family.
-- [ ] A duplicate alias, skipped required parent, swapped hand and missing twist helper produce the documented error or warning. Custom mapping resolves a previously ambiguous case. Generic tail animation succeeds without humanoid validation.
+- [x] A duplicate alias, skipped required parent, swapped hand and missing twist helper produce the documented error or warning. Custom mapping resolves a previously ambiguous case. Generic tail animation succeeds without humanoid validation.
 
 **Evidence** — capability matrix, source provenance, path maps, calibrated skeleton overlays and error reports.
 
@@ -1049,20 +1053,22 @@ Identify segments by anatomical meaning without imposing one file naming pattern
 
 ### SL-037 · Retarget captures across rigs and body proportions
 
+> **[Review](docs/verification/SL-037.md)** · Independent wrist roll and contact continuity on real capture pairs and parallel source and target playback are pending.
+
 **Requires** SL-011, SL-036. **Files** `lib/src/retargeting/`, `lib/src/import/retarget*`, `test/retargeting/`.
 
 Share animation data without copying source limb lengths or applying a foreign bind pose to the target.
 
 **Work**
 
-- [ ] Compile a source → target remap with calibrated rest frames and per-chain scale. Transfer rotation deltas in matching bases. Preserve target segment offsets. Distribute twist and spine motion by configured weights. Define unmatched-joint behavior and maintain the original transforms of unsupported accessories.
-- [ ] Retarget root travel and pelvis height deliberately. Support preserve-world-distance and proportional-stride policies. Correct planted endpoints and hand anchors with constrained chain solving. Implement shared chain math here and reuse it in SL-040. Retarget side labels, contact markers, masks and root metadata consistently.
-- [ ] Provide offline bake and reusable runtime evaluation. Cache immutable remap data by both fingerprints and calibration settings. Share conversion math across paths. Report unsolvable or unreachable targets and expose the residual.
+- [x] Compile a source → target remap with calibrated rest frames and per-chain scale. Transfer rotation deltas in matching bases. Preserve target segment offsets. Distribute twist and spine motion by configured weights. Define unmatched-joint behavior and maintain the original transforms of unsupported accessories.
+- [x] Retarget root travel and pelvis height deliberately. Support preserve-world-distance and proportional-stride policies. Correct planted endpoints and hand anchors with constrained chain solving. Implement shared chain math here and reuse it in SL-040. Retarget side labels, contact markers, masks and root metadata consistently.
+- [x] Provide offline bake and reusable runtime evaluation. Cache immutable remap data by both fingerprints and calibration settings. Share conversion math across paths. Report unsolvable or unreachable targets and expose the residual.
 
 **Accept**
 
 - [ ] Map walking, running, a turn, reach and jump between T-pose and A-pose humanoids with at least 20% leg-length difference, different spine counts and extra twists. Include BVH source and a non-Mixamo destination. No side inversion, wrist roll discontinuity or bone-length drift above 0.1%.
-- [ ] On reachable contacts, ankle drift ≤2 cm and hand residual ≤2 cm on the defined fixtures. Offline and runtime target poses agree within 2 mm and 0.5° before lossy encoding. Test both root policies, unreachable targets and a missing optional chain.
+- [x] On reachable contacts, ankle drift ≤2 cm and hand residual ≤2 cm on the defined fixtures. Offline and runtime target poses agree within 2 mm and 0.5° before lossy encoding. Test both root policies, unreachable targets and a missing optional chain.
 
 **Evidence** — parallel source/target renders, calibration files, per-chain measurements and offline/runtime residuals.
 
@@ -1070,19 +1076,21 @@ Share animation data without copying source limb lengths or applying a foreign b
 
 ### SL-038 · Integrate displacement exactly once through host collision
 
+> **[Review](docs/verification/SL-038.md)** · The interval-level numerical tests use synthetic roots. A perspective trajectory comparison across a montage-to-vault ownership transfer remains to review.
+
 **Requires** SL-013, SL-019, SL-027, SL-034, SL-037. **Files** `lib/src/root_motion/`, `test/root_motion/`.
 
 Make root authority explicit across locomotion, montages, turns and jumps.
 
 **Work**
 
-- [ ] Implement host-driven in-place, extracted-and-returned and controller-consumed movement policies. Select horizontal, vertical and yaw components separately. Allow animation-owned vault height and physics-owned jump height. Define local-to-world delta composition under arbitrary starting yaw.
-- [ ] Integrate between unwrapped times, including reverse, multiple loops, section changes and marker-aligned rate changes. Blend incremental displacements in a common frame. Avoid interpolating absolute roots from unrelated takes. Authoritative montage slots can override only declared components.
-- [ ] Submit a proposed RootMotionDelta with a unique step token. Host returns consumed displacement, facing and ground state. Reconcile animation phase, blocked progress, stride and contacts with the consumed motion. Define explicit behavior for rejected, partial and late results, teleport and seek.
+- [x] Implement host-driven in-place, extracted-and-returned and controller-consumed movement policies. Select horizontal, vertical and yaw components separately. Allow animation-owned vault height and physics-owned jump height. Define local-to-world delta composition under arbitrary starting yaw.
+- [x] Integrate between unwrapped times, including reverse, multiple loops, section changes and marker-aligned rate changes. Blend incremental displacements in a common frame. Avoid interpolating absolute roots from unrelated takes. Authoritative montage slots can override only declared components.
+- [x] Submit a proposed RootMotionDelta with a unique step token. Host returns consumed displacement, facing and ground state. Reconcile animation phase, blocked progress, stride and contacts with the consumed motion. Define explicit behavior for rejected, partial and late results, teleport and seek.
 
 **Accept**
 
-- [ ] Run straight, turning, looping and reversed clips at four headings. Compare world endpoint to independent composed deltas within 1 cm and 0.5° after ten cycles. In-place playback adds no extra travel. A 50% blocked trajectory moves exactly the accepted distance.
+- [x] Run straight, turning, looping and reversed clips at four headings. Compare world endpoint to independent composed deltas within 1 cm and 0.5° after ten cycles. In-place playback adds no extra travel. A 50% blocked trajectory moves exactly the accepted distance.
 - [ ] A wall cannot be bypassed by root motion, montage or landing. Switching from velocity locomotion to an authored interaction and back creates no teleport, duplicate yaw, airborne double height, queued catch-up or phantom footstep.
 
 **Evidence** — proposed/accepted trajectory overlays, displacement ledger and authority-transition tests.
@@ -1091,20 +1099,22 @@ Make root authority explicit across locomotion, montages, turns and jumps.
 
 ### SL-039 · Build an input-independent character controller
 
+> **[Review](docs/verification/SL-039.md)** · The independent motor replay matches the built-in motor. Pointer capture and focus changes still need live UI review.
+
 **Requires** SL-028, SL-038. **Files** `lib/src/controllers/`, `example/lib/input/`, `test/controllers/`.
 
 Provide an optional complete motor and a documented adapter for hosts that already own movement. Keep input devices outside the animation framework.
 
 **Work**
 
-- [ ] Define move vector, look direction, jump edge, sprint, crouch, aim, desired turn and movement mode inputs. Normalize analog magnitudes and diagonal movement. Support camera-relative and actor-relative input, independent aim, orientation-to-velocity, acceleration, braking, turn limits and air control.
-- [ ] Implement configurable gravity, launch windup, vertical launch, ledge fall, ground snap, slope limit, step height, ceiling check, jump buffering, coyote time, landing severity and crouch clearance. Held input cannot repeatedly jump. Keep speed selection, aim and transitions frame-rate independent.
-- [ ] Define a collision interface with swept capsule or equivalent continuous shape query, slide result, ground normal, clearance and moving platform transforms. Supply a working reference environment with walls, ramps, stairs, low ceiling, ledge and translating platform. Avoid point-only tests and tunneling.
-- [ ] Expose actual signed local velocity, heading error, vertical velocity, grounded state, acceleration and collision results to the graph. Include a device adapter in the example with keyboard, pointer and normalized analog inputs, focus loss and toggle/reset behavior.
+- [x] Define move vector, look direction, jump edge, sprint, crouch, aim, desired turn and movement mode inputs. Normalize analog magnitudes and diagonal movement. Support camera-relative and actor-relative input, independent aim, orientation-to-velocity, acceleration, braking, turn limits and air control.
+- [x] Implement configurable gravity, launch windup, vertical launch, ledge fall, ground snap, slope limit, step height, ceiling check, jump buffering, coyote time, landing severity and crouch clearance. Held input cannot repeatedly jump. Keep speed selection, aim and transitions frame-rate independent.
+- [x] Define a collision interface with swept capsule or equivalent continuous shape query, slide result, ground normal, clearance and moving platform transforms. Supply a working reference environment with walls, ramps, stairs, low ceiling, ledge and translating platform. Avoid point-only tests and tunneling.
+- [x] Expose actual signed local velocity, heading error, vertical velocity, grounded state, acceleration and collision results to the graph. Include a device adapter in the example with keyboard, pointer and normalized analog inputs, focus loss and toggle/reset behavior.
 
 **Accept**
 
-- [ ] At camera yaw 0°, 90°, 180° and 270°, forward/right match the camera basis. Diagonal maximum speed equals cardinal speed. Strafe preserves aim. Reversal decelerates and turns without snapping through the long arc.
+- [x] At camera yaw 0°, 90°, 180° and 270°, forward/right match the camera basis. Diagonal maximum speed equals cardinal speed. Strafe preserves aim. Reversal decelerates and turns without snapping through the long arc.
 - [ ] Demonstrate blocked sprint, slide, low step, rejected high step, nonwalkable slope, blocked stand, held jump, late jump, ledge fall, jump into ceiling, moving platform and reset. No repeated jumps, stale keys or charge through a thin wall. A host-supplied motor can drive the same graph with no built-in movement applied.
 
 **Evidence** — scripted input replay, collision truth table, velocity/pose overlay and deterministic endpoint comparison.
@@ -1113,19 +1123,21 @@ Provide an optional complete motor and a documented adapter for hosts that alrea
 
 ### SL-040 · Provide a procedural pose stage and reusable constraints
 
+> **[Review](docs/verification/SL-040.md)** · Moving targets, rotated and scaled parent and release are exercised in joint space. A simultaneous walking and reaching visual review is pending.
+
 **Requires** SL-031, SL-037. **Files** `lib/src/ik/`, `lib/src/graph/nodes/procedural*`, `test/ik/`.
 
 Support custom code-driven animation after graph composition while keeping rigs reusable.
 
 **Work**
 
-- [ ] Define ProceduralPose context exposing typed joint handles, pose space conversions, weighted constraints, read-only host targets and fixed-step history. Declare order, read/write dependencies, reset behavior and diagnostic reporting. Reject cycles and illegal scene writes.
-- [ ] Implement analytic two-bone IK with bend pole, reach clamping, optional effector orientation and no stretching by default. Implement multi-joint chain IK with convergence tolerance, maximum iterations and joint limits. Handle collinear, singular, near-straight and unreachable targets.
-- [ ] Implement LookAt, distributed neck/spine aim, joint angular limits, damped target tracking and hand placement against a moving prop. Provide local, component and world-space targets. Expose missing-target, target-removal and smooth weight-release policies.
+- [x] Define ProceduralPose context exposing typed joint handles, pose space conversions, weighted constraints, read-only host targets and fixed-step history. Declare order, read/write dependencies, reset behavior and diagnostic reporting. Reject cycles and illegal scene writes.
+- [x] Implement analytic two-bone IK with bend pole, reach clamping, optional effector orientation and no stretching by default. Implement multi-joint chain IK with convergence tolerance, maximum iterations and joint limits. Handle collinear, singular, near-straight and unreachable targets.
+- [x] Implement LookAt, distributed neck/spine aim, joint angular limits, damped target tracking and hand placement against a moving prop. Provide local, component and world-space targets. Expose missing-target, target-removal and smooth weight-release policies.
 
 **Accept**
 
-- [ ] Reachable two-bone targets converge within 2 mm and multi-joint targets within 5 mm. Segment-length variation ≤0.1%. Unreachable targets saturate at the valid limit and report residuals. Moving through full extension cannot reverse the pole arbitrarily.
+- [x] Reachable two-bone targets converge within 2 mm and multi-joint targets within 5 mm. Segment-length variation ≤0.1%. Unreachable targets saturate at the valid limit and report residuals. Moving through full extension cannot reverse the pole arbitrarily.
 - [ ] Demonstrate looking and reaching during walking with a rotated/scaled model parent. A vanishing target fades cleanly. Implement one custom constraint in consumer code using public registration only.
 
 **Evidence** — target-versus-effector traces, singularity tests, pose-space comparisons and procedural extension example.
@@ -1134,21 +1146,23 @@ Support custom code-driven animation after graph composition while keeping rigs 
 
 ### SL-041 · Fit feet and pelvis to actual terrain and moving supports
 
+> **[Review](docs/verification/SL-041.md)** · The reference limbs have explicit sole offsets. Separate heel and toe roll inspection and temporal review of real takes are pending.
+
 **Requires** SL-027, SL-030, SL-039, SL-040. **Files** `lib/src/ik/foot_placement*`, `test/ik/feet*`, `integration_test/terrain*`.
 
 Correct captured motion where the rendered ground differs from the capture floor.
 
 **Work**
 
-- [ ] Provide a ground-query interface returning hit position, normal, surface ID, support transform, material tag and validity. Sample heel and toe with configurable sole thickness, probe origin, reach and slope constraints. Make per-foot offsets rig-specific.
-- [ ] Derive stance from synchronized markers, blend strength, actual support and vertical clearance. Acquire anchors once, transfer heel to toe without discontinuity, store moving-platform anchors in support coordinates and release at toe-off, overreach, lost support, teleport or jump.
-- [ ] Solve bounded pelvis height for both legs before leg IK. Preserve natural knee poles and foot roll, blend toward local slope within limits and limit correction velocity. Apply swing clearance as needed. Avoid snapping hips to alternating step heights.
-- [ ] Expose weighted foot state, final contact point, normal, support ID and impact speed through MotionEvent. Use one canonical solved pose for debug skin, host effects and contacts. Suppress unsupported and airborne impacts.
+- [x] Provide a ground-query interface returning hit position, normal, surface ID, support transform, material tag and validity. Sample heel and toe with configurable sole thickness, probe origin, reach and slope constraints. Make per-foot offsets rig-specific.
+- [x] Derive stance from synchronized markers, blend strength, actual support and vertical clearance. Acquire anchors once, transfer heel to toe without discontinuity, store moving-platform anchors in support coordinates and release at toe-off, overreach, lost support, teleport or jump.
+- [x] Solve bounded pelvis height for both legs before leg IK. Preserve natural knee poles and foot roll, blend toward local slope within limits and limit correction velocity. Apply swing clearance as needed. Avoid snapping hips to alternating step heights.
+- [x] Expose weighted foot state, final contact point, normal, support ID and impact speed through MotionEvent. Use one canonical solved pose for debug skin, host effects and contacts. Suppress unsupported and airborne impacts.
 
 **Accept**
 
-- [ ] Run flat ground, 15° slope, uneven stairs, edge with one unsupported foot, abruptly missing probe and a translating/rotating platform. Anchored mid-stance horizontal slip relative to support ≤1.5 cm and sole penetration ≤5 mm on reachable fixtures. Report excluded transfer frames and all unreachable frames explicitly.
-- [ ] Foot-down events alternate on a walk, allow valid double support, and cease during jump flight. No event on teleport or first sampled idle. A marker rendered at the contact lies within 1 cm of the solved surface location.
+- [x] Run flat ground, 15° slope, uneven stairs, edge with one unsupported foot, abruptly missing probe and a translating/rotating platform. Anchored mid-stance horizontal slip relative to support ≤1.5 cm and sole penetration ≤5 mm on reachable fixtures. Report excluded transfer frames and all unreachable frames explicitly.
+- [x] Foot-down events alternate on a walk, allow valid double support, and cease during jump flight. No event on teleport or first sampled idle. A marker rendered at the contact lies within 1 cm of the solved surface location.
 
 **Evidence** — foot trajectories in support coordinates, clearance statistics by phase, event log and slow-motion side/front captures.
 
@@ -1156,19 +1170,21 @@ Correct captured motion where the rendered ground differs from the capture floor
 
 ### SL-042 · Warp stride and orientation during changes in intent
 
+> **[Review](docs/verification/SL-042.md)** · The isolated sweep uses known stance periods. A complete raw versus corrected turning replay through the wall, pivot and strafe sequence remains open.
+
 **Requires** SL-026, SL-027, SL-039, SL-041. **Files** `lib/src/motion_warping/stride*`, `test/warping/stride*`.
 
 Retain believable cadence under analog input, turning, braking and collision-constrained travel.
 
 **Work**
 
-- [ ] Derive nominal gait speed from stride, duration and playback rate. Compute bounded cadence and spatial stride adjustments from actual speed. Separate an authored rate limit from allowed reach. Switch gait or stop when the requested correction is impossible.
-- [ ] Warp swing foot targets and pelvis orientation toward desired velocity while preserving a locked stance. Distribute yaw across lower body, spine and feet according to facing mode. Handle starts, pivots, sudden reversal, side steps and backpedaling. Respect intentional sideways or backward motion.
-- [ ] Combine corrections in a declared order with root resolution, support locks and final IK. Smooth changes over time. Do not accumulate residual travel during a stop or apply spatial correction twice.
+- [x] Derive nominal gait speed from stride, duration and playback rate. Compute bounded cadence and spatial stride adjustments from actual speed. Separate an authored rate limit from allowed reach. Switch gait or stop when the requested correction is impossible.
+- [x] Warp swing foot targets and pelvis orientation toward desired velocity while preserving a locked stance. Distribute yaw across lower body, spine and feet according to facing mode. Handle starts, pivots, sudden reversal, side steps and backpedaling. Respect intentional sideways or backward motion.
+- [x] Combine corrections in a declared order with root resolution, support locks and final IK. Smooth changes over time. Do not accumulate residual travel during a stop or apply spatial correction twice.
 
 **Accept**
 
-- [ ] Sweep from 0.6× to 1.4× nominal speeds on a rig configured to reach that range. Measure cadence, achieved travel, foot slip and knee angles. Mid-stance slip remains within SL-041. A request outside the supported range yields the declared clamp or gait switch.
+- [x] Sweep from 0.6× to 1.4× nominal speeds on a rig configured to reach that range. Measure cadence, achieved travel, foot slip and knee angles. Mid-stance slip remains within SL-041. A request outside the supported range yields the declared clamp or gait switch.
 - [ ] Stop against a wall, turn ±180°, resume and strafe around a corner. No moonwalk, crossed planted legs, duplicate impacts, sudden yaw flip or burst of delayed footsteps. Compare raw and warped results under identical input.
 
 **Evidence** — per-step cadence/stride measurements, host displacement trace, A/B motion and clamp diagnostics.
@@ -1177,19 +1193,21 @@ Retain believable cadence under analog input, turning, braking and collision-con
 
 ### SL-043 · Warp interactions to world targets
 
+> **[Review](docs/verification/SL-043.md)** · The rendered sequence includes the grip pose. A visible door prop, moving support interaction and dedicated vault capture remain open.
+
 **Requires** SL-033, SL-034, SL-038, SL-040, SL-042. **Files** `lib/src/motion_warping/target*`, `integration_test/interaction*`.
 
 Adapt authored displacement and reach to a specific door handle, landing point, ledge or prop rather than requiring exact spawn positions.
 
 **Work**
 
-- [ ] Add named windows on clips and montage sections with start/end, target transform, selected axes, facing policy, easing, translation and rotation limits and optional end effector. Support fixed targets, moving targets, local sockets and explicit target snapshots.
-- [ ] Predict remaining authored displacement in the correct frame. Distribute residual over the remaining window and compose through collision. Constrain hand or foot endpoints after the root is resolved. Define overlap precedence, cancellation, teleport, late target, lost target and blocked-target outcomes.
-- [ ] Emit target-reached, limited, obstructed and cancelled results with residual error. Gameplay success requires actual tolerance at the interaction marker. Never force the final world transform through an obstacle.
+- [x] Add named windows on clips and montage sections with start/end, target transform, selected axes, facing policy, easing, translation and rotation limits and optional end effector. Support fixed targets, moving targets, local sockets and explicit target snapshots.
+- [x] Predict remaining authored displacement in the correct frame. Distribute residual over the remaining window and compose through collision. Constrain hand or foot endpoints after the root is resolved. Define overlap precedence, cancellation, teleport, late target, lost target and blocked-target outcomes.
+- [x] Emit target-reached, limited, obstructed and cancelled results with residual error. Gameplay success requires actual tolerance at the interaction marker. Never force the final world transform through an obstacle.
 
 **Accept**
 
-- [ ] Demonstrate opening a door from three offsets and facing angles, aligning a moving handle and landing a vault on a chosen point. Reachable end error ≤2 cm and orientation error ≤2° on the reference assets. Outside the window, the original trajectory is unchanged except for accumulated accepted placement.
+- [x] Demonstrate opening a door from three offsets and facing angles, aligning a moving handle and landing a vault on a chosen point. Reachable end error ≤2 cm and orientation error ≤2° on the reference assets. Outside the window, the original trajectory is unchanged except for accumulated accepted placement.
 - [ ] A blocked door, disappearing target and cancellation halfway through a window leave no active constraint or false success event. Repeat with a different scale and moving support.
 
 **Evidence** — root paths before/after, contact-time error table, obstruction traces and rendered interactions.
@@ -1198,21 +1216,23 @@ Adapt authored displacement and reach to a specific door handle, landing point, 
 
 ### SL-044 · Blend physical animation, ragdoll and recovery
 
+> **[Review](docs/verification/SL-044.md)** · Review both get-up clips and the interrupted handoff at both speeds. The reference backend supports a horizontal collision plane.
+
 **Requires** SL-024, SL-039–041. **Files** `lib/src/physics/`, `example/lib/scenarios/physics*`, `test/physics/`.
 
 Support localized physical reactions and full loss of control with a smooth return to authored movement. A procedural bounce alone does not satisfy this story.
 
 **Work**
 
-- [ ] Define a physics adapter for bodies, mass, constraints, impulses, contact queries and bone-space conversion. Provide a functioning reference backend with gravity, angular limits, collisions and a repeatable fixed step. Map selected chains to bodies and keep unmapped bones on their animated parent.
-- [ ] Seed bodies from two finalized poses including actor motion. Support a weighted per-chain drive toward animation, localized hit impulses, full ragdoll and explicit handoff of pelvis/root ownership. Maintain one body simulation and one presentation pose.
-- [ ] Detect rest and orientation, distinguish face-up and face-down, select corresponding recovery clips, check capsule clearance and align the root to the grounded pelvis. Blend out physics with pose/velocity continuity. Support blocked recovery, interruption, reset, disposal and safe input resumption.
-- [ ] Define contact semantics for falling, resting, recovery and renewed locomotion. A limp body contacting a surface must not emit normal gait events.
+- [x] Define a physics adapter for bodies, mass, constraints, impulses, contact queries and bone-space conversion. Provide a functioning reference backend with gravity, angular limits, collisions and a repeatable fixed step. Map selected chains to bodies and keep unmapped bones on their animated parent.
+- [x] Seed bodies from two finalized poses including actor motion. Support a weighted per-chain drive toward animation, localized hit impulses, full ragdoll and explicit handoff of pelvis/root ownership. Maintain one body simulation and one presentation pose.
+- [x] Detect rest and orientation, distinguish face-up and face-down, select corresponding recovery clips, check capsule clearance and align the root to the grounded pelvis. Blend out physics with pose/velocity continuity. Support blocked recovery, interruption, reset, disposal and safe input resumption.
+- [x] Define contact semantics for falling, resting, recovery and renewed locomotion. A limp body contacting a surface must not emit normal gait events.
 
 **Accept**
 
 - [ ] An arm impact produces weighted secondary motion while walking continues. A hard fall transfers velocity into a constrained ragdoll. Demonstrate both get-up directions, a blocked get-up that waits and successful recovery after clearance. A second hit can interrupt recovery.
-- [ ] Across 20 repeated scripted falls, all transforms remain finite, joint lengths stay within the documented 2% constraint tolerance after settling, no persistent penetration above 1 cm on the reference plane, and no discontinuous actor teleport at recovery. Disable/detach releases all bodies.
+- [x] Across 20 repeated scripted falls, all transforms remain finite, joint lengths stay within the documented 2% constraint tolerance after settling, no persistent penetration above 1 cm on the reference plane, and no discontinuous actor teleport at recovery. Disable/detach releases all bodies.
 
 **Evidence** — velocity handoff and constraint error logs, front/back recovery video, blocked recovery and resource counts.
 
@@ -1220,15 +1240,17 @@ Support localized physical reactions and full loss of control with a smooth retu
 
 ### SL-045 · Gate P1 with a complete character interaction replay
 
+> **[Blocked](docs/verification/SL-045.md)** · Cumulative gate remains blocked by SL-029, exporter evidence and outstanding playback reviews. The material consumer is an in-memory implementation.
+
 **Requires** SL-029–044. **Files** `integration_test/gameplay_replay*`, `docs/verification/P1.md`.
 
 Prove composed actions, real contacts, movement modes and physical overrides work together on the public runtime.
 
 **Work**
 
-- [ ] Script two body proportions through idle → walk → sprint → jump → landing on uneven ground → aimed strafe → layered action → interrupted hit → door interaction → fall → recovery. Include blocked travel, a teleport and a moving support.
-- [ ] Feed solved contact events to a lightweight mock surface consumer producing marks and ripples. Use the same public event contract a weather package could use. Keep the environment repository unmodified.
-- [ ] Repeat at multiple presentation rates, record a checkpoint inside an action and replay from it. Compare a host-driven controller against the built-in controller on the same recorded actual movement.
+- [x] Script two body proportions through idle → walk → sprint → jump → landing on uneven ground → aimed strafe → layered action → interrupted hit → door interaction → fall → recovery. Include blocked travel, a teleport and a moving support.
+- [x] Feed solved contact events to a lightweight mock surface consumer producing marks and ripples. Use the same public event contract a weather package could use. Keep the environment repository unmodified.
+- [x] Repeat at multiple presentation rates, record a checkpoint inside an action and replay from it. Compare a host-driven controller against the built-in controller on the same recorded actual movement.
 
 **Accept**
 

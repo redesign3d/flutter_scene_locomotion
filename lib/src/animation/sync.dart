@@ -188,11 +188,41 @@ RootMotionDelta _rootDelta(
 ) {
   final track = c.rootTrack;
   if (track == null || a == b) return const RootMotionDelta();
-  RootMotionDelta sub(double a, double b) {
-    final v = _rootSample(track, start + b) - _rootSample(track, start + a);
-    return RootMotionDelta(x: v.x, y: v.y, z: v.z, yaw: _angle(v.yaw));
+  RootMotionDelta sub(double from, double end) {
+    if (from == end) return const RootMotionDelta();
+    if (from > end) return sub(end, from).inverse;
+    final origin = _rootSample(track, start + from),
+        finish = _rootSample(track, start + end);
+    final move = origin.inverse.followedBy(finish);
+    var angle = 0.0, prev = origin.yaw;
+    int lo = 0, hi = track.times.length;
+    while (lo < hi) {
+      final k = (lo + hi) ~/ 2;
+      if (track.times[k] <= start + from) {
+        lo = k + 1;
+      } else {
+        hi = k;
+      }
+    }
+    for (int i = lo; i < track.times.length; i++) {
+      if (track.times[i] >= start + end) break;
+      final heading = Rotation.read(track.rotations, i * 4).heading;
+      angle += _angle(heading - prev);
+      prev = heading;
+    }
+    return RootMotionDelta(
+      x: move.x,
+      y: move.y,
+      z: move.z,
+      yaw: angle + _angle(finish.yaw - prev),
+    );
   }
 
   final loops = (b / len).floor() - (a / len).floor();
-  return sub(a % len, b % len) + sub(0, len) * loops.toDouble();
+  if (loops == 0) return sub(a % len, b % len);
+  if (loops < 0) return _rootDelta(c, start, len, b, a).inverse;
+  return sub(
+    a % len,
+    len,
+  ).followedBy(sub(0, len).repeat(loops - 1)).followedBy(sub(0, b % len));
 }

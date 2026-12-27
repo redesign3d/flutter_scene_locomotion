@@ -1,5 +1,8 @@
 # Public API and runtime boundaries
 
+See [world interaction](world.md) for movement authority, rigs, constraints, contacts and recovery.
+
+
 This document records the runtime contract established by SL-002. It separates
 the portable animation core from Flutter Scene rendering and authoring/CLI code,
 and defines the public lifecycle that later stories build on.

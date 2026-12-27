@@ -26,6 +26,7 @@ final class BvhImportOptions {
     required this.sourceId,
     this.basis,
     this.removeReferencePose = false,
+    this.radianChannels = false,
     this.metadata = const <String, Object?>{},
     this.takeNames = const <String>[],
   });
@@ -38,6 +39,9 @@ final class BvhImportOptions {
 
   /// When true, fold frame 0 into the rest pose and emit remaining frames.
   final bool removeReferencePose;
+
+  /// Standard BVH uses degrees. Only opt in for nonstandard radian exports.
+  final bool radianChannels;
 
   /// Optional source metadata echoed into asset and take metadata. A string
   /// `takeName` overrides the default [sourceId] take name.
@@ -659,7 +663,13 @@ final class _BvhParser {
             1 => const <double>[0, 1, 0],
             _ => const <double>[0, 0, 1],
           };
-          q = _quatMultiply(q, _quatFromAxisAngle(axisVector, value));
+          q = _quatMultiply(
+            q,
+            _quatFromAxisAngle(
+              axisVector,
+              options.radianChannels ? value : value * math.pi / 180,
+            ),
+          );
         }
       }
     }

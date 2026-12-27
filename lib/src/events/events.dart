@@ -222,6 +222,9 @@ class _Events {
           );
           multiplyMatrix4Into(matrix, 0, tmp, 0, matrix, 0);
         }
+        if (m['point'] != null) {
+          matrix.setRange(12, 15, List<double>.from(m['point']));
+        }
         world = matrix.asUnmodifiableView();
       }
       output.add(

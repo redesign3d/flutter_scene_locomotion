@@ -35,7 +35,7 @@ class _Runtime {
       states = List.generate(p.order.length, (_) => _State()),
       weights = Float64List(p.order.length),
       rates = Float64List(p.order.length),
-      roots = Float64List(p.order.length),
+      roots = Float64List(p.order.length * 3),
       rest = PoseBuffer(p.rig),
       aux = PoseBuffer(p.rig),
       reference = PoseBuffer(p.rig),
@@ -260,11 +260,16 @@ class _Runtime {
       'cycle': loop ? (to / n.length).floor() : 0,
       'leader': leader,
     });
-    if (roots[n.i] > 0 &&
+    if ((roots[n.i * 3] + roots[n.i * 3 + 1] + roots[n.i * 3 + 2]) > 0 &&
         d['root'] != false &&
         (d['sync'] == null || p.groups[d['sync']]!['distance'] == false)) {
       proposal =
-          proposal + _rootDelta(c, n.start, n.length, from, to) * roots[n.i];
+          proposal +
+          _weightedRoot(
+            _rootDelta(c, n.start, n.length, from, to),
+            roots,
+            n.i * 3,
+          );
     }
     if (leader && weights[n.i] >= (d['threshold'] ?? 0)) {
       final start = events.queue.length;
@@ -458,7 +463,7 @@ class _Runtime {
     roots.fillRange(0, roots.length, 0);
     weights.last = 1;
     rates.last = 1;
-    roots.last = 1;
+    roots.fillRange(roots.length - 3, roots.length, 1);
     _influences.clear();
     contacts.clear();
     curves.clear();
@@ -522,10 +527,16 @@ class _Runtime {
         rates[child.i] += rates[n.i] * w * (n.rates[e.key] ?? 1);
         if (n.type != 'layers' || n.d['base'] == child.id) {
           final a = actions.active[n.id];
-          final fraction = n.type == 'slot' && n.d['root'] == true && a != null
-              ? 1 - a.weight
-              : 1.0;
-          roots[child.i] += roots[n.i] * w * fraction;
+          for (int axis = 0; axis < 3; axis++) {
+            final fraction =
+                n.type == 'slot' &&
+                    n.d['root'] == true &&
+                    a != null &&
+                    (n.d['axes'] ?? _rootAxes).contains(_rootAxes[axis])
+                ? 1 - a.weight
+                : 1.0;
+            roots[child.i * 3 + axis] += roots[n.i * 3 + axis] * w * fraction;
+          }
         }
       }
     }
@@ -560,7 +571,10 @@ class _Runtime {
       int budget = 128;
       do {
         if (--budget < 0) _bad(p.g.id, 'substep limit');
+        final before = proposal;
+        proposal = const RootMotionDelta();
         final d = segment(remaining, dt > 0 ? travel * remaining / dt : 0);
+        proposal = before.followedBy(proposal);
         remaining -= d;
       } while (remaining > 1e-10);
       // A gate exactly on the tick boundary still belongs to this tick.
