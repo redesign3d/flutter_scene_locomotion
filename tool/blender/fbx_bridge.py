@@ -619,7 +619,7 @@ def assign_action(armature, action):
             pass
 
 
-def sample_take(armature, action, bones, canonical, fps, object_rest):
+def sample_take(armature, action, bones, canonical, fps, object_rest, bone_units):
     assign_action(armature, action)
     start, end = float(action.frame_range[0]), float(action.frame_range[1])
     span = int(round(end - start))
@@ -656,7 +656,7 @@ def sample_take(armature, action, bones, canonical, fps, object_rest):
                     'Action "%s" evaluated without bone "%s" in armature "%s".'
                     % (action.name, bone.name, armature.name),
                 )
-            world_by_bone[bone.name] = armature_world @ pose_bone.matrix
+            world_by_bone[bone.name] = armature_world @ pose_bone.matrix @ bone_units
         for bone in bones:
             raw = bone.name
             parent = parent_of[raw]
@@ -740,9 +740,20 @@ def do_import(request):
     )
 
     armature_world_rest = selected.matrix_world.copy()
+    # A uniform positive object scale (commonly .01 for centimetre FBX)
+    # belongs to the armature node in glTF, outside the joint palette.
+    # Change the units of bone *coordinates*, keeping the evaluated joint
+    # origins fixed. Animated scales remain relative to this constant basis.
+    scales = armature_world_rest.to_scale()
+    uniform = scales.x
+    if (uniform <= 1e-8 or armature_world_rest.to_3x3().determinant() <= 0
+            or max(abs(s - uniform) for s in scales) > uniform * 1e-5
+            or abs(uniform - 1.0) < 1e-6):
+        uniform = 1.0
+    bone_units = Matrix.Scale(1.0 / uniform, 4)
     object_rest = capture_object_rest(selected)
     bone_world_rest = {
-        bone.name: armature_world_rest @ bone.matrix_local for bone in bones
+        bone.name: armature_world_rest @ bone.matrix_local @ bone_units for bone in bones
     }
     rest_local = {}
     for bone in bones:
@@ -1035,6 +1046,7 @@ def do_import(request):
             'armature': selected.name,
             'skinned': selected_is_skinned,
             'rigMeshes': [mesh.name for mesh in meshes],
+            'sourceArmatureScale': uniform,
             'unitScaleMetres': 1.0,
         },
     }
@@ -1089,7 +1101,6 @@ def do_import(request):
                 'invalid_request',
                 'Request is missing "characterOut" for includeCharacter.',
             )
-        character_size = export_character(selected, skinned_meshes, character_out)
 
     fps = float(bpy.context.scene.render.fps) / float(
         bpy.context.scene.render.fps_base
@@ -1103,6 +1114,7 @@ def do_import(request):
             canonical,
             fps,
             object_rest,
+            bone_units,
         )
         take['embedded'] = candidate['embedded']
         take['name'] = candidate['name']
@@ -1111,6 +1123,25 @@ def do_import(request):
         )
         take['profile'] = profile
         result_takes.append(take)
+
+    # Export last. Scaling the source data before evaluating its authored
+    # f-curves would scale animated translations twice.
+    if include_character:
+        if selected.animation_data is not None:
+            selected.animation_data.action = None
+            selected.animation_data.use_nla = False
+        reset_pose(selected, object_rest)
+        if uniform != 1.0:
+            # The renderer binds the first joint under the object. Bake the
+            # static object basis as well, so extracted horizontal motion and
+            # support heights use Y-up model space on both sides.
+            selected.data.transform(armature_world_rest)
+            selected.matrix_world = Matrix.Identity(4)
+            bpy.context.view_layer.update()
+            for mesh in skinned_meshes:
+                mesh.matrix_world = mesh_world_rest[mesh.name]
+            bpy.context.view_layer.update()
+        character_size = export_character(selected, skinned_meshes, character_out)
 
     return {
         'bridgeVersion': BRIDGE_VERSION,

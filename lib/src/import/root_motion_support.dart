@@ -5,6 +5,7 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../animation/motion_clip.dart';
 import '../animation/pose_math.dart';
 import '../skeleton/skeleton_definition.dart';
 
@@ -113,4 +114,97 @@ List<double> applyRigidTranslation(
 /// Applies a rigid rotation [r] to a 3-vector [point].
 List<double> rotateVector(List<double> r, List<double> point) {
   return List<double>.from(quatRotateVector(r, point));
+}
+
+/// Index of the last key at or before [time].
+int locateMotionKey(Float64List times, double time) {
+  final n = times.length;
+  if (n == 0) return -1;
+  if (time < times[0]) return -1;
+  if (time >= times[n - 1]) return n - 1;
+  var lo = 0;
+  var hi = n - 1;
+  var result = -1;
+  while (lo <= hi) {
+    final mid = (lo + hi) >> 1;
+    if (times[mid] <= time) {
+      result = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return result;
+}
+
+/// Clamped absolute delta at a clip-local time, including the end key.
+({List<double> translation, List<double> rotation}) sampleRootDelta(
+  RootMotionTrack rt,
+  double time,
+) {
+  final n = rt.times.length;
+  if (n == 0) {
+    return (
+      translation: const <double>[0, 0, 0],
+      rotation: const <double>[0, 0, 0, 1],
+    );
+  }
+  if (n == 1) {
+    return (
+      translation: <double>[
+        rt.translations[0],
+        rt.translations[1],
+        rt.translations[2],
+      ],
+      rotation: List<double>.from(
+        quatNormalize(<double>[
+          rt.rotations[0],
+          rt.rotations[1],
+          rt.rotations[2],
+          rt.rotations[3],
+        ]),
+      ),
+    );
+  }
+  if (time <= rt.times[0]) {
+    return _rootTrackKey(rt, 0);
+  }
+  if (time >= rt.times[n - 1]) {
+    return _rootTrackKey(rt, n - 1);
+  }
+  final k = locateMotionKey(rt.times, time);
+  if (k < 0) return _rootTrackKey(rt, 0);
+  if (k >= n - 1) return _rootTrackKey(rt, n - 1);
+  if (time == rt.times[k]) return _rootTrackKey(rt, k);
+  final u = (time - rt.times[k]) / (rt.times[k + 1] - rt.times[k]);
+  final t0 = _rootTrackKey(rt, k);
+  final t1 = _rootTrackKey(rt, k + 1);
+  return (
+    translation: <double>[
+      for (var c = 0; c < 3; c++)
+        t0.translation[c] + (t1.translation[c] - t0.translation[c]) * u,
+    ],
+    rotation: List<double>.from(quatSlerp(t0.rotation, t1.rotation, u)),
+  );
+}
+
+({List<double> translation, List<double> rotation}) _rootTrackKey(
+  RootMotionTrack rt,
+  int key,
+) {
+  return (
+    translation: <double>[
+      rt.translations[key * 3],
+      rt.translations[key * 3 + 1],
+      rt.translations[key * 3 + 2],
+    ],
+    rotation: List<double>.from(
+      quatNormalize(<double>[
+        rt.rotations[key * 4],
+        rt.rotations[key * 4 + 1],
+        rt.rotations[key * 4 + 2],
+        rt.rotations[key * 4 + 3],
+      ]),
+    ),
+  );
 }

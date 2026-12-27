@@ -9,6 +9,7 @@ final RegExp _directivePattern = RegExp(
 
 const Set<String> _portableDartLibraries = <String>{
   'dart:core',
+  'dart:async',
   'dart:math',
   'dart:typed_data',
   'dart:convert',
@@ -47,11 +48,16 @@ bool _isPortablePath(String path) {
   if (path.startsWith('lib/src/core/')) return true;
   if (path.startsWith('lib/src/skeleton/')) return true;
   if (path.startsWith('lib/src/serialization/')) return true;
-  if (path.startsWith('lib/src/animation/')) {
-    final name = path.substring('lib/src/animation/'.length);
-    return name.startsWith('pose') ||
-        name.startsWith('motion_clip') ||
-        name.startsWith('sampler');
+  for (final dir in [
+    'animation',
+    'controllers',
+    'graph',
+    'montage',
+    'events',
+    'state_machine',
+    'blend_spaces',
+  ]) {
+    if (path.startsWith('lib/src/$dir/')) return true;
   }
   return false;
 }

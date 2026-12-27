@@ -19,11 +19,9 @@
 
 ### Agent handoff
 
-Resume with the [Epic A and B review](docs/verification/epics-a-b-review.md).
-The review covers SL-001–016 on `a83e347`. The hosted CPU job failed,
-and fixes and new assertions await execution. The affected stories are in
-**Review**. Existing checked rows record scoped evidence, not a passed
-priority gate. SL-017 is the next new story after predecessor review.
+See [local verification through SL-035](docs/verification/P0.md) for reproduction, test results and outstanding gates. The [earlier A and B review](docs/verification/epics-a-b-review.md) explains the original failures. The new implementation reaches the graph and gameplay example. The local CPU suite, native renderer and clean consumer passed. SL-029 remains **Blocked** on hosted verification and temporal review. Epic D is in **Review** pending that gate and the remaining acceptance checks.
+
+Each SL-017–035 record links the production path, assertions and public traces. Checked work rows have an implementation path in the linked record. Checked acceptance rows require a verified result for every subcriterion. Unchecked rows remain for review even where the implementation is present. SL-001 still needs hosted runs. SL-029 A1a and A2b depend on that evidence and the playback review. The [playback checklist](docs/verification/P0.md#native-readbacks) identifies the files and criteria. SL-036 begins the next feature epic. Keep external motion files and local recordings out of Git.
 
 Read the delivery rules, engineering contract, the selected story and its predecessor reports. Use the ticket index below to locate the story. Do not copy this entire file into every agent handoff. For one story, extract from its `### SL-xxx` heading to the next heading.
 
@@ -217,7 +215,7 @@ P0 proves the core playback and graph portions of R1–R3 and R7 with recorded h
 
 ### SL-001 · Freeze existing behavior and build the fixture harness
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Attach a green hosted CPU and GPU run after fixing Blender provisioning. The prior run passed GPU only.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · The legacy baseline, fixture and native GPU tests passed locally. A green hosted CPU and GPU run is still required.
 
 **Requires** none. **Files** `test/legacy/`, `test/fixtures/`, `tool/fixtures/`, `.github/workflows/verify.yml`.
 
@@ -324,7 +322,7 @@ A MotionClip contains reusable animation data. Each playing node owns its own ti
 
 ### SL-006 · Define versioned, animation-only storage
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Replay decoding and library tests for same-rig substitutions, mismatched manifest fields and immutable decoded arrays.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · The manifest mismatch, same-rig substitution and decoded-array ownership regressions passed locally.
 
 **Requires** SL-003, SL-005. **Files** `lib/src/serialization/motion_*`, `doc/formats/`, `test/serialization/`.
 
@@ -334,7 +332,7 @@ Make a large library inspectable without decoding its motion data. Allow rebuild
 
 - [x] Specify a versioned UTF-8 manifest and little-endian binary clip payloads. Include magic, major/minor, rig fingerprint, channel descriptors, counts, offsets, lengths, codecs, units, source timebase, root policy, metadata references and deterministic content identifiers. Store mesh, material and texture data only in the character asset.
 - [x] Validate lengths, alignment, ranges, overflow, finite values, schema versions and fingerprint before constructing buffers. Define migration of known older revisions, safe handling of optional unknown fields and rejection of unsupported required fields.
-- [ ] Provide memory and byte-source decoders, lazy per-clip indexing, stable encode order and a human-readable inspection command. Keep platform paths and run timestamps out of deterministic payloads.
+- [x] Provide memory and byte-source decoders, lazy per-clip indexing, stable encode order and a human-readable inspection command. Keep platform paths and run timestamps out of deterministic payloads.
 
 **Accept**
 
@@ -347,7 +345,7 @@ Make a large library inspectable without decoding its motion data. Allow rebuild
 
 ### SL-007 · Load, share and evict motion assets on demand
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Verify actual tick publication and reset, read-only sharing and compressed-memory pressure. Await alone is insufficient.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · Tick publication, cancellation, compressed accounting, shared reads and the 5 versus 500 player pressure case passed locally.
 
 **Requires** SL-006. **Files** `lib/src/animation/motion_library*`, `lib/src/flutter_scene/asset_source*`, `test/library/`.
 
@@ -356,13 +354,13 @@ Separate a catalog of available motions from the small set contributing to a cha
 **Work**
 
 - [x] Support Flutter asset bundles, in-memory sources and a caller-provided async byte source. Add IDs, tags, aliases with collision checks, lookup without decoding, preload groups, cancellation, retry and reference-counted leases.
-- [ ] Implement configurable byte-budgeted LRU eviction. Pin active transitions, montages and selected poses until their last reader releases. Account for decoder scratch, resident payloads and in-flight requests separately. Return explicit pressure when pins exceed budget.
-- [ ] Coalesce identical requests. On late completion after graph change, reset or disposal, check generation and ownership. Publish completed loads only at a simulation boundary. Pending content holds the last valid state or an explicitly configured substitute, never a silent bind pose.
+- [x] Implement configurable byte-budgeted LRU eviction. Pin active transitions, montages and selected poses until their last reader releases. Account for decoder scratch, resident payloads and in-flight requests separately. Return explicit pressure when pins exceed budget.
+- [x] Coalesce identical requests. On late completion after graph change, reset or disposal, check generation and ownership. Publish completed loads only at a simulation boundary. Pending content holds the last valid state or an explicitly configured substitute, never a silent bind pose.
 
 **Accept**
 
 - [x] Ten simultaneous requests for one clip perform one read. Cancelling one caller does not cancel other leases. A failed read is recoverable. Disposal during a read leaves no callback into a dead instance.
-- [ ] With 500 entries, three loaded players and a forced small budget, no inactive track is sampled. Released data becomes evictable, active data survives and the budget recovers after release. Two instances share decoded bytes and have independent state.
+- [x] With 500 entries, three loaded players and a forced small budget, no inactive track is sampled. Released data becomes evictable, active data survives and the budget recovers after release. Two instances share decoded bytes and have independent state.
 
 **Evidence** — deterministic fake-source trace, memory counters and an eviction/retry timeline.
 
@@ -370,7 +368,7 @@ Separate a catalog of available motions from the small set contributing to a cha
 
 ### SL-008 · Bind poses to Flutter Scene and verify actual skinning
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Retain the seven measured landmarks. Record a reviewer verdict on normal and quarter-speed playback.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · Seven landmark states passed locally. Playback review remains open.
 
 **Requires** SL-004, SL-005, SL-007. **Files** `lib/src/flutter_scene/`, `integration_test/binding*`, `test/binding/`.
 
@@ -397,7 +395,7 @@ Bridge the graph to production renderer nodes. Support existing GLB animation us
 
 ### SL-009 · Ship a repeatable import CLI and source manifest
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Recheck the FBX CLI and atomic publication after the staging and runtime changes.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · The FBX CLI, failure reports, publish rollback and crash recovery cases passed locally.
 
 **Requires** SL-002, SL-006. **Files** `bin/import.dart`, `lib/src/import/`, `doc/import.md`, `test/import/cli*`.
 
@@ -407,7 +405,7 @@ Support the common workflow of one download with skin followed by a folder of an
 
 - [x] Implement the following command and equivalent versioned configuration file. Expose `--config`, `--profile`, `--blender`, `--dry-run`, `--strict`, `--report` and `--force`. Define precedence as explicit CLI flags, then config, then documented defaults. Resolve relative config paths from the config file.
 - [x] Discover nested supported files in stable order. Accept explicit includes, excludes, take names, clip IDs, trims, loop flags, source rig overrides, semantic tags and per-clip root/contact policies. Fail case-insensitive ID collisions. Preserve source files.
-- [ ] Define output `character.glb`, `skeleton.json`, `library.json`, `clips/<id>.motion` and `import-report.json`. Use a staging directory and publish atomically. Reject writes over inputs, path traversal and ambiguous destinations. Return nonzero on any failed required take.
+- [x] Define output `character.glb`, `skeleton.json`, `library.json`, `clips/<id>.motion` and `import-report.json`. Use a staging directory and publish atomically. Reject writes over inputs, path traversal and ambiguous destinations. Return nonzero on any failed required take.
 
 ```sh
 dart run scene_locomotion:import \
@@ -420,7 +418,7 @@ dart run scene_locomotion:import \
 **Accept**
 
 - [x] Run from a consuming package with spaces and non-ASCII characters in paths. Dry run lists every selected take and writes no assets. Strict mode promotes unresolved warnings to errors. Failed jobs leave previous good outputs intact.
-- [ ] An actionable report records each source, take, selected profile, clip ID, settings, tool versions, result and diagnostics. Missing optional tools do not block unrelated formats.
+- [x] An actionable report records each source, take, selected profile, clip ID, settings, tool versions, result and diagnostics. Missing optional tools do not block unrelated formats.
 
 **Evidence** — example config, command transcript, dry-run diff, error codes, failure recovery and report schema.
 
@@ -428,7 +426,7 @@ dart run scene_locomotion:import \
 
 ### SL-010 · Import FBX and Mixamo through headless Blender
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Run the pinned Linux two-version bridge suite and retain the independent Blender comparisons.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · Blender 4.2.2 and 5.3.0 passed locally. Linux execution is outstanding. The new synthetic centimetre test also checks height, forward displacement and bounce.
 
 **Requires** SL-009. **Files** `tool/blender/`, `lib/src/import/fbx*`, `test/import/fbx*`.
 
@@ -439,11 +437,11 @@ Replace the Y Bot-specific frame and rig assumptions with a reproducible bridge.
 - [x] Resolve the packaged bridge independently of current directory. Probe executable and supported version, record the tested version and fail unsupported configurations. Invoke Blender headless with factory startup, disabled auto-execution, explicit exit-on-script-error, isolated temporary files, cancellation and timeout. Pass arguments without a shell.
 - [x] Enumerate rigs, mesh associations and actions. Require selection for ambiguous armatures or takes. Respect FBX pre/post-rotations, bind and rest transforms, pivots, bone roll, FPS including fractional rates and first/last frame inclusivity. Evaluate the actual animated dependency graph.
 - [x] Export the character once with original weights, materials, bind data and nonanimated bones. Extract sampled transforms from animation-only sources with their reference skeletons. Support common Mixamo namespaces with and without prefixes, and explicit overrides for collisions.
-- [ ] Isolate Blender-specific code and test it separately. The runtime never shells out. Include a redistributable FBX test rig and two takes of different duration and frame rate.
+- [x] Isolate Blender-specific code and test it separately. The runtime never shells out. Include a redistributable FBX test rig and two takes of different duration and frame rate.
 
 **Accept**
 
-- [ ] One skinned FBX plus two unskinned FBXs produces one mesh-bearing character and all selected motions. An additional embedded action can be included or excluded. No reference to a 62-frame minimum, fixed FPS or hardcoded joint count is required.
+- [x] One skinned FBX plus two unskinned FBXs produces one mesh-bearing character and all selected motions. An additional embedded action can be included or excluded. No reference to a 62-frame minimum, fixed FPS or hardcoded joint count is required.
 - [x] Compare sampled world transforms against an independent Blender scene evaluation at endpoints, extrema and at least 20 interior times. Joint error ≤2 mm and rotation error ≤0.5° after coordinate conversion. A missing executable, invalid action, failed import or timeout reports the source and exits cleanly.
 
 **Evidence** — bridge invocation, version matrix, source/converted landmark table and zero-mesh animation inspection.
@@ -536,7 +534,7 @@ Make gait synchronization and foot locking independent of arbitrary first frames
 
 ### SL-015 · Compress keyframes with measured error limits
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Keep the numeric error table. Supply the actual real-time and quarter-speed comparison and replay codec 2 lease tests.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · Codec 2 lease and error checks passed. The native comparison measures 90 frame pairs. Playback review remains open.
 
 **Requires** SL-006, SL-013, SL-014. **Files** `lib/src/import/compress*`, `lib/src/animation/decode*`, `benchmarks/compression/`.
 
@@ -559,7 +557,7 @@ Reduce storage and decode work without sacrificing hands, feet, root trajectorie
 
 ### SL-016 · Validate batch import, caching and delivery
 
-> **[Review](docs/verification/epics-a-b-review.md)** · Repeat the stopped rig swap and failed prune cases, then attach GLB and FBX frame readbacks and playback review.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · Stopped rig replacement, failed prune rollback, the 500-entry batch and native GLB and FBX readbacks passed locally. Hosted and playback evidence remain open.
 
 **Requires** SL-007, SL-008, SL-009–015. **Files** `bin/import.dart`, `test/import/e2e/`, `doc/import.md`.
 
@@ -567,14 +565,14 @@ Prove the authoring pipeline works as a single supported product from a new chec
 
 **Work**
 
-- [ ] Cache by source contents, referenced files, rig, converter versions, settings and sidecar hashes. Invalidate affected dependencies only. Publish manifest last. Handle rename, removal, replacement, cancellation and recovery of interrupted staging without deleting unrelated files.
+- [x] Cache by source contents, referenced files, rig, converter versions, settings and sidecar hashes. Invalidate affected dependencies only. Publish manifest last. Handle rename, removal, replacement, cancellation and recovery of interrupted staging without deleting unrelated files.
 - [x] Provide sample configs for a skinned Mixamo base plus motion folder, multi-take GLB, external glTF and BVH. Include export instructions for skin versus animation-only files, original versus in-place travel, FPS, namespaces, overrides and troubleshooting.
-- [ ] Build an end-to-end fixture from one skinned model and individually named motions. Load it using the public library and renderer adapter. Add one clip without editing Dart source or re-exporting the mesh.
+- [x] Build an end-to-end fixture from one skinned model and individually named motions. Load it using the public library and renderer adapter. Add one clip without editing Dart source or re-exporting the mesh.
 
 **Accept**
 
-- [ ] Unchanged reimport does no conversion work. Changing a single clip regenerates only that clip and metadata that depends on it. A rest-rig change invalidates all dependent payloads. Interrupted import still leaves a usable prior library.
-- [ ] A cold run from the documented command, including an animation-only FBX, plays on the target rig. A 500-entry batch produces 500 distinct addressable IDs without copying the character. Verify standalone use outside the repository working directory.
+- [x] Unchanged reimport does no conversion work. Changing a single clip regenerates only that clip and metadata that depends on it. A rest-rig change invalidates all dependent payloads. Interrupted import still leaves a usable prior library.
+- [x] A cold run from the documented command, including an animation-only FBX, plays on the target rig. A 500-entry batch produces 500 distinct addressable IDs without copying the character. Verify standalone use outside the repository working directory.
 
 **Evidence** — cold/warm transcripts, directory byte inventory, manifest diff, rendered action selection and failure recovery log.
 
@@ -585,21 +583,23 @@ Prove the authoring pipeline works as a single supported product from a new chec
 
 ### SL-017 · Define typed inputs, triggers and serializable conditions
 
+> **[Review](docs/verification/SL-017.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-002. **Files** `lib/src/graph/parameters*`, `lib/src/graph/conditions*`, `test/graph/parameters*`.
 
 Give gameplay code a predictable way to control state without making the graph poll the game or depend on a particular controller.
 
 **Work**
 
-- [ ] Define float, integer, boolean, enum, vector, transform/target and one-shot trigger parameter descriptors. Require unique keys, typed defaults, explicit bounds and an authored clamp-or-error policy. Resolve to typed handles once. Offer name-based setters outside the hot path.
-- [ ] Add buffered writes and a read-only step snapshot. Conditions support comparisons, all/any/not groups, enum equality, time in state, normalized time, remaining seconds, marker crossing, grounded and velocity values through declared inputs. Expose rising/falling edges and hysteresis.
-- [ ] A trigger is consumed only by the selected transition or action, never by evaluating a guard. Default expiry is the end of one eligible simulation step. Support explicitly buffered triggers with a finite lifetime. Define behavior on pause, reset and failed asset readiness.
-- [ ] Provide a named pure predicate registry for Dart extensions. A raw closure may be used in a Dart-only graph. Export must reject unregistered closures with the node path. No code execution from serialized input.
+- [x] Define float, integer, boolean, enum, vector, transform/target and one-shot trigger parameter descriptors. Require unique keys, typed defaults, explicit bounds and an authored clamp-or-error policy. Resolve to typed handles once. Offer name-based setters outside the hot path.
+- [x] Add buffered writes and a read-only step snapshot. Conditions support comparisons, all/any/not groups, enum equality, time in state, normalized time, remaining seconds, marker crossing, grounded and velocity values through declared inputs. Expose rising/falling edges and hysteresis.
+- [x] A trigger is consumed only by the selected transition or action, never by evaluating a guard. Default expiry is the end of one eligible simulation step. Support explicitly buffered triggers with a finite lifetime. Define behavior on pause, reset and failed asset readiness.
+- [x] Provide a named pure predicate registry for Dart extensions. A raw closure may be used in a Dart-only graph. Export must reject unregistered closures with the node path. No code execution from serialized input.
 
 **Accept**
 
-- [ ] Invalid writes, missing keys, NaN, wrong enum and conflicting declarations fail with path and expected type. Two readers see the same frozen values even if user code submits a change during event dispatch.
-- [ ] A losing transition cannot steal a jump trigger. A held key fires once. A buffered request expires exactly once. Equivalent Dart and data-defined conditions select the same state.
+- [x] Invalid writes, missing keys, NaN, wrong enum and conflicting declarations fail with path and expected type. Two readers see the same frozen values even if user code submits a change during event dispatch.
+- [x] A losing transition cannot steal a jump trigger. A held key fires once. A buffered request expires exactly once. Equivalent Dart and data-defined conditions select the same state.
 
 **Evidence** — parameter schema, trigger timeline and validation snapshots.
 
@@ -607,21 +607,23 @@ Give gameplay code a predictable way to control state without making the graph p
 
 ### SL-018 · Compile directed pose graphs and extension nodes
 
+> **[Review](docs/verification/SL-018.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-004, SL-007, SL-017. **Files** `lib/src/graph/compiler*`, `lib/src/graph/nodes/`, `test/graph/compiler*`.
 
 Compile reusable immutable plans. Permit graphs for creatures, props and action-only programs without requiring an idle state or any locomotion-specific parameter.
 
 **Work**
 
-- [ ] Define node ID, typed input and output ports, required resources, per-instance state layout, dependencies, update/evaluate phases and reset/dispose hooks. Support nested subgraphs, explicitly shared cached poses and parallel uses of a source clip with distinct clocks.
-- [ ] Validate unique IDs, root output, port types, missing references, rig compatibility and ownership. Detect pose-data cycles with the complete path. State transition cycles are legal and separate from pose dependencies.
-- [ ] Compile topology, parameter and joint indices, slot IDs, activity scheduling, lifetimes and reusable buffer assignments. A shared node advances at most once per step. Inactive branches receive no pose samples. Define freeze, reset-on-entry and advance-time-only policies explicitly.
-- [ ] Allow user-defined node factories registered by versioned type ID with validation, schema, resource budget and runtime factory. Forbid a custom evaluator from mutating a bound scene or its input pose.
+- [x] Define node ID, typed input and output ports, required resources, per-instance state layout, dependencies, update/evaluate phases and reset/dispose hooks. Support nested subgraphs, explicitly shared cached poses and parallel uses of a source clip with distinct clocks.
+- [x] Validate unique IDs, root output, port types, missing references, rig compatibility and ownership. Detect pose-data cycles with the complete path. State transition cycles are legal and separate from pose dependencies.
+- [x] Compile topology, parameter and joint indices, slot IDs, activity scheduling, lifetimes and reusable buffer assignments. A shared node advances at most once per step. Inactive branches receive no pose samples. Define freeze, reset-on-entry and advance-time-only policies explicitly.
+- [x] Allow user-defined node factories registered by versioned type ID with validation, schema, resource budget and runtime factory. Forbid a custom evaluator from mutating a bound scene or its input pose.
 
 **Accept**
 
-- [ ] A diamond graph evaluates its shared input once. Two independent Clip nodes referencing the same take produce distinct times. Reuse an inactive output buffer without corrupting either live branch.
-- [ ] Compile a user-defined procedural tail node and a graph with no humanoid or gait nodes. Reject recursive subgraphs, invalid ports and unknown extension versions before playback. Execution counters prove no tree walk or string resolution is required per bone.
+- [x] A diamond graph evaluates its shared input once. Two independent Clip nodes referencing the same take produce distinct times. Reuse an inactive output buffer without corrupting either live branch.
+- [x] Compile a user-defined procedural tail node and a graph with no humanoid or gait nodes. Reject recursive subgraphs, invalid ports and unknown extension versions before playback. Execution counters prove no tree walk or string resolution is required per bone.
 
 **Evidence** — annotated compiled plan, scratch lifetimes, activity trace and invalid graph tests.
 
@@ -629,20 +631,22 @@ Compile reusable immutable plans. Permit graphs for creatures, props and action-
 
 ### SL-019 · Implement deterministic instances and frame scheduling
 
+> **[Review](docs/verification/SL-019.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-008, SL-018. **Files** `lib/src/graph/instance*`, `test/graph/scheduler*`.
 
 Separate simulation from rendering. A host should be able to advance physics several times and present a single frame.
 
 **Work**
 
-- [ ] Implement `AnimationInstance` with explicit `step`, `apply`, `reset`, `seek`, `pause`, `resume`, `dispose` and a documented simple `update` convenience wrapper. Define fixed-step accumulation and interpolation alpha. The wrapper must use the same path.
-- [ ] Expose phased motion proposal and resolution for a host collision callback. Reject double resolution and overlapping steps. Reuse previous/current poses and persist the last successful output across asynchronous loads. Queue callbacks after pose resolution.
-- [ ] On reset or teleport clear contacts, cached root deltas, event cursors, velocity history, pending transitions, warp targets and searches. Make detach and character replacement safe. Define a finite catch-up budget with observable backlog and explicit discontinuity handling.
+- [x] Implement `AnimationInstance` with explicit `step`, `apply`, `reset`, `seek`, `pause`, `resume`, `dispose` and a documented simple `update` convenience wrapper. Define fixed-step accumulation and interpolation alpha. The wrapper must use the same path.
+- [x] Expose phased motion proposal and resolution for a host collision callback. Reject double resolution and overlapping steps. Reuse previous/current poses and persist the last successful output across asynchronous loads. Queue callbacks after pose resolution.
+- [x] On reset or teleport clear contacts, cached root deltas, event cursors, velocity history, pending transitions, warp targets and searches. Make detach and character replacement safe. Define a finite catch-up budget with observable backlog and explicit discontinuity handling.
 
 **Accept**
 
-- [ ] Replay the same stamped inputs at 30, 60, 120 and irregular render rates for 60 simulated seconds, including a 250 ms hitch, frame omission and repeated presentation. State/marker logs agree exactly at matching simulation ticks, transforms remain within budget, and no movement occurs twice.
-- [ ] A zero presentation delta does not advance simulation. Invalid simulation deltas fail. Pause, seek, resume, dispose during load and immediate respawn produce no phantom motion, events or contacts.
+- [x] Replay the same stamped inputs at 30, 60, 120 and irregular render rates for 60 simulated seconds, including a 250 ms hitch, frame omission and repeated presentation. State/marker logs agree exactly at matching simulation ticks, transforms remain within budget, and no movement occurs twice.
+- [x] A zero presentation delta does not advance simulation. Invalid simulation deltas fail. Pause, seek, resume, dispose during load and immediate respawn produce no phantom motion, events or contacts.
 
 **Evidence** — cross-schedule log comparison and a one-step lifecycle sequence diagram.
 
@@ -650,20 +654,22 @@ Separate simulation from rendering. A host should be able to advance physics sev
 
 ### SL-020 · Round-trip graphs, extensions and live instance snapshots
 
+> **[Review](docs/verification/SL-020.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-017–019. **Files** `lib/src/serialization/graph*`, `lib/src/serialization/snapshot*`, `doc/formats/graph.md`.
 
 A game must be able to ship editable versioned graph data or author equivalent Dart nodes. Saving a game must not serialize renderer objects.
 
 **Work**
 
-- [ ] Specify versioned JSON for graph ID, parameters, nodes, typed edges, state hierarchies, transitions, blend samples, markers, masks, slots, actions, root policy, procedural settings and extension IDs. Each later story must extend the schema, round-trip fixture and migration tests for its new features.
-- [ ] Separate immutable graph definition from an instance checkpoint. Checkpoint stable IDs, graph/rig/library fingerprints, step number, parameters, queued triggers, playback times, transitions, sync leaders, history required by smoothing and the event watermark. Include runtime state introduced later.
-- [ ] Validate before allocation and before swapping a live graph. Restore atomically after resources are available. Support compatible edits by stable IDs and an explicit full reset for incompatible edits. Reject unsupported versions and unknown required fields. Register migrations as pure transformations.
+- [x] Specify versioned JSON for graph ID, parameters, nodes, typed edges, state hierarchies, transitions, blend samples, markers, masks, slots, actions, root policy, procedural settings and extension IDs. Each later story must extend the schema, round-trip fixture and migration tests for its new features.
+- [x] Separate immutable graph definition from an instance checkpoint. Checkpoint stable IDs, graph/rig/library fingerprints, step number, parameters, queued triggers, playback times, transitions, sync leaders, history required by smoothing and the event watermark. Include runtime state introduced later.
+- [x] Validate before allocation and before swapping a live graph. Restore atomically after resources are available. Support compatible edits by stable IDs and an explicit full reset for incompatible edits. Reject unsupported versions and unknown required fields. Register migrations as pure transformations.
 
 **Accept**
 
-- [ ] Dart → JSON → compiled instance produces the same sampled poses, events and active node IDs as the original. Canonical serialization is stable. Changing only declaration order cannot change priority unless explicitly defined as a tie-break.
-- [ ] Restore halfway through a transition and compare the next 240 steps with uninterrupted playback. Invalid restore leaves the previous instance usable. Live replacement of a malformed graph reports field-level errors and preserves the last good graph.
+- [x] Dart → JSON → compiled instance produces the same sampled poses, events and active node IDs as the original. Canonical serialization is stable. Changing only declaration order cannot change priority unless explicitly defined as a tie-break.
+- [x] Restore halfway through a transition and compare the next 240 steps with uninterrupted playback. Invalid restore leaves the previous instance usable. Live replacement of a malformed graph reports field-level errors and preserves the last good graph.
 
 **Evidence** — schema, canonical fixtures, migration failure examples and replay comparison.
 
@@ -671,20 +677,22 @@ A game must be able to ship editable versioned graph data or author equivalent D
 
 ### SL-021 · Implement clip players and general blend primitives
 
+> **[Review](docs/verification/SL-021.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-005, SL-018–020. **Files** `lib/src/graph/nodes/clip*`, `lib/src/graph/nodes/blend*`, `test/graph/blends*`.
 
 Provide the vocabulary needed for simple action playback and for complex nested graphs.
 
 **Work**
 
-- [ ] Implement looping, one-shot, held-last, timed range, seekable, reversed and rate-controlled Clip nodes. Expose normalized time, loop count, completion, sync markers and curves. Support parameter-driven rate and explicit starting phase.
-- [ ] Implement weighted multi-input Blend, BlendByBool and BlendByEnum with per-branch fade durations, custom easing, fallback branch and inactive clock policy. Normalize contributions per authored channel. Specify reference contribution for missing tracks and a deterministic zero-weight rule.
-- [ ] Interpolate positions and scales consistently. For weighted quaternion blends, align hemispheres to a stable reference and normalize. Skip exact-zero branches before sampling. Separate time advancement from selecting event authority.
+- [x] Implement looping, one-shot, held-last, timed range, seekable, reversed and rate-controlled Clip nodes. Expose normalized time, loop count, completion, sync markers and curves. Support parameter-driven rate and explicit starting phase.
+- [x] Implement weighted multi-input Blend, BlendByBool and BlendByEnum with per-branch fade durations, custom easing, fallback branch and inactive clock policy. Normalize contributions per authored channel. Specify reference contribution for missing tracks and a deterministic zero-weight rule.
+- [x] Interpolate positions and scales consistently. For weighted quaternion blends, align hemispheres to a stable reference and normalize. Skip exact-zero branches before sampling. Separate time advancement from selecting event authority.
 
 **Accept**
 
-- [ ] Validate 0%, 25%, 50%, 100%, unequal weight sums, sparse tracks, all-zero weights and q versus −q against independent results. A disjoint upper-body track cannot attenuate an unrelated lower-body track.
-- [ ] Toggle twice during a blend and switch enum values repeatedly. Observed transforms remain continuous and a one-shot completion is emitted once. A late load cannot replace a newer selection.
+- [x] Validate 0%, 25%, 50%, 100%, unequal weight sums, sparse tracks, all-zero weights and q versus −q against independent results. A disjoint upper-body track cannot attenuate an unrelated lower-body track.
+- [x] Toggle twice during a blend and switch enum values repeatedly. Observed transforms remain continuous and a one-shot completion is emitted once. A late load cannot replace a newer selection.
 
 **Evidence** — numeric blend table, branch weights and independent cursor trace.
 
@@ -692,20 +700,22 @@ Provide the vocabulary needed for simple action playback and for complex nested 
 
 ### SL-022 · Implement state machines and precise transition timing
 
+> **[Review](docs/verification/SL-022.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-017, SL-019–021. **Files** `lib/src/state_machine/`, `test/state_machine/basic*`.
 
 States output arbitrary subgraphs. Transition rules are authored data, never a hardcoded switch over gameplay names.
 
 **Work**
 
-- [ ] Implement entry state, named states, terminal states, explicit transitions, entry/update/exit notifications and restart versus resume on re-entry. Resolve a higher numeric priority first and stable transition ID second. Evaluate guards against one snapshot.
-- [ ] Support unconditional edges, condition groups, trigger gates, minimum residence, exit-time crossing, remaining-time gates, destination offsets, normalized phase preservation, fade duration, curves and zero-time cuts. Handle exact endpoints and gates crossed inside a large step. Advance remaining time in the destination.
-- [ ] During a crossfade, keep required source and destination clocks live. Define ownership of root delta and events. Reject zero-time cycles or stop with an explicit bounded-transition error and a trace of visited states.
+- [x] Implement entry state, named states, terminal states, explicit transitions, entry/update/exit notifications and restart versus resume on re-entry. Resolve a higher numeric priority first and stable transition ID second. Evaluate guards against one snapshot.
+- [x] Support unconditional edges, condition groups, trigger gates, minimum residence, exit-time crossing, remaining-time gates, destination offsets, normalized phase preservation, fade duration, curves and zero-time cuts. Handle exact endpoints and gates crossed inside a large step. Advance remaining time in the destination.
+- [x] During a crossfade, keep required source and destination clocks live. Define ownership of root delta and events. Reject zero-time cycles or stop with an explicit bounded-transition error and a trace of visited states.
 
 **Accept**
 
-- [ ] A data-only graph implements grounded → jump → fall → land → grounded, including stepping off a ledge, held jump, early ground contact and an interrupted landing. A second non-character graph implements closed → opening → open → closing with the same evaluator.
-- [ ] Repeat at different tick partitions. Entry/exit events fire once, crossing an exit gate cannot miss it, equal-priority ties are deterministic and continuous transitions preserve the outgoing pose at their start.
+- [x] A data-only graph implements grounded → jump → fall → land → grounded, including stepping off a ledge, held jump, early ground contact and an interrupted landing. A second non-character graph implements closed → opening → open → closing with the same evaluator.
+- [x] Repeat at different tick partitions. Entry/exit events fire once, crossing an exit gate cannot miss it, equal-priority ties are deterministic and continuous transitions preserve the outgoing pose at their start.
 
 **Evidence** — state tables, guard decisions and timed output traces for both graphs.
 
@@ -713,20 +723,22 @@ States output arbitrary subgraphs. Transition rules are authored data, never a h
 
 ### SL-023 · Support nesting, global transitions and interruptions
 
+> **[Review](docs/verification/SL-023.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-022. **Files** `lib/src/state_machine/hierarchy*`, `test/state_machine/interrupt*`.
 
 Handle a fast change of intent without resetting the actor to an unrelated animation frame.
 
 **Work**
 
-- [ ] Allow compound states with local submachines, explicit entry/exit routes, shallow/deep history, subgraph reuse and local or ancestor-scoped any-state transitions. Define inner-to-outer resolution with explicit priority overrides.
-- [ ] Specify interruption policies for locked, source, destination and either side of a transition. A higher-priority forced transition may interrupt a normal one. Support self-transition opt-in, cooldowns and queued requests with expiry. Reject accidental recursive self-entry.
-- [ ] Capture the actual composed outgoing pose and velocity at interruption, retain only necessary history and release abandoned clip leases and events. Define exit order from leaf to common ancestor and entry order down to the new leaf.
+- [x] Allow compound states with local submachines, explicit entry/exit routes, shallow/deep history, subgraph reuse and local or ancestor-scoped any-state transitions. Define inner-to-outer resolution with explicit priority overrides.
+- [x] Specify interruption policies for locked, source, destination and either side of a transition. A higher-priority forced transition may interrupt a normal one. Support self-transition opt-in, cooldowns and queued requests with expiry. Reject accidental recursive self-entry.
+- [x] Capture the actual composed outgoing pose and velocity at interruption, retain only necessary history and release abandoned clip leases and events. Define exit order from leaf to common ancestor and entry order down to the new leaf.
 
 **Accept**
 
-- [ ] Interrupt walk → run at 35% with stop, then hit reaction, then recovery. No visible bind frame, ghost marker, duplicate callback or leaked source. First sample after a continuous interruption equals the held pose within math tolerance.
-- [ ] Parent-level fall interrupts nested crouch/aim, then returns according to authored history. Repeated interruption stress keeps live source and buffer counts bounded. Conflicting eligible conditions report the winning rule.
+- [x] Interrupt walk → run at 35% with stop, then hit reaction, then recovery. No visible bind frame, ghost marker, duplicate callback or leaked source. First sample after a continuous interruption equals the held pose within math tolerance.
+- [x] Parent-level fall interrupts nested crouch/aim, then returns according to authored history. Repeated interruption stress keeps live source and buffer counts bounded. Conflicting eligible conditions report the winning rule.
 
 **Evidence** — hierarchy trace, interruption frames and lease high-water marks.
 
@@ -734,20 +746,22 @@ Handle a fast change of intent without resetting the actor to an unrelated anima
 
 ### SL-024 · Preserve velocity with inertial transitions
 
+> **[Review](docs/verification/SL-024.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-004, SL-019, SL-023. **Files** `lib/src/graph/inertial*`, `test/graph/inertial*`.
 
 Support a transition style that can stop sampling the outgoing clip while preserving motion continuity.
 
 **Work**
 
-- [ ] Use consecutive fixed-step poses and valid timestamps to estimate translation, angular and scale velocity. Compute outgoing-minus-incoming offsets and velocity deltas in consistent local frames. Use shortest quaternion log/exp coordinates for rotation.
-- [ ] Implement a finite-duration decay meeting start offset and velocity and ending with zero offset and zero velocity. Support per-bone masks, durations and a bounded overshoot policy. Handle negligible rotation, near π, zero duration and unavailable history.
-- [ ] Rebase from current inertial output during re-interruption. Reset history at teleports or explicit cuts. Do not double-integrate extracted root displacement or prolong old event production.
+- [x] Use consecutive fixed-step poses and valid timestamps to estimate translation, angular and scale velocity. Compute outgoing-minus-incoming offsets and velocity deltas in consistent local frames. Use shortest quaternion log/exp coordinates for rotation.
+- [x] Implement a finite-duration decay meeting start offset and velocity and ending with zero offset and zero velocity. Support per-bone masks, durations and a bounded overshoot policy. Handle negligible rotation, near π, zero duration and unavailable history.
+- [x] Rebase from current inertial output during re-interruption. Reset history at teleports or explicit cuts. Do not double-integrate extracted root displacement or prolong old event production.
 
 **Accept**
 
-- [ ] For an unconstrained analytic fixture the initial pose is continuous, initial velocity agrees within 1% or 0.01 m/s and 0.02 rad/s at near-zero speeds, and the final pose/velocity match the destination. Compare measured derivatives with the analytic curve.
-- [ ] Demonstrate fast run → stop, turn reversal, interrupted action and history reset. After capture, former source sample count is zero unless separately active. No NaN or full-turn spin.
+- [x] For an unconstrained analytic fixture the initial pose is continuous, initial velocity agrees within 1% or 0.01 m/s and 0.02 rad/s at near-zero speeds, and the final pose/velocity match the destination. Compare measured derivatives with the analytic curve.
+- [x] Demonstrate fast run → stop, turn reversal, interrupted action and history reset. After capture, former source sample count is zero unless separately active. No NaN or full-turn spin.
 
 **Evidence** — per-joint displacement/velocity graphs and side-by-side linear versus inertial playback.
 
@@ -755,20 +769,22 @@ Support a transition style that can stop sampling the outgoing clip while preser
 
 ### SL-025 · Implement 1D blend spaces
 
+> **[Review](docs/verification/SL-025.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-021. **Files** `lib/src/blend_spaces/one_dimensional*`, `test/blend_spaces/one_dimensional*`.
 
 Define arbitrary parameter positions, including uneven spacing, different playback scales and optional filtered input.
 
 **Work**
 
-- [ ] Validate finite unique positions and nonempty sets. Pre-sort once. Resolve adjacent samples, exact hits, one-sample constants and explicit clamp or wrap policy. Support input smoothing with a time constant and reset behavior.
-- [ ] Provide per-sample playback scale, optional authored axis-to-speed mapping, group membership and weighted stride metadata. Retain the same node contract for speed, aiming pitch, fatigue or other inputs.
-- [ ] Expose raw and filtered values, active indices, normalized weights and sample times to the debugger.
+- [x] Validate finite unique positions and nonempty sets. Pre-sort once. Resolve adjacent samples, exact hits, one-sample constants and explicit clamp or wrap policy. Support input smoothing with a time constant and reset behavior.
+- [x] Provide per-sample playback scale, optional authored axis-to-speed mapping, group membership and weighted stride metadata. Retain the same node contract for speed, aiming pitch, fatigue or other inputs.
+- [x] Expose raw and filtered values, active indices, normalized weights and sample times to the debugger.
 
 **Accept**
 
-- [ ] For positions 0, 1.5, 3, 5 and 8, input 2.25 contributes exactly half from 1.5 and 3. Boundary and out-of-range behavior match policy. No other clips are sampled. A descending input sweep has no discontinuities.
-- [ ] Changing speed at runtime does not recreate players. Filtered results agree at matched simulation times. Unknown axes, repeated coordinates and invalid rates fail compilation.
+- [x] For positions 0, 1.5, 3, 5 and 8, input 2.25 contributes exactly half from 1.5 and 3. Boundary and out-of-range behavior match policy. No other clips are sampled. A descending input sweep has no discontinuities.
+- [x] Changing speed at runtime does not recreate players. Filtered results agree at matched simulation times. Unknown axes, repeated coordinates and invalid rates fail compilation.
 
 **Evidence** — parameter sweep CSV and active-sample counts.
 
@@ -776,20 +792,22 @@ Define arbitrary parameter positions, including uneven spacing, different playba
 
 ### SL-026 · Implement triangulated 2D and directional blend spaces
 
+> **[Review](docs/verification/SL-026.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-021, SL-025. **Files** `lib/src/blend_spaces/two_dimensional*`, `test/blend_spaces/two_dimensional*`.
 
 Allow the designer to place samples freely. A regular grid or nearest-neighbor switch is insufficient.
 
 **Work**
 
-- [ ] Precompute Delaunay triangulation for distinct samples with stable tie-breaking for cocircular sets. Cache adjacency and the last triangle. Evaluate barycentric weights, handle exact vertices and shared edges and project outside points to the nearest convex-hull segment.
-- [ ] Define one-point, two-point and collinear behavior by projection onto the valid subspace. Reject duplicates and nonfinite inputs. Handle nearly degenerate triangles with scale-aware tolerances. Never divide by an unvalidated area.
-- [ ] Support local lateral/forward velocity axes and speed/heading axes. Wrap periodic headings with seam-adjacent samples referring to the original players. Merge weights for duplicate periodic representations. Filter angles over the shortest arc and retain stable idle at zero velocity.
+- [x] Precompute Delaunay triangulation for distinct samples with stable tie-breaking for cocircular sets. Cache adjacency and the last triangle. Evaluate barycentric weights, handle exact vertices and shared edges and project outside points to the nearest convex-hull segment.
+- [x] Define one-point, two-point and collinear behavior by projection onto the valid subspace. Reject duplicates and nonfinite inputs. Handle nearly degenerate triangles with scale-aware tolerances. Never divide by an unvalidated area.
+- [x] Support local lateral/forward velocity axes and speed/heading axes. Wrap periodic headings with seam-adjacent samples referring to the original players. Merge weights for duplicate periodic representations. Filter angles over the shortest arc and retain stable idle at zero velocity.
 
 **Accept**
 
-- [ ] Verify vertex, midpoint, centroid, irregular grid, outside hull, collinear and tie cases against independent geometric references. Nonnegative weights sum to one. At most three contributors per ordinary query. Triangle crossings are continuous.
-- [ ] Complete a 360° sweep with eight walking directions, idle and several running speeds while facing stays fixed. Compare +179.9° and −179.9° near the seam. No duplicate samples, reversed lateral motion or snap. A newly added ninth non-grid sample participates without runtime edits.
+- [x] Verify vertex, midpoint, centroid, irregular grid, outside hull, collinear and tie cases against independent geometric references. Nonnegative weights sum to one. At most three contributors per ordinary query. Triangle crossings are continuous.
+- [x] Complete a 360° sweep with eight walking directions, idle and several running speeds while facing stays fixed. Compare +179.9° and −179.9° near the seam. No duplicate samples, reversed lateral motion or snap. A newly added ninth non-grid sample participates without runtime edits.
 
 **Evidence** — triangulation dump, weights along two crossing paths and rendered directional sweep.
 
@@ -797,20 +815,22 @@ Allow the designer to place samples freely. A regular grid or nearest-neighbor s
 
 ### SL-027 · Synchronize phases, markers and planted feet
 
+> **[Review](docs/verification/SL-027.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-014, SL-021, SL-025, SL-026. **Files** `lib/src/animation/sync*`, `test/animation/sync*`.
 
 Blend clips with different lengths, capture offsets, playback rates and stance ratios without changing the leading foot.
 
 **Work**
 
-- [ ] Define SyncGroup with leader/follower eligibility, preferred leader priority, stable tie-breaks and hysteresis. Map the leader's ordered marker interval and local fraction into each follower's corresponding interval, including across wrap and left/right asymmetry.
-- [ ] Support distance-driven gait using actual displacement divided by effective stride, and time-driven groups using weighted duration. Preserve phase on leadership changes. Respect rate multipliers without accumulating drift. Define reverse mapping and independent upper-body groups.
-- [ ] Produce per-effector contact strengths and support flags. Supply an explicit normalized-time fallback for incomplete markers with a diagnostic. Incompatible marker orders must never silently swap feet. Only one authority emits a shared contact per crossing.
+- [x] Define SyncGroup with leader/follower eligibility, preferred leader priority, stable tie-breaks and hysteresis. Map the leader's ordered marker interval and local fraction into each follower's corresponding interval, including across wrap and left/right asymmetry.
+- [x] Support distance-driven gait using actual displacement divided by effective stride, and time-driven groups using weighted duration. Preserve phase on leadership changes. Respect rate multipliers without accumulating drift. Define reverse mapping and independent upper-body groups.
+- [x] Produce per-effector contact strengths and support flags. Supply an explicit normalized-time fallback for incomplete markers with a diagnostic. Incompatible marker orders must never silently swap feet. Only one authority emits a shared contact per crossing.
 
 **Accept**
 
-- [ ] Blend a 1.77 m walk with a 2.79 m run beginning on opposite source frames. Markers align within one fixed step after rephasing. Ten speed ramps and leadership flips never repeat or skip a physical step. Verify genuine double-support and zero-support phases.
-- [ ] A perfectly blocked walk advances no distance-driven cycle. At low speed, adjust effective stride continuously within authored bounds. A time-driven breathing group still advances. Reset into mid-cycle emits no synthetic touchdown.
+- [x] Blend a 1.77 m walk with a 2.79 m run beginning on opposite source frames. Markers align within one fixed step after rephasing. Ten speed ramps and leadership flips never repeat or skip a physical step. Verify genuine double-support and zero-support phases.
+- [x] A perfectly blocked walk advances no distance-driven cycle. At low speed, adjust effective stride continuously within authored bounds. A time-driven breathing group still advances. Reset into mid-cycle emits no synthetic touchdown.
 
 **Evidence** — unwrapped phases, leader history, contact strengths and emitted marker IDs over at least 100 gait cycles.
 
@@ -818,20 +838,22 @@ Blend clips with different lengths, capture offsets, playback rates and stance r
 
 ### SL-028 · Deliver a configurable locomotion graph and retain the legacy mixer
 
+> **[Review](docs/verification/SL-028.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-022–027. **Files** `lib/src/controllers/locomotion_graph*`, `lib/src/legacy/`, `example/assets/graphs/`, `test/legacy/`.
 
 Use public nodes to build a complete example. A prebuilt recipe must not restrict other graphs.
 
 **Work**
 
-- [ ] Supply configurable idle, walk, jog, run, sprint, crouch, eight-way strafing, start, stop, acceleration, deceleration, left/right turns in place, moving pivots, 180° reversal, jump anticipation, takeoff, rise, apex, fall and light/heavy landing. Use actual motion clips for starts/stops, pivots, turns and jumps. Include transitions into movement during recovery.
-- [ ] Expose velocity-facing and independent aim-facing modes. Compute heading-relative inputs from actual movement, grounded, vertical speed, turn rate, acceleration and requested stance. Author separate stationary and moving jump choices. Preserve turn direction on the ±π boundary. Do not use a time-only landing detector.
-- [ ] Keep existing Gait and LocomotionMixer behavior available and separately tested. Preserve validation, `phase`, `planted`, `advance`, `apply`, `reset`, default speeds and current argument semantics. Do not require old clients to reimport assets. Document migration and distinguish legacy limitations from graph capabilities.
+- [x] Supply configurable idle, walk, jog, run, sprint, crouch, eight-way strafing, start, stop, acceleration, deceleration, left/right turns in place, moving pivots, 180° reversal, jump anticipation, takeoff, rise, apex, fall and light/heavy landing. Use actual motion clips for starts/stops, pivots, turns and jumps. Include transitions into movement during recovery.
+- [x] Expose velocity-facing and independent aim-facing modes. Compute heading-relative inputs from actual movement, grounded, vertical speed, turn rate, acceleration and requested stance. Author separate stationary and moving jump choices. Preserve turn direction on the ±π boundary. Do not use a time-only landing detector.
+- [x] Keep existing Gait and LocomotionMixer behavior available and separately tested. Preserve validation, `phase`, `planted`, `advance`, `apply`, `reset`, default speeds and current argument semantics. Do not require old clients to reimport assets. Document migration and distinguish legacy limitations from graph capabilities.
 
 **Accept**
 
-- [ ] An unchanged copy of the documented legacy consumer compiles and matches SL-001. The new example uses only public graph APIs. A designer adds swimming and a sixth speed sample using data and assets alone.
-- [ ] Show start from rest on either foot, slow analog motion, stop at a wall, crouched strafe, turn in place, diagonal sprint, sprint jump, ledge drop, landing into a turn and rapid reversal. A full input trace reproduces without scene or weather dependencies.
+- [x] An unchanged copy of the documented legacy consumer compiles and matches SL-001. The new example uses only public graph APIs. A designer adds swimming and a sixth speed sample using data and assets alone.
+- [x] Show start from rest on either foot, slow analog motion, stop at a wall, crouched strafe, turn in place, diagonal sprint, sprint jump, ledge drop, landing into a turn and rapid reversal. A full input trace reproduces without scene or weather dependencies.
 
 **Evidence** — runnable Dart and JSON examples, clip provenance, legacy comparison and scripted sequence video.
 
@@ -839,14 +861,16 @@ Use public nodes to build a complete example. A prebuilt recipe must not restric
 
 ### SL-029 · Gate P0 with a clean consumer and adversarial library
 
+> **[Blocked](docs/verification/SL-029.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-001–028. **Files** `test/consumer/`, `integration_test/graph*`, `docs/verification/P0.md`.
 
 Prove import → library → graph → model works with independent source assets, unknown graph layouts and repeatable timing.
 
 **Work**
 
-- [ ] Build a new consuming Flutter app from a temporary directory. Resolve from the package under test, import a base and separate takes, load a serialized graph and run signed movement, jump and arbitrary prop sequences. Add a second graph without touching engine source.
-- [ ] Run minimum and resolved dependency tests, clean offline asset playback, desktop rendering and a web build. Record unsupported environments explicitly. Compare active counts on 5 and 500 registered clips with the same three active.
+- [x] Build a new consuming Flutter app from a temporary directory. Resolve from the package under test, import a base and separate takes, load a serialized graph and run signed movement, jump and arbitrary prop sequences. Add a second graph without touching engine source.
+- [x] Run minimum and resolved dependency tests, clean offline asset playback, desktop rendering and a web build. Record unsupported environments explicitly. Compare active counts on 5 and 500 registered clips with the same three active.
 
 **Accept**
 
@@ -862,21 +886,23 @@ Prove import → library → graph → model works with independent source asset
 
 ### SL-030 · Dispatch motion events and timed windows exactly once
 
+> **[Review](docs/verification/SL-030.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-029. **Files** `lib/src/events/`, `test/events/`.
 
 Let gameplay react to clip, graph, sync and montage events without depending on frame rate, a particular renderer or animation name.
 
 **Work**
 
-- [ ] Define immutable MotionEvent records with instance ID, graph node, clip/action ID, marker ID, phase, direction, unwrapped cycle, simulation stamp, typed payload, optional semantic bone and optional world transform. Support absolute-second and normalized authoring, point events, begin/update/end windows and cancellation reasons.
-- [ ] Enumerate all crossings including skipped intervals, phase remaps, reverse and repeated loops. Sort by crossing time, explicit priority and stable ID. Deduplicate only events explicitly sharing authority. Independent simultaneous left/right contacts must survive.
-- [ ] Add contribution thresholds, sync-leader authority, montage and interruption policies. Propagate authority through masks on the relevant bone. Resolve requested transforms from the final post-IK pose at the event's simulation step. Define quiet seeks by default and an explicit crossed-event replay mode.
-- [ ] Queue delivery until the step is complete. Listener writes affect the next step. Manage subscriptions, cancellation, pause, replay watermarks and dispose. No lingering window after cancellation, state exit or graph replacement.
+- [x] Define immutable MotionEvent records with instance ID, graph node, clip/action ID, marker ID, phase, direction, unwrapped cycle, simulation stamp, typed payload, optional semantic bone and optional world transform. Support absolute-second and normalized authoring, point events, begin/update/end windows and cancellation reasons.
+- [x] Enumerate all crossings including skipped intervals, phase remaps, reverse and repeated loops. Sort by crossing time, explicit priority and stable ID. Deduplicate only events explicitly sharing authority. Independent simultaneous left/right contacts must survive.
+- [x] Add contribution thresholds, sync-leader authority, montage and interruption policies. Propagate authority through masks on the relevant bone. Resolve requested transforms from the final post-IK pose at the event's simulation step. Define quiet seeks by default and an explicit crossed-event replay mode.
+- [x] Queue delivery until the step is complete. Listener writes affect the next step. Manage subscriptions, cancellation, pause, replay watermarks and dispose. No lingering window after cancellation, state exit or graph replacement.
 
 **Accept**
 
-- [ ] A test crossing three loops in one update yields the independently enumerated IDs and order forward and backward. Markers at zero and end, a wrapped interval, paused reapplication, a seek and restored snapshot all obey the boundary contract.
-- [ ] Walk/run blends yield one left and one right impact per complete stride. A mid-action cancellation closes a window exactly once. A callback requesting another action cannot mutate the current traversal or lose the next action.
+- [x] A test crossing three loops in one update yields the independently enumerated IDs and order forward and backward. Markers at zero and end, a wrapped interval, paused reapplication, a seek and restored snapshot all obey the boundary contract.
+- [x] Walk/run blends yield one left and one right impact per complete stride. A mid-action cancellation closes a window exactly once. A callback requesting another action cannot mutate the current traversal or lose the next action.
 
 **Evidence** — expected versus emitted event stream, handler lifecycle and final effector positions.
 
@@ -884,20 +910,22 @@ Let gameplay react to clip, graph, sync and montage events without depending on 
 
 ### SL-031 · Implement weighted bone masks and layered poses
 
+> **[Review](docs/verification/SL-031.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-029, SL-030. **Files** `lib/src/skeleton/bone_mask*`, `lib/src/graph/nodes/layered*`, `test/graph/layers*`.
 
 Support independent body regions, arbitrary branches and overlapping influences with deterministic composition.
 
 **Work**
 
-- [ ] Build masks from joint paths, explicit weighted lists, semantic chains, subtree depth and feathering. Implement invert, union, intersection, exclusion and authored gradients. Resolve once against a rig fingerprint and reject ambiguous paths.
-- [ ] Implement LayeredBlend over a base and ordered PoseLayers. Specify blend order, mask × layer weight, missing-channel policy and local versus component-space rotation blending. Preserve unselected local transforms. Recompute affected descendants correctly. A masked parent can still move a descendant in world space.
-- [ ] Give layers independent state machines, timelines, sync groups and event filters. Default nonbase layers to no root ownership. Exclude inactive layers before sampling. Trace final effective per-bone contributions.
+- [x] Build masks from joint paths, explicit weighted lists, semantic chains, subtree depth and feathering. Implement invert, union, intersection, exclusion and authored gradients. Resolve once against a rig fingerprint and reject ambiguous paths.
+- [x] Implement LayeredBlend over a base and ordered PoseLayers. Specify blend order, mask × layer weight, missing-channel policy and local versus component-space rotation blending. Preserve unselected local transforms. Recompute affected descendants correctly. A masked parent can still move a descendant in world space.
+- [x] Give layers independent state machines, timelines, sync groups and event filters. Default nonbase layers to no root ownership. Exclude inactive layers before sampling. Trace final effective per-bone contributions.
 
 **Accept**
 
-- [ ] While a character runs, an upper-body action changes spine, arms and hands. Local hips and lower-limb transforms, contact order and trajectory agree with the base-only run. A head override affects only its mask in local space.
-- [ ] Verify numeric 0, 0.25, 0.5 and 1 influence, two overlapping feathered layers, reversed layer order, missing channels, partial chains and two incompatible rig fingerprints. Distinguish local and component rotation results with a rotated parent.
+- [x] While a character runs, an upper-body action changes spine, arms and hands. Local hips and lower-limb transforms, contact order and trajectory agree with the base-only run. A head override affects only its mask in local space.
+- [x] Verify numeric 0, 0.25, 0.5 and 1 influence, two overlapping feathered layers, reversed layer order, missing channels, partial chains and two incompatible rig fingerprints. Distinguish local and component rotation results with a rotated parent.
 
 **Evidence** — per-bone contribution matrix, local/world comparisons and layered motion capture.
 
@@ -905,20 +933,22 @@ Support independent body regions, arbitrary branches and overlapping influences 
 
 ### SL-032 · Implement additive animation and aim offsets
 
+> **[Review](docs/verification/SL-032.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-031. **Files** `lib/src/animation/additive*`, `lib/src/graph/nodes/additive*`, `test/animation/additive*`.
 
 Allow motion deltas such as breathing, recoil, aim and reactions to combine with changing locomotion.
 
 **Work**
 
-- [ ] Support additive sources authored against rest, a chosen frame, a separate reference clip at matched phase or precomputed deltas. Validate compatible rig, reference coverage and scale. Define translation differences, rotation deltas and scale ratios. Reject singular references.
-- [ ] Support local and mesh/component-space rotation deltas. Document multiplication order and use a consistent hemisphere. Apply weighted deltas from identity and compose in authored order. Reconstruct parent-local transforms once after component operations.
-- [ ] Combine masks, curves, BlendSpace2D and additive pose layers. Provide authored pitch/yaw offsets with clamped limits. Default additive motion to no displacement or duplicate gameplay events. Expose a distinct opt-in for additive events.
+- [x] Support additive sources authored against rest, a chosen frame, a separate reference clip at matched phase or precomputed deltas. Validate compatible rig, reference coverage and scale. Define translation differences, rotation deltas and scale ratios. Reject singular references.
+- [x] Support local and mesh/component-space rotation deltas. Document multiplication order and use a consistent hemisphere. Apply weighted deltas from identity and compose in authored order. Reconstruct parent-local transforms once after component operations.
+- [x] Combine masks, curves, BlendSpace2D and additive pose layers. Provide authored pitch/yaw offsets with clamped limits. Default additive motion to no displacement or duplicate gameplay events. Expose a distinct opt-in for additive events.
 
 **Accept**
 
-- [ ] Weight zero returns the base exactly. Weight one on the reference reconstructs the source. q and −q, nonuniform rest scale, a 90° rotated parent and two overlapping rotations match independent expected transforms.
-- [ ] Breathing, a short reaction, aiming and a running cycle coexist. After the reaction fades, the result matches uninterrupted breathing plus aim and running at the same time. Repeated loops accumulate no drift.
+- [x] Weight zero returns the base exactly. Weight one on the reference reconstructs the source. q and −q, nonuniform rest scale, a 90° rotated parent and two overlapping rotations match independent expected transforms.
+- [x] Breathing, a short reaction, aiming and a running cycle coexist. After the reaction fades, the result matches uninterrupted breathing plus aim and running at the same time. Repeated loops accumulate no drift.
 
 **Evidence** — additive reconstruction and drift table, ordered layer trace and short capture.
 
@@ -926,20 +956,22 @@ Allow motion deltas such as breathing, recoil, aim and reactions to combine with
 
 ### SL-033 · Author montages with sections, branching and notify windows
 
+> **[Review](docs/verification/SL-033.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-030, SL-031. **Files** `lib/src/montage/definition*`, `lib/src/montage/player*`, `test/montage/sections*`.
 
 Play structured actions without multiplying the number of base locomotion states.
 
 **Work**
 
-- [ ] Define immutable Montage assets with named tracks, contiguous or explicitly separated timed clip ranges, offsets, rates, loop counts, blend-in/out profiles, sections and default/conditional next links. Validate referenced clips, windows and branch targets at compile time.
-- [ ] Support intro → repeatable body → outro, explicit jump to section, set-next-section, pause/resume, early release, completion and time remaining. Preserve substep remainder across section and clip boundaries. Declare a finite evaluation limit for malformed instant branch cycles.
-- [ ] Support montage-local markers and inherited clip events with explicit suppression and deduplication. Replace pending links only at defined boundaries. Document section jumps, event windows and root extraction across discontinuities.
+- [x] Define immutable Montage assets with named tracks, contiguous or explicitly separated timed clip ranges, offsets, rates, loop counts, blend-in/out profiles, sections and default/conditional next links. Validate referenced clips, windows and branch targets at compile time.
+- [x] Support intro → repeatable body → outro, explicit jump to section, set-next-section, pause/resume, early release, completion and time remaining. Preserve substep remainder across section and clip boundaries. Declare a finite evaluation limit for malformed instant branch cycles.
+- [x] Support montage-local markers and inherited clip events with explicit suppression and deduplication. Replace pending links only at defined boundaries. Document section jumps, event windows and root extraction across discontinuities.
 
 **Accept**
 
-- [ ] Demonstrate reach → hold for three loops → release with a conditional alternative outro. Exact marker count, branch order and timing match at 30, 60 and irregular presentation rates. One overshooting step can finish several short sections.
-- [ ] Invalid section names, unbounded zero-time cycles, missing tracks and invalid range order fail with asset paths. A forced section change does not emit skipped events or synthesize the gap as root travel.
+- [x] Demonstrate reach → hold for three loops → release with a conditional alternative outro. Exact marker count, branch order and timing match at 30, 60 and irregular presentation rates. One overshooting step can finish several short sections.
+- [x] Invalid section names, unbounded zero-time cycles, missing tracks and invalid range order fail with asset paths. A forced section change does not emit skipped events or synthesize the gap as root travel.
 
 **Evidence** — montage JSON, branch timeline and frame-level marker assertions.
 
@@ -947,20 +979,22 @@ Play structured actions without multiplying the number of base locomotion states
 
 ### SL-034 · Add named slots, action handles and priority arbitration
 
+> **[Review](docs/verification/SL-034.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-032, SL-033. **Files** `lib/src/montage/slots*`, `lib/src/graph/nodes/slot*`, `test/montage/arbitration*`.
 
 Provide gameplay with a stable imperative action API while keeping pose placement in the graph.
 
 **Work**
 
-- [ ] Implement AnimationSlot with passthrough input. Add `playMontage` returning an instance-scoped action handle with status, progress, section, queue/stop/cancel, priority, optional playback rate, interruptibility, masks and blend durations. Support named slot groups and simultaneous independent groups.
-- [ ] Define arbitration for higher priority, stable equal-priority ties, lower-priority queue/reject, bounded queue expiry, exclusive full-body requests, buffered release and interruption during blend-out. A handle cannot affect a later action reusing the same slot.
-- [ ] Preserve the current outgoing pose during replacement. Emit start, blend-out, interrupted, rejected, cancelled and completed outcomes with one terminal result per handle. On failure release leases, root authority, windows and affected constraints.
+- [x] Implement AnimationSlot with passthrough input. Add `playMontage` returning an instance-scoped action handle with status, progress, section, queue/stop/cancel, priority, optional playback rate, interruptibility, masks and blend durations. Support named slot groups and simultaneous independent groups.
+- [x] Define arbitration for higher priority, stable equal-priority ties, lower-priority queue/reject, bounded queue expiry, exclusive full-body requests, buffered release and interruption during blend-out. A handle cannot affect a later action reusing the same slot.
+- [x] Preserve the current outgoing pose during replacement. Emit start, blend-out, interrupted, rejected, cancelled and completed outcomes with one terminal result per handle. On failure release leases, root authority, windows and affected constraints.
 
 **Accept**
 
-- [ ] While running, play a wave and facial/head action in different groups, reject a lower-priority conflict, replace the wave with a hit, then interrupt both with an exclusive full-body action. Confirm request results, event order and bounded active counts.
-- [ ] Returning from an action resumes the continuously advanced base pose. Stopping a vanished handle is safe. Unbound slot, missing motion, disposal, late load and callback reentrancy have explicit tested outcomes.
+- [x] While running, play a wave and facial/head action in different groups, reject a lower-priority conflict, replace the wave with a hit, then interrupt both with an exclusive full-body action. Confirm request results, event order and bounded active counts.
+- [x] Returning from an action resumes the continuously advanced base pose. Stopping a vanished handle is safe. Unbound slot, missing motion, disposal, late load and callback reentrancy have explicit tested outcomes.
 
 **Evidence** — arbitration truth table, per-frame slot trace, action result counts and playback clip.
 
@@ -968,20 +1002,22 @@ Provide gameplay with a stable imperative action API while keeping pose placemen
 
 ### SL-035 · Prove gameplay composition without combinatorial clips
 
+> **[Review](docs/verification/SL-035.md)** · See the record for the implemented paths, local results and pending checks.
+
 **Requires** SL-030–034. **Files** `example/lib/scenarios/actions*`, `example/assets/graphs/`, `integration_test/actions*`.
 
 Deliver a reusable example of multi-layer gameplay independent of the outdoor environment application.
 
 **Work**
 
-- [ ] Use a directional locomotion base, upper-body carry or wave, additive breathing, aimed head, reaction and a named full-body interaction. Drive different combinations from the same sources. Add foot-down, hand-contact, landing and action-window consumers using the public event API.
-- [ ] Display the current action, blend, event IDs and resolved effect point. Draw a transient footprint or contact marker and change a prop's state on hand contact. Keep game behavior outside the runtime.
-- [ ] Include scripted and interactive paths. Serialize and restore in the middle of an overlay and an action loop. Include a cancellation before hand contact and an interrupted return to gait.
+- [x] Use a directional locomotion base, upper-body carry or wave, additive breathing, aimed head, reaction and a named full-body interaction. Drive different combinations from the same sources. Add foot-down, hand-contact, landing and action-window consumers using the public event API.
+- [x] Display the current action, blend, event IDs and resolved effect point. Draw a transient footprint or contact marker and change a prop's state on hand contact. Keep game behavior outside the runtime.
+- [x] Include scripted and interactive paths. Serialize and restore in the middle of an overlay and an action loop. Include a cancellation before hand contact and an interrupted return to gait.
 
 **Accept**
 
-- [ ] The event-driven prop activates once on actual contact, never on a cancelled reach. The same action asset works at rest, walking and running without action-specific locomotion takes. Motion graphs remain independent of example-specific types.
-- [ ] Compare restored versus uninterrupted phases, event IDs, action result and poses. Repeat on a second compatible model with no graph edits besides binding.
+- [x] The event-driven prop activates once on actual contact, never on a cancelled reach. The same action asset works at rest, walking and running without action-specific locomotion takes. Motion graphs remain independent of example-specific types.
+- [x] Compare restored versus uninterrupted phases, event IDs, action result and poses. Repeat on a second compatible model with no graph edits besides binding.
 
 **Evidence** — graph files, input script, event recording and real renderer playback.
 

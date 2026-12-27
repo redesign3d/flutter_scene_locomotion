@@ -431,6 +431,37 @@ void main() {
         tracks: List<SourceTrack>.unmodifiable(sourceTracks),
       );
 
+      // A tiny scale roundoff on one child must not switch the hips
+      // from world frame alignment to a rotating local rest delta.
+      final rounded = SkeletonNormalizer.normalizeTake(
+        take: take,
+        basis: runtimeBasis,
+        target: target,
+        sourceSkeleton: SourceSkeleton(
+          name: sourceSkeleton.name,
+          joints: [
+            for (final j in sourceJoints)
+              if (j.id == leftForeArmSourceId)
+                SourceJoint(
+                  id: j.id,
+                  name: j.name,
+                  path: j.path,
+                  parentId: j.parentId,
+                  restTranslation: j.restTranslation,
+                  restRotation: j.restRotation,
+                  restScale: const [1.00000012, 1, 1],
+                  tags: j.tags,
+                )
+              else
+                j,
+          ],
+        ),
+      );
+      expect(
+        (rounded.metadata['restCorrection'] as Map)['frameAligned'],
+        isTrue,
+      );
+
       final result = SkeletonNormalizer.normalizeTake(
         take: take,
         sourceSkeleton: sourceSkeleton,

@@ -124,7 +124,7 @@ final class MotionClipTrimmer {
     final oldRootTrack = clip.rootTrack;
     ({List<double> translation, List<double> rotation})? oldStartDelta;
     if (oldRootTrack != null) {
-      final sampled = _sampleRootTrack(oldRootTrack, start);
+      final sampled = sampleRootDelta(oldRootTrack, start);
       oldStartDelta = (
         translation: sampled.translation,
         rotation: sampled.rotation,
@@ -313,7 +313,7 @@ final class MotionClipTrimmer {
     final oldRootTrack = clip.rootTrack;
     ({List<double> translation, List<double> rotation})? oldContactDelta;
     if (oldRootTrack != null) {
-      final sampled = _sampleRootTrack(oldRootTrack, contact);
+      final sampled = sampleRootDelta(oldRootTrack, contact);
       oldContactDelta = (
         translation: sampled.translation,
         rotation: sampled.rotation,
@@ -1023,7 +1023,7 @@ RootMotionTrack _trimRootTrack(
   double end,
   double outDuration,
 ) {
-  final startSample = _sampleRootTrack(rt, start);
+  final startSample = sampleRootDelta(rt, start);
   final inverseStart = invertRigid(
     startSample.translation,
     startSample.rotation,
@@ -1043,7 +1043,7 @@ RootMotionTrack _trimRootTrack(
       rotations.addAll(const <double>[0, 0, 0, 1]);
       continue;
     }
-    final sample = _sampleRootTrack(rt, start + time);
+    final sample = sampleRootDelta(rt, start + time);
     final rebased = composeRigid(
       inverseStart.translation,
       inverseStart.rotation,
@@ -1350,10 +1350,10 @@ RootMotionTrack _rephaseRootTrack(
   double duration,
 ) {
   if (oldTime <= duration + _timeEpsilon) {
-    return _sampleRootTrack(rt, math.min(oldTime, duration));
+    return sampleRootDelta(rt, math.min(oldTime, duration));
   }
-  final endpoint = _sampleRootTrack(rt, duration);
-  final wrapped = _sampleRootTrack(rt, oldTime - duration);
+  final endpoint = sampleRootDelta(rt, duration);
+  final wrapped = sampleRootDelta(rt, oldTime - duration);
   return composeRigid(
     endpoint.translation,
     endpoint.rotation,
@@ -1544,7 +1544,7 @@ _SeamMetrics _measureSeam({
       relRot.setRange(relQ, relQ + 4, relR);
     }
     if (rootTrack != null) {
-      final sample = _sampleRootTrack(rootTrack, time);
+      final sample = sampleRootDelta(rootTrack, time);
       rtTrans!.setRange(i * 3, i * 3 + 3, sample.translation);
       rtRot!.setRange(i * 4, i * 4 + 4, sample.rotation);
     }
@@ -2185,7 +2185,7 @@ List<double> _evaluateTrack(MotionTrack track, double time) {
   if (track.interpolation == MotionInterpolation.constant || n == 1) {
     return _trackKeyValue(track, 0);
   }
-  final k = _locateKey(times, time);
+  final k = locateMotionKey(times, time);
   if (k < 0) return _trackKeyValue(track, 0);
   if (k >= n - 1) return _trackKeyValue(track, n - 1);
   if (time == times[k]) return _trackKeyValue(track, k);
@@ -2287,26 +2287,6 @@ double _hermite(
   return h00 * v0 + dt * h10 * out0 + h01 * v1 + dt * h11 * in1;
 }
 
-int _locateKey(Float64List times, double time) {
-  final n = times.length;
-  if (n == 0) return -1;
-  if (time < times[0]) return -1;
-  if (time >= times[n - 1]) return n - 1;
-  var lo = 0;
-  var hi = n - 1;
-  var result = -1;
-  while (lo <= hi) {
-    final mid = (lo + hi) >> 1;
-    if (times[mid] <= time) {
-      result = mid;
-      lo = mid + 1;
-    } else {
-      hi = mid - 1;
-    }
-  }
-  return result;
-}
-
 List<double> _leftDerivativeAt(MotionTrack track, double time) {
   if (track.interpolation != MotionInterpolation.cubicSpline) {
     return List<double>.filled(track.componentCount, 0);
@@ -2346,7 +2326,7 @@ List<double> _cubicDerivativeAt(
   } else if (time >= times[n - 1]) {
     k = n - 2;
   } else {
-    final located = _locateKey(times, time);
+    final located = locateMotionKey(times, time);
     if (left && located >= 0 && times[located] == time && located > 0) {
       k = located - 1;
     } else if (located < n - 1) {
@@ -2402,7 +2382,7 @@ double _evaluateCurve(ScalarCurve curve, double time) {
   if (curve.interpolation == MotionInterpolation.constant || n == 1) {
     return _curveKeyValue(curve, 0);
   }
-  final k = _locateKey(times, time);
+  final k = locateMotionKey(times, time);
   if (k < 0) return _curveKeyValue(curve, 0);
   if (k >= n - 1) return _curveKeyValue(curve, n - 1);
   if (time == times[k]) return _curveKeyValue(curve, k);
@@ -2470,7 +2450,7 @@ double _cubicCurveDerivativeAt(
   } else if (time >= times[n - 1]) {
     k = n - 2;
   } else {
-    final located = _locateKey(times, time);
+    final located = locateMotionKey(times, time);
     if (left && located >= 0 && times[located] == time && located > 0) {
       k = located - 1;
     } else if (located < n - 1) {
@@ -2509,77 +2489,6 @@ double _leftCurveDerivativeAtPeriodic(
     return 0;
   }
   return _cubicCurveDerivativeAt(curve, time: duration, left: true);
-}
-
-({List<double> translation, List<double> rotation}) _sampleRootTrack(
-  RootMotionTrack rt,
-  double time,
-) {
-  final n = rt.times.length;
-  if (n == 0) {
-    return (
-      translation: const <double>[0, 0, 0],
-      rotation: const <double>[0, 0, 0, 1],
-    );
-  }
-  if (n == 1) {
-    return (
-      translation: <double>[
-        rt.translations[0],
-        rt.translations[1],
-        rt.translations[2],
-      ],
-      rotation: List<double>.from(
-        quatNormalize(<double>[
-          rt.rotations[0],
-          rt.rotations[1],
-          rt.rotations[2],
-          rt.rotations[3],
-        ]),
-      ),
-    );
-  }
-  if (time <= rt.times[0]) {
-    return _rootTrackKey(rt, 0);
-  }
-  if (time >= rt.times[n - 1]) {
-    return _rootTrackKey(rt, n - 1);
-  }
-  final k = _locateKey(rt.times, time);
-  if (k < 0) return _rootTrackKey(rt, 0);
-  if (k >= n - 1) return _rootTrackKey(rt, n - 1);
-  if (time == rt.times[k]) return _rootTrackKey(rt, k);
-  final u = (time - rt.times[k]) / (rt.times[k + 1] - rt.times[k]);
-  final t0 = _rootTrackKey(rt, k);
-  final t1 = _rootTrackKey(rt, k + 1);
-  return (
-    translation: <double>[
-      for (var c = 0; c < 3; c++)
-        t0.translation[c] + (t1.translation[c] - t0.translation[c]) * u,
-    ],
-    rotation: List<double>.from(quatSlerp(t0.rotation, t1.rotation, u)),
-  );
-}
-
-({List<double> translation, List<double> rotation}) _rootTrackKey(
-  RootMotionTrack rt,
-  int key,
-) {
-  return (
-    translation: <double>[
-      rt.translations[key * 3],
-      rt.translations[key * 3 + 1],
-      rt.translations[key * 3 + 2],
-    ],
-    rotation: List<double>.from(
-      quatNormalize(<double>[
-        rt.rotations[key * 4],
-        rt.rotations[key * 4 + 1],
-        rt.rotations[key * 4 + 2],
-        rt.rotations[key * 4 + 3],
-      ]),
-    ),
-  );
 }
 
 void _appendRawKey(List<double> values, MotionTrack track, int key) {

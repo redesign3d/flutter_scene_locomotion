@@ -15,6 +15,7 @@ import '../animation/motion_clip.dart';
 import '../animation/pose_buffer.dart';
 import '../core/diagnostics.dart';
 import '../skeleton/skeleton_definition.dart';
+import 'root_motion_support.dart';
 
 const String _stage = 'contacts';
 const double _timeEpsilon = 1e-9;
@@ -874,19 +875,18 @@ final class ContactDetector {
     }
     confidence = confidence.clamp(0.0, 1.0).toDouble();
 
-    var lowConfidence = false;
+    var weakest = finalMarkers.isEmpty && loadedFinal.isEmpty
+        ? 1.0
+        : confidence;
     for (final marker in finalMarkers) {
-      if (marker.confidence < settings.minConfidence) lowConfidence = true;
+      weakest = math.min(weakest, marker.confidence);
     }
     if (overrideWindows == null) {
       for (final piece in loadedPieces) {
-        if (piece.confidence < settings.minConfidence) lowConfidence = true;
+        weakest = math.min(weakest, piece.confidence);
       }
     }
-    if (finalMarkers.isNotEmpty || loadedFinal.isNotEmpty) {
-      if (confidence < settings.minConfidence) lowConfidence = true;
-    }
-    if (lowConfidence) {
+    if (weakest < settings.minConfidence) {
       addFlag('low_confidence');
       diagnostics.add(
         Diagnostic(
@@ -894,10 +894,9 @@ final class ContactDetector {
           code: 'contacts.low_confidence',
           severity: DiagnosticSeverity.warning,
           message:
-              'Contact detection confidence '
-              '${confidence.toStringAsFixed(3)} is below '
-              '${settings.minConfidence}; verify thresholds or landmark '
-              'placement.',
+              'Minimum contact confidence $weakest is below '
+              '${settings.minConfidence} (mean ${confidence.toStringAsFixed(3)}). '
+              'Verify thresholds or landmark placement.',
           resourceId: clip.id,
         ),
       );
@@ -1442,15 +1441,42 @@ Map<int, List<double>> _sampleWorldPositions(
   };
   final localPose = PoseBuffer(skeleton);
   final worldPose = PoseBuffer(skeleton);
+  // The host drives an in-place clip, but contact authoring still needs
+  // the original trajectory. Undo extraction on exactly the affected
+  // subtree. Preserved clips may carry an unrelated root track.
+  final metadata = sampler.clip.metadata['rootMotion'];
+  final track = metadata is Map && metadata['rootTrackSpace'] == 'delta'
+      ? sampler.clip.rootTrack
+      : null;
+  final affected = <int>{};
+  if (track != null) {
+    for (final joint in jointIndices) {
+      for (int j = joint; j >= 0; j = skeleton[j].parent) {
+        if (j == track.jointIndex) {
+          affected.add(joint);
+          break;
+        }
+      }
+    }
+  }
   for (var i = 0; i < times.length; i++) {
     sampler.sampleAt(localPose, times[i]);
     localPose.toComponentSpace(worldPose);
+    final delta = track == null ? null : sampleRootDelta(track, times[i]);
     final base = i * 3;
     for (final joint in jointIndices) {
       final src = joint * 3;
-      positions[joint]![base] = worldPose.translations[src] * scale;
-      positions[joint]![base + 1] = worldPose.translations[src + 1] * scale;
-      positions[joint]![base + 2] = worldPose.translations[src + 2] * scale;
+      final point = delta != null && affected.contains(joint)
+          ? applyRigidTranslation(
+              delta.translation,
+              delta.rotation,
+              worldPose.translations.sublist(src, src + 3),
+            )
+          : null;
+      for (var axis = 0; axis < 3; axis++) {
+        positions[joint]![base + axis] =
+            (point?[axis] ?? worldPose.translations[src + axis]) * scale;
+      }
     }
   }
   return positions;

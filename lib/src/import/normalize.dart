@@ -2985,13 +2985,19 @@ List<double> _identityMatrix4() => const <double>[
   0, 0, 0, 1, //
 ];
 
+// FBX matrices and GLB TRS values round to float32 at every joint. A
+// single rounded finger must not force local rest deltas for the entire
+// skeleton (which would rotate the root trajectory into the bone frame).
+// Stay an order of magnitude inside the rest matching tolerances.
+const _frameRoundoff = 1e-5;
+
 bool _isUniformScale(List<double> scale) {
   if (scale.length != 3) return false;
   for (final value in scale) {
     if (!value.isFinite) return false;
   }
-  return (scale[0] - scale[1]).abs() <= 1e-9 &&
-      (scale[0] - scale[2]).abs() <= 1e-9;
+  return (scale[0] - scale[1]).abs() <= _frameRoundoff &&
+      (scale[0] - scale[2]).abs() <= _frameRoundoff;
 }
 
 bool _isPureRotationMatrix(List<double> m) {
@@ -2999,16 +3005,18 @@ bool _isPureRotationMatrix(List<double> m) {
   for (final value in m) {
     if (!value.isFinite) return false;
   }
-  if (m[3].abs() > 1e-6 ||
-      m[7].abs() > 1e-6 ||
-      m[11].abs() > 1e-6 ||
-      (m[15] - 1).abs() > 1e-6) {
+  if (m[3].abs() > _frameRoundoff ||
+      m[7].abs() > _frameRoundoff ||
+      m[11].abs() > _frameRoundoff ||
+      (m[15] - 1).abs() > _frameRoundoff) {
     return false;
   }
   final tx = m[12].abs();
   final ty = m[13].abs();
   final tz = m[14].abs();
-  if (tx > 1e-6 || ty > 1e-6 || tz > 1e-6) return false;
+  if (tx > _frameRoundoff || ty > _frameRoundoff || tz > _frameRoundoff) {
+    return false;
+  }
   final columns = <List<double>>[
     <double>[m[0], m[1], m[2]],
     <double>[m[4], m[5], m[6]],
@@ -3018,7 +3026,7 @@ bool _isPureRotationMatrix(List<double> m) {
     final norm = math.sqrt(
       column[0] * column[0] + column[1] * column[1] + column[2] * column[2],
     );
-    if ((norm - 1).abs() > 1e-6) return false;
+    if ((norm - 1).abs() > _frameRoundoff) return false;
   }
   for (var a = 0; a < 3; a++) {
     for (var b = a + 1; b < 3; b++) {
@@ -3026,7 +3034,7 @@ bool _isPureRotationMatrix(List<double> m) {
           columns[a][0] * columns[b][0] +
           columns[a][1] * columns[b][1] +
           columns[a][2] * columns[b][2];
-      if (dot.abs() > 1e-6) return false;
+      if (dot.abs() > _frameRoundoff) return false;
     }
   }
   final det =

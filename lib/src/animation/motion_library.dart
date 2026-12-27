@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../core/diagnostics.dart';
-import '../flutter_scene/asset_source.dart';
+import 'byte_source.dart';
 import '../serialization/motion_clip_codec.dart';
 import '../serialization/motion_manifest.dart';
 import '../skeleton/skeleton_definition.dart';
@@ -139,6 +139,55 @@ final class MotionLoadCancellation {
 
   void _unlisten(void Function() listener) {
     _listeners.remove(listener);
+  }
+}
+
+/// Internal single-owner waiter. A fixed-step player can use the published
+/// pin immediately, even when it steps and disposes before the next microtask.
+/// The ordinary acquire API continues to complete asynchronously.
+final class PlaybackLoad extends MotionLoadCancellation {
+  PlaybackLoad(MotionLibrary lib, String id) {
+    lib
+        .acquire(id, cancel: this)
+        .then(
+          (value) {
+            // A resident hit bypasses _publish. Queued loads already handed
+            // their lease to this request before completing the future.
+            if (!_published) _receive(value);
+          },
+          onError: (Object error) {
+            if (!isCancelled) _failure = error;
+          },
+        );
+  }
+
+  MotionClipLease? _lease;
+  Object? _failure;
+  bool _published = false;
+  Object? get failure => _failure;
+  bool get pending => !_published && _failure == null && !isCancelled;
+
+  void _receive(MotionClipLease value) {
+    _published = true;
+    if (isCancelled) {
+      value.release();
+    } else {
+      _lease = value;
+    }
+  }
+
+  MotionClipLease? take() {
+    if (_failure case final Object error) throw error;
+    final value = _lease;
+    _lease = null;
+    return value;
+  }
+
+  @override
+  void cancel() {
+    super.cancel();
+    _lease?.release();
+    _lease = null;
   }
 }
 
@@ -448,6 +497,18 @@ final class MotionLibrary {
       peakInFlightBytes: _peakInFlightBytes,
       peakDecoderScratchBytes: _peakDecoderScratchBytes,
     );
+  }
+
+  /// Pin an already published take without starting IO or waiting on a Future.
+  MotionClipLease? tryAcquireResident(String key) {
+    if (_disposed) throw StateError('MotionLibrary disposed');
+    final record = _records[resolveId(key)];
+    final clip = record?.clip;
+    if (record == null || clip == null) return null;
+    record.leaseCount++;
+    record.lastAccess = ++_accessCounter;
+    _cacheHits++;
+    return MotionClipLease._(this, record, record.epoch, clip, record.entry.id);
   }
 
   /// Acquires a reference-counted lease for [idOrAlias].
@@ -984,9 +1045,9 @@ final class MotionLibrary {
     var issued = 0;
     for (final waiter in waiters) {
       issued++;
-      waiter.completer.complete(
-        MotionClipLease._(this, record, epoch, clip, entry.id),
-      );
+      final lease = MotionClipLease._(this, record, epoch, clip, entry.id);
+      if (waiter.cancel case final PlaybackLoad load) load._receive(lease);
+      waiter.completer.complete(lease);
     }
     record.leaseCount += issued;
     _peakResidentBytes = math.max(_peakResidentBytes, _residentBytes());

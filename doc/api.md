@@ -47,19 +47,15 @@ instance.commit();
 instance.dispose();
 ```
 
-`AnimationGraph`, `CompiledGraph` and `AnimationParameters` fix the typed
-execution boundary needed before SL-017/SL-018/SL-019. Node evaluation, state
-machines, condition/trigger semantics, fixed-step accumulation and
-render-interpolation scheduling are intentionally not implemented in SL-002.
-`AnimationInstance` currently owns lifecycle, clock and a rest-reference pose
-buffer; later stories replace/extend the evaluation path without changing this
-lifecycle contract.
+See [graph and checkpoint formats](formats/graph.md) for node evaluation,
+motion proposals, action slots, event delivery and fixed-step presentation.
+The clock-only constructor remains supported.
 
 ## Allowed import graph
 
 | Layer | May import | Must not import |
 |---|---|---|
-| `lib/src/core/` (diagnostics, lifecycle/graph contract) | Dart `core`/`math`/`typed_data`/`convert`/`collection`; `lib/src/skeleton/`; `lib/src/animation/pose*` (and other portable data) | `dart:io`, `dart:ui`, `package:flutter/*`, `package:flutter_scene/*`, `lib/src/flutter_scene/`, `lib/src/import/`, `tool/`, `bin/` |
+| `lib/src/core/` (diagnostics, lifecycle/graph contract) | Dart `core`/`async`/`math`/`typed_data`/`convert`/`collection`; `lib/src/skeleton/`; `lib/src/animation/pose*` (and other portable data) | `dart:io`, `dart:ui`, `package:flutter/*`, `package:flutter_scene/*`, `lib/src/flutter_scene/`, `lib/src/import/`, `tool/`, `bin/` |
 | `lib/src/skeleton/`, `lib/src/animation/pose*`, `motion_clip*`, `sampler*`, `lib/src/serialization/motion_*` | Same portable Dart libraries; `lib/src/core/diagnostics.dart`; each other | Rendering, widgets, device/file IO, Blender, process runners |
 | `lib/src/flutter_scene/` | Public `package:flutter_scene/scene.dart` and public Flutter framework/plugin APIs (e.g. `flutter/services` for asset bytes) | `dart:io`, desktop process runners, authoring CLI, engine `src/` imports |
 | `lib/src/import/`, `bin/`, `tool/blender/` (authoring/CLI) | `dart:io`, process execution, Blender, portable core/data | May not be imported by the runtime barrel or portable core |

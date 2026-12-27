@@ -6,6 +6,7 @@ import 'package:scene_locomotion/src/animation/markers.dart';
 import 'package:scene_locomotion/src/animation/motion_clip.dart';
 import 'package:scene_locomotion/src/core/diagnostics.dart';
 import 'package:scene_locomotion/src/import/contact_detector.dart';
+import 'package:scene_locomotion/src/import/root_motion.dart';
 import 'package:scene_locomotion/src/serialization/motion_clip_codec.dart';
 import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
 
@@ -200,6 +201,33 @@ void _checkDoubleSupport(GaitFixture fixture, ContactDetectionReport report) {
 
 void main() {
   const settings = ContactDetectionSettings();
+
+  test('extracted walks keep their world contacts, cadence and stride', () {
+    for (final fixture in [buildWalkFixture(), buildRotatedWalkFixture()]) {
+      for (final policy in RootMotionPolicy.values) {
+        final motion = RootMotionExtractor.extract(
+          clip: fixture.clip,
+          skeleton: fixture.skeleton,
+          options: RootExtractionOptions(
+            policy: policy,
+            rootJointId: 'root',
+            keepLateralWeightShift: false,
+            extractYaw: true,
+            extractVertical: true,
+          ),
+        );
+        final report = ContactDetector.detect(
+          clip: motion.clip,
+          skeleton: fixture.skeleton,
+          settings: settings,
+        ).report;
+        _checkEdges(fixture, report);
+        _checkTouchdownMarkers(fixture, report);
+        _checkStrideAndCycles(fixture, report);
+        expect(report.metadata['locomotion'], isTrue);
+      }
+    }
+  });
 
   group('gait fixtures vs independent ground truth', () {
     test('walking: edges, side order, stride, cycles, double support', () {

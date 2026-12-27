@@ -1,0 +1,24 @@
+name: motion_workshop
+publish_to: none
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_scene: ^0.25.0
+  material_ui: ^1.14.0
+  scene_locomotion:
+    path: ..
+  vector_math: ^2.4.4
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/actor.glb
+    - assets/joints.json
+    - assets/graphs/
