@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scene_locomotion/scene_locomotion.dart';
 import 'package:vector_math/vector_math.dart';
 
+import '../../tool/fixtures/glb_writer.dart';
 import 'binding_fixture.dart';
 
 List<String> diagnosticCodes(SceneLocomotionException error) => <String>[
@@ -1473,6 +1474,400 @@ void main() {
     binding.resetToRest();
     binding.detach();
   });
+
+  test(
+    'float32-rounded node rest binds, clones, rebinds and resets against double skeleton',
+    () async {
+      Node buildModel({double hipsX = 0.15}) {
+        final root = Node(name: 'root');
+        final rig = Node(name: 'Rig');
+        root.add(rig);
+        final hips = Node(name: 'Hips');
+        rig.add(hips);
+        final spine = Node(name: 'Spine');
+        hips.add(spine);
+        void setRest(
+          Node node,
+          List<double> t,
+          List<double> q,
+          List<double> s,
+        ) {
+          final p = node.position;
+          p.setValues(t[0], t[1], t[2]);
+          node.position = p;
+          final r = node.rotation;
+          r.setValues(q[0], q[1], q[2], q[3]);
+          node.rotation = r;
+          final sc = node.scale;
+          sc.setValues(s[0], s[1], s[2]);
+          node.scale = sc;
+        }
+
+        setRest(
+          hips,
+          [hipsX, 0.3, -0.2],
+          [0, math.sin(15 * math.pi / 180), 0, math.cos(15 * math.pi / 180)],
+          [0.8, 1.2, 1.0],
+        );
+        setRest(
+          spine,
+          [0.25, 0.3, -0.1],
+          [
+            0,
+            0,
+            math.sin(22.5 * math.pi / 180),
+            math.cos(22.5 * math.pi / 180),
+          ],
+          [1.1, 0.9, 1.0],
+        );
+        return root;
+      }
+
+      SkeletonDefinition buildSkeleton({bool spineUnderHips = true}) {
+        return SkeletonDefinition.build(
+          joints: [
+            SkeletonJointInput(
+              id: 'Hips',
+              name: 'Hips',
+              path: 'Rig/Hips',
+              restTranslation: const [0.15, 0.3, -0.2],
+              restRotation: [
+                0,
+                math.sin(15 * math.pi / 180),
+                0,
+                math.cos(15 * math.pi / 180),
+              ],
+              restScale: const [0.8, 1.2, 1.0],
+            ),
+            SkeletonJointInput(
+              id: 'Spine',
+              name: 'Spine',
+              path: 'Rig/Hips/Spine',
+              parentId: spineUnderHips ? 'Hips' : null,
+              restTranslation: const [0.25, 0.3, -0.1],
+              restRotation: [
+                0,
+                0,
+                math.sin(22.5 * math.pi / 180),
+                math.cos(22.5 * math.pi / 180),
+              ],
+              restScale: const [1.1, 0.9, 1.0],
+            ),
+          ],
+        );
+      }
+
+      double quaternionAngle(List<double> a, List<double> b) {
+        double norm4(List<double> v) => math.sqrt(
+          math.pow(v[0], 2) +
+              math.pow(v[1], 2) +
+              math.pow(v[2], 2) +
+              math.pow(v[3], 2),
+        );
+        final plus = <double>[for (var i = 0; i < 4; i++) a[i] + b[i]];
+        final minus = <double>[for (var i = 0; i < 4; i++) a[i] - b[i]];
+        final chord = math.min(norm4(minus), norm4(plus));
+        return 2 * math.asin(math.min(1.0, chord / 2));
+      }
+
+      double translationDistance(List<double> t, List<double> expected) =>
+          math.sqrt(
+            math.pow(t[0] - expected[0], 2) +
+                math.pow(t[1] - expected[1], 2) +
+                math.pow(t[2] - expected[2], 2),
+          );
+
+      double maxScaleDelta(List<double> s, List<double> expected) => <double>[
+        (s[7] - expected[0]).abs(),
+        (s[8] - expected[1]).abs(),
+        (s[9] - expected[2]).abs(),
+      ].reduce(math.max);
+
+      final skeleton = buildSkeleton();
+      final model = buildModel();
+      final hipsNode = findNodeByPath(model, 'Rig/Hips');
+      final spineNode = findNodeByPath(model, 'Rig/Hips/Spine');
+      final originalHips = nodeTrs(hipsNode);
+      final originalSpine = nodeTrs(spineNode);
+      final hipsIdx = skeleton.indexOfId('Hips')!;
+      final spineIdx = skeleton.indexOfId('Spine')!;
+
+      // The engine nodes are float32-backed: their rest readback differs from
+      // the double-precision skeleton rest by float32 rounding only.
+      final translationDelta = translationDistance(
+        originalHips,
+        skeleton[hipsIdx].restTranslation,
+      );
+      expect(translationDelta, greaterThan(0));
+      expect(translationDelta, lessThanOrEqualTo(1e-4));
+      final rotationAngle = quaternionAngle(
+        originalHips.sublist(3, 7),
+        skeleton[hipsIdx].restRotation,
+      );
+      expect(rotationAngle, greaterThan(0));
+      expect(rotationAngle, lessThanOrEqualTo(0.05 * math.pi / 180));
+      final rotationDegrees = rotationAngle * 180 / math.pi;
+      expect(rotationDegrees, greaterThan(0));
+      final spineTranslationDelta = translationDistance(
+        originalSpine,
+        skeleton[spineIdx].restTranslation,
+      );
+      expect(spineTranslationDelta, greaterThan(0));
+      expect(spineTranslationDelta, lessThanOrEqualTo(1e-4));
+      final spineScaleDelta = maxScaleDelta(
+        originalSpine,
+        skeleton[spineIdx].restScale,
+      );
+      expect(spineScaleDelta, greaterThan(0));
+      expect(spineScaleDelta, lessThanOrEqualTo(1e-4));
+
+      // Bind succeeds even though the skeleton fingerprint differs by float32
+      // rounding of the node rest readback.
+      final binding = FlutterSceneBinding.bind(
+        modelRoot: model,
+        skeleton: skeleton,
+      );
+      expect(binding.isAttached, isTrue);
+      expect(binding.nodeForJoint(hipsIdx), same(hipsNode));
+      expect(binding.nodeForJoint(spineIdx), same(spineNode));
+      expect(binding.skeletonFingerprint, skeleton.fingerprint);
+
+      final pose = PoseBuffer(skeleton);
+      final moved = PoseBuffer(skeleton);
+      moved.setTranslation(hipsIdx, 0.35, 0.9, 0.25);
+      moved.setTranslation(spineIdx, 0.25, 0.75, 0.0);
+      binding.commitPose(pose);
+      binding.commitPose(moved);
+      expect(nodeTrs(hipsNode)[0], closeTo(0.35, 1e-5));
+      expect(nodeTrs(spineNode)[1], closeTo(0.75, 1e-5));
+      binding.resetToRest();
+      for (var i = 0; i < 10; i++) {
+        expect(nodeTrs(hipsNode)[i], closeTo(originalHips[i], 1e-6));
+        expect(nodeTrs(spineNode)[i], closeTo(originalSpine[i], 1e-6));
+      }
+      binding.detach();
+
+      // Clone validation accepts the same float32-rounded rest.
+      final cloneSource = FlutterSceneBinding.bind(
+        modelRoot: model,
+        skeleton: skeleton,
+      );
+      final clonedRoot = model.clone();
+      final clone = cloneSource.clone(clonedRoot);
+      expect(clone.isAttached, isTrue);
+      final cloneHips = clone.nodeForJoint(hipsIdx)!;
+      for (var i = 0; i < 10; i++) {
+        expect(nodeTrs(cloneHips)[i], closeTo(originalHips[i], 1e-6));
+      }
+      cloneSource.commitPose(PoseBuffer(skeleton));
+      clone.commitPose(moved);
+      expect(nodeTrs(cloneHips)[0], closeTo(0.35, 1e-5));
+      expect(nodeTrs(hipsNode)[0], closeTo(0.15, 1e-5));
+      cloneSource.detach();
+      clone.detach();
+
+      // Rebind accepts a fresh model with the same float32-rounded rest and
+      // reapplies the last committed pose; reset restores the fresh originals.
+      final originalForRebind = buildModel();
+      final rebindBinding = FlutterSceneBinding.bind(
+        modelRoot: originalForRebind,
+        skeleton: skeleton,
+      );
+      final fresh = buildModel();
+      final freshHips = findNodeByPath(fresh, 'Rig/Hips');
+      rebindBinding.commitPose(moved);
+      rebindBinding.rebind(fresh);
+      expect(rebindBinding.modelRoot, same(fresh));
+      expect(rebindBinding.rebindCount, 1);
+      expect(nodeTrs(freshHips)[0], closeTo(0.35, 1e-5));
+      rebindBinding.resetToRest();
+      for (var i = 0; i < 10; i++) {
+        expect(nodeTrs(freshHips)[i], closeTo(originalHips[i], 1e-6));
+      }
+      rebindBinding.detach();
+
+      // Materially different rest still rejects on bind and rebind.
+      final shifted = buildModel(hipsX: 0.1502);
+      final rebindTarget = FlutterSceneBinding.bind(
+        modelRoot: buildModel(),
+        skeleton: skeleton,
+      );
+      expect(
+        () => rebindTarget.rebind(shifted),
+        throwsA(
+          isA<SceneLocomotionException>().having(
+            diagnosticCodes,
+            'diagnostic codes',
+            allOf(
+              contains('binding.rebind_fingerprint_mismatch'),
+              contains('skeleton.incompatible_rest'),
+            ),
+          ),
+        ),
+      );
+      expect(rebindTarget.modelRoot, isNot(same(shifted)));
+      rebindTarget.detach();
+      expect(
+        () => FlutterSceneBinding.bind(modelRoot: shifted, skeleton: skeleton),
+        throwsBindingCode('skeleton.incompatible_rest'),
+      );
+
+      // Parent topology mismatch still rejects with the float32 rest present.
+      final changedParent = buildSkeleton(spineUnderHips: false);
+      expect(
+        () =>
+            FlutterSceneBinding.bind(modelRoot: model, skeleton: changedParent),
+        throwsBindingCode('skeleton.incompatible_parent'),
+      );
+
+      // None of the rejected binds claimed ownership.
+      final stillWorks = FlutterSceneBinding.bind(
+        modelRoot: model,
+        skeleton: skeleton,
+      );
+      expect(stillWorks.isAttached, isTrue);
+      stillWorks.detach();
+    },
+  );
+
+  test(
+    'GLB-derived wrapper and namespace paths bind through public loader',
+    () async {
+      final builder = GlbBuilder();
+      final bytes = builder.build(<String, Object?>{
+        'asset': <String, Object?>{'version': '2.0'},
+        'scene': 0,
+        'scenes': <Object?>[
+          <String, Object?>{
+            'nodes': <int>[0],
+          },
+        ],
+        'nodes': <Object?>[
+          <String, Object?>{
+            'name': 'AssetRoot',
+            'translation': <double>[0.5, 0.0, -1.25],
+            'children': <int>[1],
+          },
+          <String, Object?>{
+            'name': 'CharacterNamespace',
+            'rotation': <double>[0.0, 0.258819, 0.0, 0.965926],
+            'scale': <double>[0.75, 0.75, 0.75],
+            'children': <int>[2, 5],
+          },
+          <String, Object?>{
+            'name': 'mixamorig:Hips',
+            'translation': <double>[0.0, 1.0, 0.0],
+            'children': <int>[3],
+          },
+          <String, Object?>{
+            'name': 'mixamorig:Spine',
+            'translation': <double>[0.0, 0.25, 0.0],
+            'rotation': <double>[0.0, 0.0, 0.258819, 0.965926],
+            'children': <int>[4],
+          },
+          <String, Object?>{
+            'name': 'mixamorig:LeftArm',
+            'translation': <double>[0.2, 0.0, 0.0],
+          },
+          <String, Object?>{
+            'name': 'PropSocket',
+            'translation': <double>[0.0, 1.5, 0.0],
+          },
+        ],
+      });
+      final root = await Node.fromGlbBytes(bytes);
+      final jointNames = <String>[
+        'mixamorig:Hips',
+        'mixamorig:Spine',
+        'mixamorig:LeftArm',
+      ];
+      final nodes = <Node>[
+        for (final name in jointNames) root.getChildByName(name)!,
+      ];
+      final paths = <String>[
+        for (final node in nodes) Node.getNamePath(root, node)!.join('/'),
+      ];
+      expect(paths, <String>[
+        'AssetRoot/CharacterNamespace/mixamorig:Hips',
+        'AssetRoot/CharacterNamespace/mixamorig:Hips/mixamorig:Spine',
+        'AssetRoot/CharacterNamespace/mixamorig:Hips/mixamorig:Spine/'
+            'mixamorig:LeftArm',
+      ]);
+
+      final skeleton = SkeletonDefinition.build(
+        joints: <SkeletonJointInput>[
+          for (var i = 0; i < jointNames.length; i++)
+            SkeletonJointInput(
+              id: jointNames[i],
+              name: jointNames[i],
+              path: paths[i],
+              parentId: i == 0 ? null : jointNames[i - 1],
+              restTranslation: nodeTrs(nodes[i]).sublist(0, 3),
+              restRotation: nodeTrs(nodes[i]).sublist(3, 7),
+              restScale: nodeTrs(nodes[i]).sublist(7, 10),
+            ),
+        ],
+      );
+      final original = <List<double>>[for (final node in nodes) nodeTrs(node)];
+      final wrapper = findNodeByPath(root, 'AssetRoot/CharacterNamespace');
+      final wrapperBefore = nodeTrs(wrapper);
+      final socket = findNodeByPath(
+        root,
+        'AssetRoot/CharacterNamespace/PropSocket',
+      );
+      final socketBefore = nodeTrs(socket);
+
+      final binding = FlutterSceneBinding.bind(
+        modelRoot: root,
+        skeleton: skeleton,
+      );
+      expect(binding.isAttached, isTrue);
+      expect(binding.jointScenePaths, <int, String>{
+        0: paths[0],
+        1: paths[1],
+        2: paths[2],
+      });
+      for (var i = 0; i < nodes.length; i++) {
+        expect(binding.nodeForJoint(i), same(nodes[i]));
+      }
+
+      final spineIdx = skeleton.indexOfId('mixamorig:Spine')!;
+      final armIdx = skeleton.indexOfId('mixamorig:LeftArm')!;
+      final pose = PoseBuffer(skeleton);
+      final spineBend = Quaternion.axisAngle(
+        Vector3(0, 1, 0),
+        25 * math.pi / 180,
+      );
+      pose.setRotation(
+        spineIdx,
+        spineBend.x,
+        spineBend.y,
+        spineBend.z,
+        spineBend.w,
+      );
+      pose.setTranslation(armIdx, 0.25, 0.1, 0.0);
+      binding.commitPose(pose);
+      expect(nodeTrs(nodes[2])[0], closeTo(0.25, 1e-5));
+      expectRotationEquivalent(nodeRotation(nodes[1]), <double>[
+        spineBend.x,
+        spineBend.y,
+        spineBend.z,
+        spineBend.w,
+      ]);
+      for (var i = 0; i < 10; i++) {
+        expect(nodeTrs(wrapper)[i], closeTo(wrapperBefore[i], 1e-9));
+        expect(nodeTrs(socket)[i], closeTo(socketBefore[i], 1e-9));
+      }
+      binding.resetToRest();
+      for (var i = 0; i < nodes.length; i++) {
+        final actual = nodeTrs(nodes[i]);
+        for (var k = 0; k < 10; k++) {
+          expect(actual[k], closeTo(original[i][k], 1e-6));
+        }
+      }
+      binding.detach();
+    },
+  );
 }
 
 List<String> diagnosticCodesLater(void Function() action) {

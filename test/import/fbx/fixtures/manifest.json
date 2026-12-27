@@ -1,0 +1,993 @@
+{
+  "schemaVersion": 1,
+  "generator": "tool/blender/generate_fbx_fixtures.py",
+  "generatedWithBlenderVersion": "4.2.2 LTS",
+  "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+  "axes": {
+    "rightAxis": "+X",
+    "upAxis": "+Z",
+    "forwardAxis": "+Y",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0
+  },
+  "units": {
+    "unitScaleMetres": 1.0
+  },
+  "notes": "Synthetic fixtures authored from scratch. FBX header timestamps may change hashes when regenerated; manifest hashes always match the committed files.",
+  "fixtures": [
+    {
+      "id": "skinned_character",
+      "file": "skinned_character.fbx",
+      "kind": "skinned",
+      "description": "14-bone Mixamo-namespaced rig with a two-material skinned body (multi-bone weights, non-animated cape/toe bones) and one embedded action.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 30.0,
+      "fpsBase": 1.0,
+      "frameCount": 31,
+      "duration": 1.0,
+      "joints": 14,
+      "authoredJointNames": [
+        "mixamorig:Hips",
+        "mixamorig:Spine",
+        "mixamorig:Head",
+        "mixamorig:LeftArm",
+        "mixamorig:LeftHand",
+        "mixamorig:RightArm",
+        "mixamorig:RightHand",
+        "mixamorig:Cape",
+        "mixamorig:LeftLeg",
+        "mixamorig:LeftFoot",
+        "mixamorig:LeftToe",
+        "mixamorig:RightLeg",
+        "mixamorig:RightFoot",
+        "mixamorig:RightToe"
+      ],
+      "canonicalJointNames": [
+        "Hips",
+        "Spine",
+        "Head",
+        "LeftArm",
+        "LeftHand",
+        "RightArm",
+        "RightHand",
+        "Cape",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToe",
+        "RightLeg",
+        "RightFoot",
+        "RightToe"
+      ],
+      "boneParents": {
+        "Hips": null,
+        "Spine": "Hips",
+        "Head": "Spine",
+        "LeftArm": "Spine",
+        "LeftHand": "LeftArm",
+        "RightArm": "Spine",
+        "RightHand": "RightArm",
+        "Cape": "Spine",
+        "LeftLeg": "Hips",
+        "LeftFoot": "LeftLeg",
+        "LeftToe": "LeftFoot",
+        "RightLeg": "Hips",
+        "RightFoot": "RightLeg",
+        "RightToe": "RightFoot"
+      },
+      "namespace": "mixamorig:",
+      "nonAnimatedBones": [
+        "mixamorig:Cape",
+        "mixamorig:LeftToe",
+        "mixamorig:RightToe"
+      ],
+      "materials": [
+        "BodyMat",
+        "AccentMat"
+      ],
+      "vertexCount": 112,
+      "polygonCount": 84,
+      "boneRollRadians": {
+        "Hips": 0.35,
+        "Spine": -0.25,
+        "Head": 0.1,
+        "LeftArm": 0.6,
+        "LeftHand": 0.0,
+        "RightArm": -0.6,
+        "RightHand": 0.0,
+        "Cape": 0.2,
+        "LeftLeg": 0.2,
+        "LeftFoot": 0.0,
+        "LeftToe": 0.0,
+        "RightLeg": -0.2,
+        "RightFoot": 0.0,
+        "RightToe": 0.0
+      },
+      "actions": [
+        {
+          "name": "SkinnedWave",
+          "rawName": "MixamoRig|MixamoRig|SkinnedWave",
+          "embedded": true,
+          "frameCount": 31,
+          "duration": 1.0,
+          "fps": 30.0,
+          "peakFrame": 15
+        }
+      ],
+      "landmarks": {
+        "endpoints": [
+          0,
+          30
+        ],
+        "extrema": [
+          15
+        ],
+        "interior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      "expected": {
+        "embeddedTakes": [
+          "SkinnedWave"
+        ],
+        "characterMesh": true,
+        "skins": 1
+      },
+      "sha256": "6509c3a74c68a855a725917c56ce0ec987fbabb9fbcd4fb49ad8858a94d87e4f",
+      "bytes": 162428
+    },
+    {
+      "id": "take_plain_30fps",
+      "file": "take_plain_30fps.fbx",
+      "kind": "animation_only",
+      "description": "Unskinned 14-bone rig with one action at 30 fps over 46 frames (1.5 s) and no Mixamo namespace.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 30.0,
+      "fpsBase": 1.0,
+      "frameCount": 46,
+      "duration": 1.5,
+      "joints": 14,
+      "authoredJointNames": [
+        "Hips",
+        "Spine",
+        "Head",
+        "LeftArm",
+        "LeftHand",
+        "RightArm",
+        "RightHand",
+        "Cape",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToe",
+        "RightLeg",
+        "RightFoot",
+        "RightToe"
+      ],
+      "canonicalJointNames": [
+        "Hips",
+        "Spine",
+        "Head",
+        "LeftArm",
+        "LeftHand",
+        "RightArm",
+        "RightHand",
+        "Cape",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToe",
+        "RightLeg",
+        "RightFoot",
+        "RightToe"
+      ],
+      "boneParents": {
+        "Hips": null,
+        "Spine": "Hips",
+        "Head": "Spine",
+        "LeftArm": "Spine",
+        "LeftHand": "LeftArm",
+        "RightArm": "Spine",
+        "RightHand": "RightArm",
+        "Cape": "Spine",
+        "LeftLeg": "Hips",
+        "LeftFoot": "LeftLeg",
+        "LeftToe": "LeftFoot",
+        "RightLeg": "Hips",
+        "RightFoot": "RightLeg",
+        "RightToe": "RightFoot"
+      },
+      "namespace": null,
+      "nonAnimatedBones": [
+        "Cape",
+        "LeftToe",
+        "RightToe"
+      ],
+      "actions": [
+        {
+          "name": "PlainMarch",
+          "rawName": "PlainRig|PlainRig|PlainMarch",
+          "embedded": false,
+          "frameCount": 46,
+          "duration": 1.5,
+          "fps": 30.0,
+          "peakFrame": 22
+        }
+      ],
+      "landmarks": {
+        "endpoints": [
+          0,
+          45
+        ],
+        "extrema": [
+          22
+        ],
+        "interior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44
+        ]
+      },
+      "expected": {
+        "embeddedTakes": [],
+        "characterMesh": false,
+        "skins": 0
+      },
+      "sha256": "f8f23b70e537e888823c326aee68d6863ab9d691308bd1c8953d4445588b0125",
+      "bytes": 147420
+    },
+    {
+      "id": "take_fractional_fps",
+      "file": "take_fractional_fps.fbx",
+      "kind": "animation_only",
+      "description": "Unskinned 14-bone rig with a mixamorig1: namespace and one action at fractional 30/1.001 fps over 49 frames (~1.6016 s).",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 29.970029970029973,
+      "fpsBase": 1.001,
+      "frameCount": 49,
+      "duration": 1.6016,
+      "joints": 14,
+      "authoredJointNames": [
+        "mixamorig1:Hips",
+        "mixamorig1:Spine",
+        "mixamorig1:Head",
+        "mixamorig1:LeftArm",
+        "mixamorig1:LeftHand",
+        "mixamorig1:RightArm",
+        "mixamorig1:RightHand",
+        "mixamorig1:Cape",
+        "mixamorig1:LeftLeg",
+        "mixamorig1:LeftFoot",
+        "mixamorig1:LeftToe",
+        "mixamorig1:RightLeg",
+        "mixamorig1:RightFoot",
+        "mixamorig1:RightToe"
+      ],
+      "canonicalJointNames": [
+        "Hips",
+        "Spine",
+        "Head",
+        "LeftArm",
+        "LeftHand",
+        "RightArm",
+        "RightHand",
+        "Cape",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToe",
+        "RightLeg",
+        "RightFoot",
+        "RightToe"
+      ],
+      "boneParents": {
+        "Hips": null,
+        "Spine": "Hips",
+        "Head": "Spine",
+        "LeftArm": "Spine",
+        "LeftHand": "LeftArm",
+        "RightArm": "Spine",
+        "RightHand": "RightArm",
+        "Cape": "Spine",
+        "LeftLeg": "Hips",
+        "LeftFoot": "LeftLeg",
+        "LeftToe": "LeftFoot",
+        "RightLeg": "Hips",
+        "RightFoot": "RightLeg",
+        "RightToe": "RightFoot"
+      },
+      "namespace": "mixamorig1:",
+      "nonAnimatedBones": [
+        "mixamorig1:Cape",
+        "mixamorig1:LeftToe",
+        "mixamorig1:RightToe"
+      ],
+      "actions": [
+        {
+          "name": "FractionalSprint",
+          "rawName": "FractionalRig|FractionalRig|FractionalSprint",
+          "embedded": false,
+          "frameCount": 49,
+          "duration": 1.6016,
+          "fps": 29.970029970029973,
+          "peakFrame": 24
+        }
+      ],
+      "landmarks": {
+        "endpoints": [
+          0,
+          48
+        ],
+        "extrema": [
+          24
+        ],
+        "interior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ]
+      },
+      "expected": {
+        "embeddedTakes": [],
+        "characterMesh": false,
+        "skins": 0
+      },
+      "sha256": "d270b16f53aa09eb07f57a8e9a125b78921f2c35092e32f737af6203d9bb1852",
+      "bytes": 150252
+    },
+    {
+      "id": "multi_take",
+      "file": "multi_take.fbx",
+      "kind": "animation_only_multi",
+      "description": "Three-bone rig with two actions at 25 fps and different durations; exercises take selection and non-30 fps sampling.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 25.0,
+      "fpsBase": 1.0,
+      "frameCount": 26,
+      "duration": 1.0,
+      "joints": 3,
+      "authoredJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "canonicalJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "namespace": null,
+      "actions": [
+        {
+          "name": "MultiOne",
+          "rawName": "MultiRig|MultiRig|MultiOne",
+          "embedded": false,
+          "frameCount": 16,
+          "duration": 0.6,
+          "fps": 25.0,
+          "peakFrame": 7
+        },
+        {
+          "name": "MultiTwo",
+          "rawName": "MultiRig|MultiRig|MultiTwo",
+          "embedded": false,
+          "frameCount": 26,
+          "duration": 1.0,
+          "fps": 25.0,
+          "peakFrame": 12
+        }
+      ],
+      "expected": {
+        "takes": [
+          "MultiOne",
+          "MultiTwo"
+        ],
+        "characterMesh": false,
+        "skins": 0
+      },
+      "sha256": "04043e2943cfe38b639d5cbd7dd5f43825290eeb2f9e1879b986c8cca8817bbe",
+      "bytes": 69068
+    },
+    {
+      "id": "ambiguous_rigs",
+      "file": "ambiguous_rigs.fbx",
+      "kind": "ambiguous_armatures",
+      "description": "Two armatures (RigA skinned 2-bone, RigB unskinned 3-bone) with one action each; requires explicit armature selection.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 30.0,
+      "fpsBase": 1.0,
+      "joints": [
+        2,
+        3
+      ],
+      "actionNames": [
+        "TakeA",
+        "TakeB"
+      ],
+      "rigNames": [
+        "RigA",
+        "RigB"
+      ],
+      "expected": {
+        "error": "ambiguous_armature",
+        "selectedRigB": {
+          "joints": 3,
+          "takes": [
+            "TakeB"
+          ]
+        },
+        "selectedRigA": {
+          "joints": 2,
+          "takes": [
+            "TakeA"
+          ],
+          "mesh": true
+        }
+      },
+      "sha256": "8c39847362f14cc88530b3d750b6b0c1898d9912490af3dfe01274e48bac65d2",
+      "bytes": 64796
+    },
+    {
+      "id": "ambiguous_takes",
+      "file": "ambiguous_takes.fbx",
+      "kind": "ambiguous_takes",
+      "description": "Single armature with two actions that derive the same take name after stripping the importer armature prefix; requires explicit raw action selection.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 30.0,
+      "fpsBase": 1.0,
+      "joints": 2,
+      "authoredActionNames": [
+        "DupTake",
+        "DupRig|DupTake"
+      ],
+      "expected": {
+        "error": "ambiguous_take",
+        "derivedTakeName": "DupTake",
+        "rawActionNames": [
+          "DupRig|DupRig|DupRig|DupTake",
+          "DupRig|DupRig|DupTake"
+        ],
+        "frameCountsByRawName": {
+          "DupRig|DupRig|DupTake": 9,
+          "DupRig|DupRig|DupRig|DupTake": 13
+        }
+      },
+      "sha256": "9a961ec8086da32b638929cb37a9f4907d79489a25b0e7a201ef19df23fb2110",
+      "bytes": 49420
+    },
+    {
+      "id": "namespace_collision",
+      "file": "namespace_collision.fbx",
+      "kind": "namespace_collision",
+      "description": "Two root bones named Hips and mixamorig:Hips; profile mixamo collides until sourceRigOverrides renames one explicitly.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 30.0,
+      "fpsBase": 1.0,
+      "joints": 2,
+      "authoredJointNames": [
+        "Hips",
+        "mixamorig:Hips"
+      ],
+      "rawNames": [
+        "Hips",
+        "mixamorig:Hips"
+      ],
+      "expected": {
+        "error": "namespace_collision",
+        "rawProfileIds": [
+          "Hips",
+          "mixamorig:Hips"
+        ],
+        "override": {
+          "mixamorig:Hips": "MixamoHips"
+        },
+        "overriddenIds": [
+          "Hips",
+          "MixamoHips"
+        ]
+      },
+      "sha256": "4d0a913eedb1502c24e70e18b240eab7a0c5cb4295ebfd088365ba2cc8685735",
+      "bytes": 30268
+    },
+    {
+      "id": "prepost_base",
+      "file": "prepost_base.fbx",
+      "description": "Three-bone control rig without active PreRotation/PostRotation metadata; control for prepost_rotation.fbx.",
+      "prePostRotation": null,
+      "kind": "animation_only",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 30.0,
+      "fpsBase": 1.0,
+      "frameCount": 11,
+      "duration": 0.3333333333333333,
+      "joints": 3,
+      "authoredJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "canonicalJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "boneParents": {
+        "Root": null,
+        "Mid": "Root",
+        "Tip": "Mid"
+      },
+      "namespace": null,
+      "actions": [
+        {
+          "name": "PrePostTake",
+          "rawName": "PrePostRig|PrePostRig|PrePostTake",
+          "embedded": false,
+          "frameCount": 11,
+          "duration": 0.3333333333333333,
+          "fps": 30.0,
+          "peakFrame": 5
+        }
+      ],
+      "landmarks": {
+        "endpoints": [
+          0,
+          10
+        ],
+        "extrema": [
+          5
+        ],
+        "interior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "expected": {
+        "embeddedTakes": [],
+        "characterMesh": false,
+        "skins": 0
+      },
+      "sha256": "be1d3e2574e23ac785e97d790781e09d9ad08f4ec60e6f57c37f8ba3e55e9e96",
+      "bytes": 38236
+    },
+    {
+      "id": "prepost_rotation",
+      "file": "prepost_rotation.fbx",
+      "description": "Same authored rig/action as prepost_base.fbx after binary FBX metadata injection: Model Mid carries RotationActive=true, PreRotation=(0,0,30) deg, PostRotation=(0,0,-20) deg.",
+      "prePostRotation": {
+        "bone": "Mid",
+        "rawBone": "Mid",
+        "rotationActive": true,
+        "preRotationDegrees": [
+          0.0,
+          0.0,
+          30.0
+        ],
+        "postRotationDegrees": [
+          0.0,
+          0.0,
+          -20.0
+        ],
+        "rotationPivot": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "kind": "animation_only",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 30.0,
+      "fpsBase": 1.0,
+      "frameCount": 11,
+      "duration": 0.3333333333333333,
+      "joints": 3,
+      "authoredJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "canonicalJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "boneParents": {
+        "Root": null,
+        "Mid": "Root",
+        "Tip": "Mid"
+      },
+      "namespace": null,
+      "actions": [
+        {
+          "name": "PrePostTake",
+          "rawName": "PrePostRig|PrePostRig|PrePostTake",
+          "embedded": false,
+          "frameCount": 11,
+          "duration": 0.3333333333333333,
+          "fps": 30.0,
+          "peakFrame": 5
+        }
+      ],
+      "landmarks": {
+        "endpoints": [
+          0,
+          10
+        ],
+        "extrema": [
+          5
+        ],
+        "interior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "expected": {
+        "embeddedTakes": [],
+        "characterMesh": false,
+        "skins": 0
+      },
+      "sha256": "94217b55ad1f912596f6ec77ad6513dfc22ff70b0c8dc65e4260e53bba0897d6",
+      "bytes": 45804
+    },
+    {
+      "id": "object_animated",
+      "file": "object_animated.fbx",
+      "kind": "object_animation",
+      "description": "Three-bone rig at 24 fps whose action animates the armature object transform (location/rotation_euler) and pose bones; proves the bridge samples the evaluated depsgraph including object-level and parent-chain animation.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "fps": 24.0,
+      "fpsBase": 1.0,
+      "frameCount": 13,
+      "duration": 0.5,
+      "joints": 3,
+      "authoredJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "canonicalJointNames": [
+        "Root",
+        "Mid",
+        "Tip"
+      ],
+      "boneParents": {
+        "Root": null,
+        "Mid": "Root",
+        "Tip": "Mid"
+      },
+      "namespace": null,
+      "objectAnimated": true,
+      "objectLevelChannels": [
+        "location",
+        "rotation_euler"
+      ],
+      "objectLocationPeakSource": [
+        0.4,
+        0.2,
+        0.05
+      ],
+      "objectRotationPeakRadiansZ": 0.35,
+      "actions": [
+        {
+          "name": "ObjectAndBoneTake",
+          "rawName": "ObjectAnimRig|ObjectAnimRig|ObjectAndBoneTake",
+          "embedded": false,
+          "frameCount": 13,
+          "duration": 0.5,
+          "fps": 24.0,
+          "peakFrame": 6
+        }
+      ],
+      "landmarks": {
+        "endpoints": [
+          0,
+          12
+        ],
+        "extrema": [
+          6
+        ],
+        "interior": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "expected": {
+        "embeddedTakes": [],
+        "characterMesh": false,
+        "skins": 0,
+        "objectLevelAnimated": true
+      },
+      "sha256": "790e84e656e45c1d6cce11833930b96a72d9c96b147d06a46c60b2ef54f1bf59",
+      "bytes": 39132
+    },
+    {
+      "id": "no_armature",
+      "file": "no_armature.fbx",
+      "kind": "no_armature",
+      "description": "Mesh-only FBX without an armature.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "joints": 0,
+      "expected": {
+        "error": "no_armature"
+      },
+      "sha256": "ba278264ae4bbf0177a6b339fdeecddc9f1a5569bf2809c1f029c379c7969f58",
+      "bytes": 11164
+    },
+    {
+      "id": "malformed",
+      "file": "malformed.fbx",
+      "kind": "malformed",
+      "description": "Authored non-FBX bytes used for failed-import tests.",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion by tool/blender/generate_fbx_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "source": "tool/blender/generate_fbx_fixtures.py",
+      "axes": {
+        "rightAxis": "+X",
+        "upAxis": "+Z",
+        "forwardAxis": "+Y",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0
+      },
+      "units": {
+        "unitScaleMetres": 1.0
+      },
+      "joints": 0,
+      "expected": {
+        "error": "import_failed"
+      },
+      "sha256": "da0ba3f2561f7f71e68767fd8452c8160dc2c7600416e1144f1a65c28def24b8",
+      "bytes": 60
+    }
+  ]
+}

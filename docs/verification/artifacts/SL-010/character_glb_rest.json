@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "skinned_character",
+  "fixtureSha256": "6509c3a74c68a855a725917c56ce0ec987fbabb9fbcd4fb49ad8858a94d87e4f",
+  "sourceBasis": {
+    "rightAxis": "+X",
+    "upAxis": "+Z",
+    "forwardAxis": "+Y",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0,
+    "facingOffsetRadians": 0.0
+  },
+  "glbBytes": 22308,
+  "glbSha256": "5fc6bea81935e9c51abdad192b1dab9a6618e9aacb9eaf4e96e413bc5bc7e926",
+  "skinPaletteCount": 1,
+  "jointsCompared": 14,
+  "meshNode": "Body",
+  "maxJointWorldMatrixElementDelta": 2.7331043978799153e-7,
+  "maxJointPositionDeltaMetres": 2.762079763580532e-7,
+  "maxJointRotationErrorDegrees": 0.000011326587362040637,
+  "maxJointScaleDelta": 8.268513151943324e-8,
+  "maxBindProductError": 3.047148563473101e-7,
+  "conversion": "glb world = source-basis-to-glTF basis conversion * SourceAsset source-basis rest world (before SL-012 normalization)",
+  "notes": "GLB node-hierarchy world rest and skin inverse bind matrices are consistent with the SourceAsset source-basis skeleton rest pose (world matrices match before basis conversion). Local joint frames may be rest-corrected when SL-012 derives the canonical target skeleton from the exported character GLB. FBX-to-GLB binding/render end-to-end validation is outside SL-010 scope and owned by SL-016."
+}

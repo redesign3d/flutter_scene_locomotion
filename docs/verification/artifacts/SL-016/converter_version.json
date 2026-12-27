@@ -1,0 +1,57 @@
+{
+  "changedCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_conv_yaf0k7gy/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_conv_yaf0k7gy/out",
+  "changedDependencyCategories": {
+    "character:character": [
+      "converterVersions"
+    ],
+    "clip:idle": [
+      "converterVersions"
+    ],
+    "clip:run": [
+      "converterVersions"
+    ],
+    "clip:walk": [
+      "converterVersions"
+    ],
+    "skeleton:skeleton": [
+      "converterVersions"
+    ]
+  },
+  "converterVersionsAfter": {
+    "bvhParser": "1",
+    "compressor": "1",
+    "contactDetector": "1",
+    "fbxBridge": "1",
+    "gltfParser": "1",
+    "importCacheSchema": "2",
+    "importConfigSchema": "1",
+    "loopRepair": "1",
+    "rootMotion": "1",
+    "skeletonNormalizer": "1"
+  },
+  "exits": [
+    0,
+    0
+  ],
+  "expectedKeys": [
+    "importConfigSchema",
+    "importCacheSchema",
+    "gltfParser",
+    "bvhParser",
+    "fbxBridge",
+    "skeletonNormalizer",
+    "rootMotion",
+    "loopRepair",
+    "contactDetector",
+    "compressor"
+  ],
+  "libraryShaSame": true,
+  "rewrittenPayloadFiles": [
+    "character.glb",
+    "clips/idle.motion",
+    "clips/run.motion",
+    "clips/walk.motion",
+    "skeleton.json"
+  ],
+  "staleCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_conv_yaf0k7gy/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_conv_yaf0k7gy/out"
+}

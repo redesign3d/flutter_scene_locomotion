@@ -1,0 +1,44 @@
+{
+  "command": {
+    "command": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/out",
+    "elapsedSeconds": 1.364,
+    "exitCode": 0,
+    "stderr": "warning: [contacts/contacts.sliding] [run] Near-ground foot landmarks moved faster than 0.5 m/s for 0.092 s (max 6.977 m/s).\nwarning: [contacts/contacts.sliding] [walk] Near-ground foot landmarks moved faster than 0.5 m/s for 1.083 s (max 2.696 m/s).\n",
+    "stdout": "imported 3 clip(s) to /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/out\nclip idle: clips/idle.motion\nclip run: clips/run.motion\nclip walk: clips/walk.motion\nreport: /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/out/import-report.json\n"
+  },
+  "inventoryAfter": {
+    "character.glb": "34065d54b746b3f88f2674837de0c5b4ba5399ee9b52560cfb32a60d4d5426e2",
+    "clips/idle.motion": "fe8ad18c57a6dfb76974bdfd0b89173808f576d06ae156dbc3e355cf0b0b3a2d",
+    "clips/run.motion": "b101053f641eec3ab028e36aa6ad4b825e821a57e55ac6a32c8948a174c49e5a",
+    "clips/walk.motion": "ba919f4323e1338b7f01f8e4d9bb5238b20c386d05da704daeff4eed2dffb453",
+    "import-report.json": "07239120538262b7a7b30a48385e63a1906082905524a8d552c299ad0d83de57",
+    "library.json": "bea91352c09c95c47601f254fe640f58e2b2a2a046b37b88ed4d1b39c27bc1a0",
+    "notes.txt": "2b8425c4d20e743705f4787b4dda39344b4242bc8636228a00b7d65378aa7694",
+    "skeleton.json": "ea74dacba33ab10da7aee9c72cbb9f13d6703dca4658821a943c51c68d2cc70c"
+  },
+  "inventoryBefore": {
+    "character.glb": "34065d54b746b3f88f2674837de0c5b4ba5399ee9b52560cfb32a60d4d5426e2",
+    "clips/idle.motion": "fe8ad18c57a6dfb76974bdfd0b89173808f576d06ae156dbc3e355cf0b0b3a2d",
+    "clips/run.motion": "b101053f641eec3ab028e36aa6ad4b825e821a57e55ac6a32c8948a174c49e5a",
+    "clips/walk.motion": "ba919f4323e1338b7f01f8e4d9bb5238b20c386d05da704daeff4eed2dffb453",
+    "import-report.json": "07239120538262b7a7b30a48385e63a1906082905524a8d552c299ad0d83de57",
+    "library.json": "bea91352c09c95c47601f254fe640f58e2b2a2a046b37b88ed4d1b39c27bc1a0",
+    "notes.txt": "2b8425c4d20e743705f4787b4dda39344b4242bc8636228a00b7d65378aa7694",
+    "skeleton.json": "ea74dacba33ab10da7aee9c72cbb9f13d6703dca4658821a943c51c68d2cc70c"
+  },
+  "libraryShaAfter": "bea91352c09c95c47601f254fe640f58e2b2a2a046b37b88ed4d1b39c27bc1a0",
+  "libraryShaBefore": "bea91352c09c95c47601f254fe640f58e2b2a2a046b37b88ed4d1b39c27bc1a0",
+  "reportShaBefore": "07239120538262b7a7b30a48385e63a1906082905524a8d552c299ad0d83de57",
+  "rewrittenOrTouched": [
+    "import-report.json",
+    "library.json"
+  ],
+  "unchangedPayloadPaths": [
+    "character.glb",
+    "skeleton.json",
+    "clips/idle.motion",
+    "clips/run.motion",
+    "clips/walk.motion",
+    "notes.txt"
+  ]
+}

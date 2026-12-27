@@ -1,0 +1,10 @@
+$ fvm flutter test test/api/dependency_check_test.dart
+00:00 +0: loading /Users/simon/development/scene_locomotion/test/api/dependency_check_test.dart
+00:00 +0: dependency boundary scanner rejects engine internals, other checkouts and escapes
+00:00 +1: dependency boundary scanner rejects non-portable imports from portable core
+00:00 +2: repository import graph all lib sources respect the allowed import graph
+00:00 +3: repository import graph runtime barrel does not transitively import IO or process code
+00:00 +4: repository import graph public consumer test imports only the public barrel
+00:00 +5: repository import graph direct dependencies cover lib imports and stay local
+00:00 +6: All tests passed!
+DEP_EXIT=0

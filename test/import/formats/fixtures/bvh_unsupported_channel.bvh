@@ -1,0 +1,9 @@
+HIERARCHY
+ROOT Hips
+{
+  OFFSET 0 0 0
+  CHANNELS 3 Zrotation Xrotation Wrotation
+}
+MOTION
+Frames: 0
+Frame Time: 0.1

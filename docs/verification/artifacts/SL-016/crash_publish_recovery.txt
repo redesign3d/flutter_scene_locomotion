@@ -1,0 +1,4 @@
+mid-publish crash exit=137 oldManifestIdlePath=.import-objects/old-fe8ad18c57a6dfb76974bdfd0b89173808f576d06ae156dbc3e355cf0b0b3a2d/clips/idle.motion oldObjectMatchesPrior=True canonicalNew=True
+recover: recover:rolledBack inventoryMatchesPrior=True
+metadata crash exit=137 libraryIsAlt=True
+recover: recover:rolledForward libraryIsAlt=True

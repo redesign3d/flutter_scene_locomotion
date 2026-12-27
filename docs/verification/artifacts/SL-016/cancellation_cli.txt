@@ -1,0 +1,6 @@
+SIGINT after 2.2s -> exit=1 elapsedAfterSigint=0.029s
+STDERR:
+error: [import/import.cancelled] Import was cancelled; previous outputs were left untouched and staging was cleaned.
+error codes: import.cancelled
+
+outputDirCreated=False stagingExists=False

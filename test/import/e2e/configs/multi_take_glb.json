@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "skeleton": "../fixtures/e2e_character.glb",
+  "animations": [
+    "../fixtures/multi_take.glb"
+  ],
+  "output": "../out/multi_take",
+  "profile": "mixamo",
+  "clips": [
+    {
+      "take": "step",
+      "clipId": "step",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "step"
+      ]
+    },
+    {
+      "take": "wave",
+      "clipId": "wave",
+      "loop": false,
+      "semanticTags": [
+        "gesture",
+        "wave"
+      ]
+    }
+  ],
+  "basis": {
+    "rightAxis": "+X",
+    "upAxis": "+Y",
+    "forwardAxis": "-Z",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0,
+    "facingOffsetRadians": 0.0
+  }
+}

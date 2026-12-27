@@ -1,0 +1,40 @@
+{
+  "cacheFile": {
+    "artifacts": 502,
+    "bytes": 7967805,
+    "sha256": "722a912c22fa54be8ad84c4ec2754f3b4f1afc22ddadc136ee567236e73ebfac"
+  },
+  "characterFile": {
+    "bytes": 4196,
+    "path": "character.glb",
+    "sha256": "34065d54b746b3f88f2674837de0c5b4ba5399ee9b52560cfb32a60d4d5426e2",
+    "sourceSha256": "34065d54b746b3f88f2674837de0c5b4ba5399ee9b52560cfb32a60d4d5426e2"
+  },
+  "clipCount": 500,
+  "coldCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/configs/batch_500_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/out",
+  "coldElapsed": 10.369,
+  "coldExit": 0,
+  "firstIds": [
+    "batch_000",
+    "batch_001",
+    "batch_002"
+  ],
+  "lastIds": [
+    "batch_498",
+    "batch_499"
+  ],
+  "outputInventoryTotals": {
+    "bytes": 12697377,
+    "clipBytes": 5152000,
+    "clipFiles": 500,
+    "files": 504
+  },
+  "uniqueClipIds": 500,
+  "warmCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/configs/batch_500_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_batch_67ctmwig/out",
+  "warmElapsed": 2.117,
+  "warmExit": 0,
+  "warmRewritten": [
+    "import-report.json",
+    "library.json"
+  ]
+}

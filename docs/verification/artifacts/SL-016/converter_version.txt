@@ -1,0 +1,2 @@
+stale converter versions simulated; rewritten=['character.glb', 'clips/idle.motion', 'clips/run.motion', 'clips/walk.motion', 'import-report.json', 'library.json', 'skeleton.json']
+categories={'character:character': ['converterVersions'], 'clip:idle': ['converterVersions'], 'clip:run': ['converterVersions'], 'clip:walk': ['converterVersions'], 'skeleton:skeleton': ['converterVersions']}

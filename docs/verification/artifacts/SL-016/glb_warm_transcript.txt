@@ -1,0 +1,13 @@
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/out
+exit=0 elapsed=1.364s
+STDOUT:
+imported 3 clip(s) to /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/out
+clip idle: clips/idle.motion
+clip run: clips/run.motion
+clip walk: clips/walk.motion
+report: /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_glb_tvwe4l2c/out/import-report.json
+
+STDERR:
+warning: [contacts/contacts.sliding] [run] Near-ground foot landmarks moved faster than 0.5 m/s for 0.092 s (max 6.977 m/s).
+warning: [contacts/contacts.sliding] [walk] Near-ground foot landmarks moved faster than 0.5 m/s for 1.083 s (max 2.696 m/s).
+

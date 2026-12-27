@@ -1,0 +1,22 @@
+{
+  "blenderVersion": "4.2.2",
+  "clips": {
+    "run": {
+      "duration": 0.6,
+      "hasRootTrack": true,
+      "leftUpperLegRotationDeltaQuarter": 0.3978015661030182,
+      "poseDeltaQuarter": 1.5274708411965918,
+      "skeletonFingerprint": "skel-v1-842935097969da53",
+      "trackCount": 40
+    },
+    "walk": {
+      "duration": 1.0,
+      "hasRootTrack": true,
+      "leftUpperLegRotationDeltaQuarter": 0.23858517176528893,
+      "poseDeltaQuarter": 0.888292640040747,
+      "skeletonFingerprint": "skel-v1-842935097969da53",
+      "trackCount": 40
+    }
+  },
+  "skeletonFingerprint": "skel-v1-842935097969da53"
+}

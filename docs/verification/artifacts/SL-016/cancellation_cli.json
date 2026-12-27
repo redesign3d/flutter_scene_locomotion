@@ -1,0 +1,11 @@
+{
+  "command": "/Users/simon/fvm/versions/3.50.4/bin/cache/dart-sdk/bin/dart bin/import.dart --config <ws>/configs/batch_500_glb.json --output <ws>/out",
+  "elapsedAfterSigintSeconds": 0.029,
+  "exitCode": 1,
+  "objectsDirExists": false,
+  "outputDirCreated": false,
+  "sigintSentAfterSeconds": 2.2,
+  "stagingDirExists": false,
+  "stderr": "error: [import/import.cancelled] Import was cancelled; previous outputs were left untouched and staging was cleaned.\nerror codes: import.cancelled\n",
+  "stdout": ""
+}

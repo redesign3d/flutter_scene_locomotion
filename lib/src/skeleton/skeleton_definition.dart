@@ -12,11 +12,13 @@ const String _transformStage = 'skeleton.transform';
 
 const int _schemaVersion = 1;
 const double _quaternionUnitTolerance = 1e-4;
+// Inputs already this close to unit length are preserved verbatim so repeated
+// JSON round-trips do not drift by 1 ulp through re-normalization.
+const double _quaternionPreserveTolerance = 1e-12;
 const double _affineTolerance = 1e-6;
 const double _shearTolerance = 1e-5;
 const double _singularScaleTolerance = 1e-12;
 const double _singularRelativeTolerance = 1e-12;
-const double _restEpsilon = 1e-9;
 
 /// One immutable joint in canonical runtime order.
 ///
@@ -49,6 +51,11 @@ final class SkeletonJoint {
 
   /// Local rest rotation `[x, y, z, w]`, unit length with a canonical sign
   /// (`w >= 0`; ties broken by the first non-zero component being positive).
+  ///
+  /// Inputs already within 1e-12 of unit norm are preserved verbatim (after
+  /// canonical sign and `-0.0` cleanup) so `toJson`/`fromJson` round-trips are
+  /// idempotent; inputs within 1e-4 of unit but outside 1e-12 are normalized
+  /// once on build.
   final List<double> restRotation;
 
   /// Local rest scale `[x, y, z]`.
@@ -153,6 +160,9 @@ final class SkeletonCompatibility {
     required this.maxRestScaleDelta,
   });
 
+  /// True when fingerprints are equal, or when topology/ordered ids/parents
+  /// match and every rest delta is within the float32 precision budgets on
+  /// [SkeletonDefinition]; compatible reports always have empty [diagnostics].
   final bool compatible;
   final String leftFingerprint;
   final String rightFingerprint;
@@ -167,6 +177,8 @@ final class SkeletonCompatibility {
   final double maxRestRotationDegrees;
   final double maxRestScaleDelta;
 
+  /// True when [compatible] is false; direct binding should be replaced by
+  /// retargeting to the target skeleton.
   bool get requiresRetargeting => !compatible;
 
   Map<String, Object?> toJson() => <String, Object?>{
@@ -209,6 +221,15 @@ final class SkeletonDefinition {
   /// Canonical runtime units and basis baked into every fingerprint.
   static const String canonicalUnits =
       'metres,radians,right-handed,+Y-up,-Z-forward';
+
+  /// Direct-binding rest translation tolerance (0.1 mm / contract budget).
+  static const double compatibilityTranslationToleranceMetres = 1e-4;
+
+  /// Direct-binding rest rotation tolerance (0.05 degrees / contract budget).
+  static const double compatibilityRotationToleranceDegrees = 0.05;
+
+  /// Direct-binding rest scale tolerance (contract budget).
+  static const double compatibilityScaleTolerance = 1e-4;
 
   final String fingerprint;
   final List<SkeletonJoint> joints;
@@ -888,13 +909,20 @@ final class SkeletonDefinition {
   }
 
   /// Compares this skeleton (expected) with [other] (target) for direct
-  /// binding. `compatible` is exactly fingerprint equality and this method
-  /// never throws for a mismatch; it returns an immutable report whose
-  /// diagnostics (stage `skeleton.compatibility`, severity error) explain
-  /// topology, parent and rest differences and carry retargeting remediation.
-  /// Bindings can surface [SkeletonCompatibility.diagnostics] directly or call
-  /// [requireCompatible]. Identical fingerprints yield an empty diagnostic list
-  /// and zero deltas.
+  /// binding. This method never throws for a mismatch; it returns an immutable
+  /// report with the measured max rest deltas. `compatible` is true when
+  /// fingerprints are equal, or when the canonical topology/ordered ids/parents
+  /// match and every joint's rest deltas are within the documented budgets:
+  /// translation <= [compatibilityTranslationToleranceMetres] (0.1 mm),
+  /// rotation <= [compatibilityRotationToleranceDegrees] (0.05 deg), and scale
+  /// <= [compatibilityScaleTolerance]. The tolerances absorb float32 scene-node
+  /// TRS quantization for direct binding even when the exact fingerprint differs
+  /// by representation rounding; clip/manifest compatibility still uses exact
+  /// [fingerprint] equality. Compatible reports have no diagnostics (measured
+  /// max deltas may still be non-zero); material rest changes or topology/id/
+  /// parent mismatches produce stage `skeleton.compatibility` error diagnostics
+  /// (incompatible_topology, incompatible_parent, incompatible_rest) with
+  /// retargeting remediation.
   SkeletonCompatibility compareCompatibility(SkeletonDefinition other) {
     if (fingerprint == other.fingerprint) {
       return SkeletonCompatibility(
@@ -908,8 +936,9 @@ final class SkeletonDefinition {
       );
     }
     const remediation =
-        'Direct binding requires an identical skeleton fingerprint. Retarget '
-        'the motion to the target skeleton instead of binding it directly.';
+        'Direct binding requires matching topology and rest transforms within '
+        'float32 scene precision. Retarget the motion to the target skeleton '
+        'instead of binding it directly.';
     final diagnostics = <Diagnostic>[];
     var maxTranslation = 0.0;
     var maxRotationDegrees = 0.0;
@@ -981,9 +1010,9 @@ final class SkeletonDefinition {
         maxTranslation = math.max(maxTranslation, translationDelta);
         maxRotationDegrees = math.max(maxRotationDegrees, rotationDelta);
         maxScale = math.max(maxScale, scaleDelta);
-        if (translationDelta > _restEpsilon ||
-            rotationDelta > 1e-6 ||
-            scaleDelta > _restEpsilon) {
+        if (translationDelta > compatibilityTranslationToleranceMetres ||
+            rotationDelta > compatibilityRotationToleranceDegrees ||
+            scaleDelta > compatibilityScaleTolerance) {
           diagnostics.add(
             Diagnostic(
               stage: _compatibilityStage,
@@ -1003,25 +1032,14 @@ final class SkeletonDefinition {
         }
       }
     }
-    if (diagnostics.isEmpty) {
-      diagnostics.add(
-        Diagnostic(
-          stage: _compatibilityStage,
-          code: 'skeleton.incompatible',
-          severity: DiagnosticSeverity.error,
-          message:
-              'Skeleton fingerprints differ: "$fingerprint" (left) versus '
-              '"${other.fingerprint}" (right).',
-          resourceId: fingerprint,
-          remediation: remediation,
-        ),
-      );
-    }
+    final compatible = diagnostics.isEmpty;
     return SkeletonCompatibility(
-      compatible: false,
+      compatible: compatible,
       leftFingerprint: fingerprint,
       rightFingerprint: other.fingerprint,
-      diagnostics: List<Diagnostic>.unmodifiable(diagnostics),
+      diagnostics: compatible
+          ? const <Diagnostic>[]
+          : List<Diagnostic>.unmodifiable(diagnostics),
       maxRestTranslationDelta: maxTranslation,
       maxRestRotationDegrees: maxRotationDegrees,
       maxRestScaleDelta: maxScale,
@@ -1029,9 +1047,11 @@ final class SkeletonDefinition {
   }
 
   /// Throws [SceneLocomotionException] with the [compareCompatibility]
-  /// diagnostics unless [other] has the same fingerprint as this skeleton. Use
-  /// before direct binding; mismatch diagnostics carry retargeting remediation
-  /// and name the offending joint/parent or rest deltas.
+  /// diagnostics unless [other] is directly compatible with this skeleton
+  /// (identical fingerprints, or matching topology/ids/parents with rest deltas
+  /// within the documented float32 budgets). Use before direct binding;
+  /// mismatch diagnostics carry retargeting remediation and name the offending
+  /// joint/parent or rest deltas.
   void requireCompatible(SkeletonDefinition other) {
     final report = compareCompatibility(other);
     if (report.compatible) return;
@@ -1496,10 +1516,14 @@ List<double>? _validateRotation(
     );
     return null;
   }
-  final qx = input[0] / norm;
-  final qy = input[1] / norm;
-  final qz = input[2] / norm;
-  final qw = input[3] / norm;
+  // Preserve already-unit quaternions verbatim so repeated build/fromJson
+  // passes cannot drift components by 1 ulp; only genuinely non-unit inputs
+  // within _quaternionUnitTolerance are normalized (once).
+  final preserve = (norm - 1).abs() <= _quaternionPreserveTolerance;
+  final qx = preserve ? input[0] : input[0] / norm;
+  final qy = preserve ? input[1] : input[1] / norm;
+  final qz = preserve ? input[2] : input[2] / norm;
+  final qw = preserve ? input[3] : input[3] / norm;
   bool negate;
   if (qw < 0) {
     negate = true;

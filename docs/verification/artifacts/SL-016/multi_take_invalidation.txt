@@ -1,0 +1,7 @@
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/configs/multi_take_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/out
+$ cp extras/multi_take_step_changed.glb fixtures/multi_take.glb
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/configs/multi_take_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/out
+stepChangedFiles=['step'] stepCats=['source'] waveKeySame=True
+$ cp extras/multi_take_ref_shift.glb fixtures/multi_take.glb
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/configs/multi_take_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/out
+changedCategories={'step': ['source'], 'wave': ['source']}

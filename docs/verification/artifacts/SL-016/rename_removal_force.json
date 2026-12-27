@@ -1,0 +1,46 @@
+{
+  "afterRemovalFiles": [
+    "character.glb",
+    "clips/breath.motion",
+    "clips/user_keep.motion",
+    "clips/walk.motion",
+    "import-report.json",
+    "library.json",
+    "notes.txt",
+    "skeleton.json"
+  ],
+  "afterRenameFiles": [
+    "character.glb",
+    "clips/breath.motion",
+    "clips/run.motion",
+    "clips/user_keep.motion",
+    "clips/walk.motion",
+    "import-report.json",
+    "library.json",
+    "skeleton.json"
+  ],
+  "cacheOwnedPaths": [
+    "character.glb",
+    "clips/breath.motion",
+    "clips/walk.motion",
+    "skeleton.json"
+  ],
+  "coldCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/out",
+  "forceCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/configs/removal.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/out --force",
+  "forceExit": 0,
+  "forcePayloadLibraryHashesIdentical": true,
+  "forceReportForceFlag": true,
+  "forceRewrittenFiles": [
+    "character.glb",
+    "import-report.json",
+    "library.json",
+    "skeleton.json",
+    "clips/breath.motion",
+    "clips/walk.motion"
+  ],
+  "removalCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/configs/removal.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/out",
+  "removalExit": 0,
+  "renameCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/configs/renamed.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_rename_hfwde8gx/out",
+  "renameExit": 0,
+  "unrelatedPreserved": true
+}

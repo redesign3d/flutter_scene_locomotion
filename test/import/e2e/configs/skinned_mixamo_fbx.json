@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "skeleton": "../fixtures/fbx/mixamo_full_character.fbx",
+  "animations": [
+    "../fixtures/fbx/motions"
+  ],
+  "output": "../out/fbx_mixamo",
+  "profile": "mixamo",
+  "clips": [
+    {
+      "source": "../fixtures/fbx/motions/mixamo_walk.fbx",
+      "clipId": "walk",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "walk"
+      ]
+    },
+    {
+      "source": "../fixtures/fbx/motions/mixamo_run.fbx",
+      "clipId": "run",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "run"
+      ]
+    }
+  ]
+}

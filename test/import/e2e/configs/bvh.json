@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "skeleton": "../fixtures/e2e_character.glb",
+  "animations": [
+    "../fixtures/bvh"
+  ],
+  "output": "../out/bvh",
+  "profile": "mixamo",
+  "basis": {
+    "rightAxis": "+X",
+    "upAxis": "+Y",
+    "forwardAxis": "-Z",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0,
+    "facingOffsetRadians": 0.0
+  },
+  "clips": [
+    {
+      "source": "../fixtures/bvh/walk.bvh",
+      "clipId": "bvh_walk",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "bvh"
+      ]
+    },
+    {
+      "source": "../fixtures/bvh/run.bvh",
+      "clipId": "bvh_run",
+      "loop": true,
+      "semanticTags": [
+        "locomotion",
+        "bvh"
+      ]
+    }
+  ]
+}

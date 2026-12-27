@@ -1,0 +1,57 @@
+{
+  "cacheKeysAfter": {
+    "character:character": "65da4eaa62c241dec708b4b63d995ae6c77c60182465a921d9482925e36b85d1",
+    "clip:idle": "e2e4fee83c22a49baf8539a4c002d99871e94a09ec692363f1d7dc76f9662791",
+    "clip:run": "f77599fcc58a24863c5a2c3b572be382626359446cd3b06dda2da52d631fdf0b",
+    "clip:walk": "d97a0f52dad7f1e8f96d4205011bd5188392c1b4b7ed4d20bfd9e6de93928e78",
+    "skeleton:skeleton": "06425d0bdbe4829a7fe05c617dcaac9c4a9f901eab8aa81cd04911b06b83a403"
+  },
+  "cacheKeysBefore": {
+    "character:character": "65da4eaa62c241dec708b4b63d995ae6c77c60182465a921d9482925e36b85d1",
+    "clip:idle": "2277bb4ffe20949accc5be53fbc95b55ca8db192aad051b2ae77603079964254",
+    "clip:run": "f77599fcc58a24863c5a2c3b572be382626359446cd3b06dda2da52d631fdf0b",
+    "clip:walk": "d97a0f52dad7f1e8f96d4205011bd5188392c1b4b7ed4d20bfd9e6de93928e78",
+    "skeleton:skeleton": "06425d0bdbe4829a7fe05c617dcaac9c4a9f901eab8aa81cd04911b06b83a403"
+  },
+  "changedClipIds": [
+    "idle"
+  ],
+  "changedCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/out",
+  "clipDiffs": {
+    "idle": {
+      "after": {
+        "byteLength": 13664,
+        "contentId": "2b295140a613de5a226a8ed803f27bb408faf7240938fdcd71c81d001b62b4fb",
+        "path": "clips/idle.motion",
+        "take": "walk"
+      },
+      "before": {
+        "byteLength": 12072,
+        "contentId": "ac6e6103ddc66ac430aead78ef843ffc40e5e0e9e11dd778ee6da99dd7b2f8d4",
+        "path": "clips/idle.motion",
+        "take": "idle"
+      },
+      "cacheKeyChanged": true,
+      "changedCategories": [
+        "source",
+        "settings"
+      ]
+    }
+  },
+  "coldCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/out",
+  "filesRewrittenOrChanged": [
+    "import-report.json",
+    "library.json",
+    "clips/idle.motion"
+  ],
+  "skeletonFingerprintSame": true,
+  "unchangedFiles": [
+    "character.glb",
+    "skeleton.json",
+    "clips/run.motion",
+    "clips/walk.motion",
+    "notes.txt",
+    "clips/user_keep.motion"
+  ],
+  "unrelatedPreserved": true
+}

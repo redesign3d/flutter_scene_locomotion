@@ -1,0 +1,201 @@
+{
+  "dart": "/Users/simon/fvm/versions/3.50.4/bin/cache/dart-sdk/bin/dart",
+  "dartVersion": "Dart SDK version: 3.14.4 (stable) (Tue Dec 15 00:00:34 2026 -0800) on \"macos_arm64\"",
+  "e2eFixtures": {
+    "batch_500.glb": {
+      "byteLength": 237404,
+      "duration": 0.2,
+      "format": "glb",
+      "kind": "500-take batch source",
+      "sha256": "fd113a631dd0f022f2473a8e0471c99afe43b7f92530aa3032bf44999feb79d6",
+      "takes": 500
+    },
+    "bvh/run.bvh": {
+      "byteLength": 11140,
+      "duration": 0.6,
+      "format": "bvh",
+      "fps": 30,
+      "frames": 19,
+      "kind": "BVH motion",
+      "sha256": "9bcef339b0cb8bff174bafcf57f39ba3970e329b7a9b47d962edb2113384ed89"
+    },
+    "bvh/walk.bvh": {
+      "byteLength": 16460,
+      "duration": 1.0,
+      "format": "bvh",
+      "fps": 30,
+      "frames": 31,
+      "kind": "BVH motion",
+      "sha256": "aac2c79cc55b9b5b4a25c7fcce8a9de00fa2f4486ab5e2dc050c2e1f03b5e250"
+    },
+    "e2e_character.glb": {
+      "byteLength": 4196,
+      "format": "glb",
+      "joints": 20,
+      "kind": "skinned character",
+      "sha256": "34065d54b746b3f88f2674837de0c5b4ba5399ee9b52560cfb32a60d4d5426e2",
+      "takes": []
+    },
+    "e2e_character_rest_shift.glb": {
+      "byteLength": 4200,
+      "format": "glb",
+      "joints": 20,
+      "kind": "skinned character with shifted Hips rest height (1.125 m)",
+      "sha256": "0e536030ffa8558e3d6b3d8eb8f6a4cf2bc2744269de446b721e0bae5acd8cea",
+      "takes": []
+    },
+    "external_gltf/step.bin": {
+      "byteLength": 1784,
+      "format": "bin",
+      "kind": "external glTF binary buffer referenced by step.gltf",
+      "sha256": "e01162386b78c9b5c4867a756c712022b0981915bef3e662ec1c19921c3424f1"
+    },
+    "external_gltf/step.gltf": {
+      "byteLength": 6079,
+      "duration": 0.8,
+      "format": "gltf",
+      "fps": 10,
+      "kind": "external glTF 2.0 with step.bin",
+      "sha256": "b8f2999b9dd51fa8001aa0088be9ff53455a7ca140574570dfd191d7c12eb730",
+      "takes": [
+        "step_external"
+      ]
+    },
+    "extras/jump.glb": {
+      "byteLength": 5444,
+      "duration": 1.0,
+      "format": "glb",
+      "fps": 10,
+      "kind": "animation-only (added later)",
+      "sha256": "28f2bc388c80598ea9f9fecf9103c6cb044ce1336c074e144d6bbac3bde52520",
+      "takes": [
+        "jump"
+      ]
+    },
+    "extras/multi_take_ref_shift.glb": {
+      "byteLength": 5972,
+      "format": "glb",
+      "fps": 10,
+      "kind": "multi-take with shared reference skeleton Hips rest shifted",
+      "sha256": "f726f85746cd1f443246e3cb5c79a704ef9f2cd6793a289cb60205d36f46a66b",
+      "takes": [
+        "step",
+        "wave"
+      ]
+    },
+    "extras/multi_take_step_changed.glb": {
+      "byteLength": 5968,
+      "format": "glb",
+      "fps": 10,
+      "kind": "multi-take with only the step take modified",
+      "sha256": "ba8d4222546a86051df4494a899fdad69f24fd4d547fc949fbc45c204fc18add",
+      "takes": [
+        "step",
+        "wave"
+      ]
+    },
+    "motions/idle.glb": {
+      "byteLength": 4848,
+      "duration": 1.5,
+      "format": "glb",
+      "fps": 10,
+      "kind": "animation-only",
+      "sha256": "76848061adcf4bf30bfa7e91a1b8c0467e6817ceaf23caff82667dd26559f90f",
+      "takes": [
+        "idle"
+      ]
+    },
+    "motions/run.glb": {
+      "byteLength": 5648,
+      "duration": 0.6,
+      "format": "glb",
+      "fps": 10,
+      "kind": "animation-only",
+      "sha256": "0ab399fcacf6852d805eca2b9fc03fbd7de7a9bf69055e73ddbe36b1a94b6152",
+      "takes": [
+        "run"
+      ]
+    },
+    "motions/walk.glb": {
+      "byteLength": 6648,
+      "duration": 1.0,
+      "format": "glb",
+      "fps": 10,
+      "kind": "animation-only",
+      "sha256": "753ccfc34f3a88701588e868895ad9ba21ecedb65048d9cff06b8e634b8e4fa9",
+      "takes": [
+        "walk"
+      ]
+    },
+    "multi_take.glb": {
+      "byteLength": 5968,
+      "durations": {
+        "step": 0.8,
+        "wave": 1.2
+      },
+      "format": "glb",
+      "fps": 10,
+      "kind": "multi-take",
+      "sha256": "d048c17ac3c0aa2ce21c3706c4a47baee37765a9f6ab638163a86a70b5006319",
+      "takes": [
+        "step",
+        "wave"
+      ]
+    }
+  },
+  "fbxFixtures": {
+    "mixamo_full_character.fbx": {
+      "axes": {
+        "forwardAxis": "+Y",
+        "rightAxis": "+X",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "upAxis": "+Z"
+      },
+      "byteLength": 53036,
+      "fps": 30.0,
+      "joints": 20,
+      "kind": "skinned Mixamo-namespaced base character",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion SL-016 by test/import/e2e/support/generate_fbx_e2e_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "sha256": "520ff1818a8e4e288c5c001b797dd19d8344fccd5e257650be3baec421b2db6e"
+    },
+    "motions/mixamo_run.fbx": {
+      "action": "MixamoRun",
+      "axes": {
+        "forwardAxis": "+Y",
+        "rightAxis": "+X",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "upAxis": "+Z"
+      },
+      "byteLength": 165644,
+      "duration": 0.6,
+      "fps": 30.0,
+      "frameCount": 19,
+      "joints": 20,
+      "kind": "animation-only FBX",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion SL-016 by test/import/e2e/support/generate_fbx_e2e_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "sha256": "3473f6d8932aafb47f709519af39cd7b40000315067cb9451d406d3b0c982868"
+    },
+    "motions/mixamo_walk.fbx": {
+      "action": "MixamoWalk",
+      "axes": {
+        "forwardAxis": "+Y",
+        "rightAxis": "+X",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "upAxis": "+Z"
+      },
+      "byteLength": 188700,
+      "duration": 1.0,
+      "fps": 30.0,
+      "frameCount": 31,
+      "joints": 20,
+      "kind": "animation-only FBX",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion SL-016 by test/import/e2e/support/generate_fbx_e2e_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "sha256": "316058d1d884c7bc2fe467951ccee7255d602c0691d17c3a3a74ae04a465d987"
+    }
+  },
+  "repository": "/Users/simon/development/scene_locomotion",
+  "rights": "CC0-1.0 authored synthetic data"
+}

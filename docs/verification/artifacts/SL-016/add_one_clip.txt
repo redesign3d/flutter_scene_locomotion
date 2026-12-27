@@ -1,0 +1,3 @@
+clips ['idle', 'run', 'walk'] -> ['idle', 'jump', 'run', 'walk']
+existing files unchanged={'character.glb': True, 'skeleton.json': True, 'clips/idle.motion': True, 'clips/run.motion': True, 'clips/walk.motion': True, 'notes.txt': True}
+new clip bytes=12056

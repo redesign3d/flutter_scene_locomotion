@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scene_locomotion/src/core/diagnostics.dart';
@@ -764,6 +765,185 @@ void main() {
     });
   });
 
+  group('SL-003 quaternion round-trip idempotence', () {
+    SkeletonDefinition buildSingleRotation(List<double> rotation) {
+      return SkeletonDefinition.build(
+        joints: <SkeletonJointInput>[
+          SkeletonJointInput(
+            id: 'root',
+            name: 'Root',
+            path: 'Root',
+            restTranslation: const <double>[0, 0, 0],
+            restRotation: rotation,
+            restScale: const <double>[1, 1, 1],
+          ),
+        ],
+      );
+    }
+
+    void expectIdempotentRoundTrip(List<double> input, {String? label}) {
+      final reason = label ?? 'q=$input';
+      final built = buildSingleRotation(input);
+      final stored = built[0].restRotation;
+      expect(stored, hasLength(4), reason: reason);
+      expect(stored.every((value) => value.isFinite), isTrue, reason: reason);
+      final norm = math.sqrt(
+        stored[0] * stored[0] +
+            stored[1] * stored[1] +
+            stored[2] * stored[2] +
+            stored[3] * stored[3],
+      );
+      expect((norm - 1).abs(), lessThanOrEqualTo(1e-12), reason: reason);
+      if (stored[3] != 0) {
+        expect(stored[3], greaterThan(0), reason: '$reason canonical w');
+      } else {
+        final firstNonZero = stored
+            .take(3)
+            .firstWhere((component) => component != 0);
+        expect(firstNonZero, greaterThan(0), reason: '$reason tie-break');
+      }
+      final json1 = jsonEncode(built.toJson());
+      final rebuilt = SkeletonDefinition.fromJson(
+        jsonDecode(json1) as Map<String, Object?>,
+      );
+      expect(rebuilt[0].restRotation, stored, reason: '$reason stored drift');
+      expect(rebuilt.fingerprint, built.fingerprint, reason: '$reason fp');
+      final json2 = jsonEncode(rebuilt.toJson());
+      expect(json2, json1, reason: '$reason json drift');
+      final third = SkeletonDefinition.fromJson(
+        jsonDecode(json2) as Map<String, Object?>,
+      );
+      expect(third[0].restRotation, stored, reason: '$reason third drift');
+      expect(third.fingerprint, built.fingerprint, reason: '$reason 3rd fp');
+    }
+
+    test(
+      'arbitrary unit and w-near-zero quaternions round-trip idempotently',
+      () {
+        final known = <List<double>>[
+          // Regressions for old always-divide-by-norm behavior (fingerprint
+          // mismatch on fromJson for non-axis normalized quaternions).
+          <double>[
+            0.5050690295939699,
+            0.5337461005479683,
+            0.43968226594909016,
+            -0.5164299376534217,
+          ],
+          <double>[
+            -0.25804635202040216,
+            0.606631644974029,
+            -0.33978473828885725,
+            -0.6707879390321796,
+          ],
+          <double>[
+            0.5050690295939699,
+            -0.5337461005479683,
+            -0.43968226594909016,
+            -0.5164299376534217,
+          ],
+          qRotZ90,
+          qRotX90,
+          // w == 0 (180-degree rotations) and exact/near-zero sign ties.
+          <double>[0.6, 0.8, 0, 0],
+          <double>[0, 1, 0, 0],
+          <double>[0, 0, -1, 0],
+          <double>[1, 0, 0, 1e-16],
+          <double>[1, 0, 0, -1e-16],
+          <double>[0.7071067811865476, 0.7071067811865476, 0, 1e-16],
+          <double>[0.7071067811865476, 0.7071067811865476, 0, -1e-16],
+          <double>[0.7071067811865476, 0.7071067811865476, 0, 0],
+        ];
+        for (final q in known) {
+          expectIdempotentRoundTrip(q);
+          expectIdempotentRoundTrip(<double>[
+            -q[0],
+            -q[1],
+            -q[2],
+            -q[3],
+          ], label: 'negated $q');
+        }
+
+        final random = math.Random(0x5EED003);
+        for (var i = 0; i < 128; i++) {
+          final raw = <double>[
+            for (var k = 0; k < 4; k++) random.nextDouble() * 2 - 1,
+          ];
+          final norm = math.sqrt(
+            raw[0] * raw[0] +
+                raw[1] * raw[1] +
+                raw[2] * raw[2] +
+                raw[3] * raw[3],
+          );
+          final unit = <double>[for (final x in raw) x / norm];
+          expectIdempotentRoundTrip(unit, label: 'random[$i] q=$unit');
+          expectIdempotentRoundTrip(<double>[
+            -unit[0],
+            -unit[1],
+            -unit[2],
+            -unit[3],
+          ], label: 'random[$i] -q');
+        }
+      },
+    );
+
+    test('sign-flipped non-axis pairs canonicalize identically', () {
+      final random = math.Random(0x51A03);
+      for (var i = 0; i < 32; i++) {
+        final raw = <double>[
+          for (var k = 0; k < 4; k++) random.nextDouble() * 2 - 1,
+        ];
+        var norm = math.sqrt(
+          raw[0] * raw[0] + raw[1] * raw[1] + raw[2] * raw[2] + raw[3] * raw[3],
+        );
+        if (norm < 1e-3) norm = 1;
+        final unit = <double>[for (final x in raw) x / norm];
+        final positive = buildSingleRotation(unit);
+        final negative = buildSingleRotation(<double>[
+          -unit[0],
+          -unit[1],
+          -unit[2],
+          -unit[3],
+        ]);
+        expect(
+          negative[0].restRotation,
+          positive[0].restRotation,
+          reason: 'pair $i',
+        );
+        expect(negative.fingerprint, positive.fingerprint, reason: 'pair $i');
+      }
+    });
+
+    test('non-unit inputs within tolerance normalize once and round-trip', () {
+      final base = <double>[
+        0.5050690295939699,
+        0.5337461005479683,
+        0.43968226594909016,
+        -0.5164299376534217,
+      ];
+      for (final scale in <double>[1.00005, 0.99995, 1.00001]) {
+        final scaled = <double>[for (final x in base) x * scale];
+        final built = buildSingleRotation(scaled);
+        final stored = built[0].restRotation;
+        // Normalization happened once (raw scaled values are not preserved).
+        expect(stored, isNot(scaled));
+        final norm = math.sqrt(
+          stored[0] * stored[0] +
+              stored[1] * stored[1] +
+              stored[2] * stored[2] +
+              stored[3] * stored[3],
+        );
+        expect((norm - 1).abs(), lessThanOrEqualTo(1e-12));
+        final json1 = jsonEncode(built.toJson());
+        final rebuilt = SkeletonDefinition.fromJson(
+          jsonDecode(json1) as Map<String, Object?>,
+        );
+        expect(rebuilt[0].restRotation, stored, reason: 'scale $scale');
+        expect(rebuilt.fingerprint, built.fingerprint, reason: 'scale $scale');
+        expect(jsonEncode(rebuilt.toJson()), json1, reason: 'scale $scale');
+      }
+    });
+  });
+
   group('SL-003 fingerprint identity separation', () {
     test(
       'display names, tags and palette names do not change skeleton identity',
@@ -1002,6 +1182,197 @@ void main() {
         expect(scaleDiagnostic.message, contains('0.250000'));
       },
     );
+
+    test('float32 scene-node TRS rounding within budgets is compatible', () {
+      double float32(double value) {
+        final data = ByteData(4)..setFloat32(0, value, Endian.big);
+        return data.getFloat32(0, Endian.big);
+      }
+
+      final fixture = loadFixture('humanoid_scaled_root');
+      List<SkeletonJointInput> quantizedInputs() {
+        return <SkeletonJointInput>[
+          for (final joint in fixture.joints)
+            SkeletonJointInput(
+              id: joint.id,
+              name: joint.name,
+              path: joint.path,
+              parentId: joint.parentId,
+              restTranslation: <double>[
+                for (final value in joint.restTranslation) float32(value),
+              ],
+              restRotation: <double>[
+                for (final value in joint.restRotation) float32(value),
+              ],
+              restScale: <double>[
+                for (final value in joint.restScale) float32(value),
+              ],
+              tags: joint.tags,
+            ),
+        ];
+      }
+
+      final baseline = fixture.build();
+      final quantized = SkeletonDefinition.build(
+        joints: quantizedInputs(),
+        skinPalettes: fixture.palettes,
+      );
+      expect(quantized.fingerprint, isNot(baseline.fingerprint));
+      final report = baseline.compareCompatibility(quantized);
+      expect(report.compatible, isTrue);
+      expect(report.requiresRetargeting, isFalse);
+      expect(report.diagnostics, isEmpty);
+      expect(report.maxRestTranslationDelta, lessThanOrEqualTo(1e-4));
+      expect(report.maxRestRotationDegrees, lessThanOrEqualTo(0.05));
+      expect(report.maxRestScaleDelta, lessThanOrEqualTo(1e-4));
+      expect(report.toJson()['diagnostics'], isEmpty);
+      expect(() => baseline.requireCompatible(quantized), returnsNormally);
+
+      // 0.15 vs float32(0.15) (~5.96e-9 m) and 0.3 vs 0.3000000119
+      // (~1.19e-8 m) both stay within the 0.1 mm budget.
+      expect(float32(0.15), closeTo(0.15000000596046448, 1e-15));
+      final at015 = SkeletonDefinition.build(
+        joints: _replaceJoint(
+          fixture.joints,
+          'chest',
+          translation: <double>[0, 0.15, 0],
+        ),
+        skinPalettes: fixture.palettes,
+      );
+      final at015f = SkeletonDefinition.build(
+        joints: _replaceJoint(
+          fixture.joints,
+          'chest',
+          translation: <double>[0, float32(0.15), 0],
+        ),
+        skinPalettes: fixture.palettes,
+      );
+      final report015 = at015.compareCompatibility(at015f);
+      expect(report015.compatible, isTrue);
+      expect(report015.diagnostics, isEmpty);
+      expect(
+        report015.maxRestTranslationDelta,
+        closeTo(5.960464477539063e-9, 1e-12),
+      );
+
+      final at030 = SkeletonDefinition.build(
+        joints: _replaceJoint(
+          fixture.joints,
+          'chest',
+          translation: <double>[0, 0.3, 0],
+        ),
+        skinPalettes: fixture.palettes,
+      );
+      final at030f = SkeletonDefinition.build(
+        joints: _replaceJoint(
+          fixture.joints,
+          'chest',
+          translation: <double>[0, 0.3000000119, 0],
+        ),
+        skinPalettes: fixture.palettes,
+      );
+      final report030 = at030.compareCompatibility(at030f);
+      expect(report030.compatible, isTrue);
+      expect(report030.diagnostics, isEmpty);
+      expect(
+        report030.maxRestTranslationDelta,
+        closeTo(1.190000000000003e-8, 1e-12),
+      );
+    });
+
+    test('rest delta budgets accept just-below and reject just-above', () {
+      final fixture = loadFixture('humanoid_scaled_root');
+      final baseline = fixture.build();
+      final spine = baseline[baseline.indexOfId('spine')!];
+
+      List<double> rotatedByDegrees(double degrees) {
+        final half = degrees * math.pi / 180 / 2;
+        return _quatMultiply(spine.restRotation, <double>[
+          0,
+          0,
+          math.sin(half),
+          math.cos(half),
+        ]);
+      }
+
+      // Within budgets: 5e-5 m translation, 0.04 deg rotation, 5e-5 scale.
+      final within = SkeletonDefinition.build(
+        joints: _replaceJoint(
+          _replaceJoint(
+            _replaceJoint(
+              fixture.joints,
+              'chest',
+              translation: <double>[0.00005, 0.3, 0],
+            ),
+            'spine',
+            rotation: rotatedByDegrees(0.04),
+          ),
+          'head',
+          scale: <double>[1.00005, 1, 1],
+        ),
+        skinPalettes: fixture.palettes,
+      );
+      final withinReport = baseline.compareCompatibility(within);
+      expect(withinReport.compatible, isTrue);
+      expect(withinReport.diagnostics, isEmpty);
+      expect(withinReport.maxRestTranslationDelta, closeTo(5e-5, 1e-9));
+      expect(withinReport.maxRestRotationDegrees, closeTo(0.04, 1e-6));
+      expect(withinReport.maxRestScaleDelta, closeTo(5e-5, 1e-9));
+      expect(() => baseline.requireCompatible(within), returnsNormally);
+
+      // Just above each budget stays incompatible with retargeting diagnostics.
+      final overTranslation = baseline.compareCompatibility(
+        SkeletonDefinition.build(
+          joints: _replaceJoint(
+            fixture.joints,
+            'chest',
+            translation: <double>[0.0002, 0.3, 0],
+          ),
+          skinPalettes: fixture.palettes,
+        ),
+      );
+      expect(overTranslation.compatible, isFalse);
+      expect(
+        overTranslation.diagnostics.map((d) => d.code),
+        contains('skeleton.incompatible_rest'),
+      );
+      expect(overTranslation.maxRestTranslationDelta, closeTo(2e-4, 1e-9));
+
+      final overRotation = baseline.compareCompatibility(
+        SkeletonDefinition.build(
+          joints: _replaceJoint(
+            fixture.joints,
+            'spine',
+            rotation: rotatedByDegrees(0.06),
+          ),
+          skinPalettes: fixture.palettes,
+        ),
+      );
+      expect(overRotation.compatible, isFalse);
+      expect(
+        overRotation.diagnostics.map((d) => d.code),
+        contains('skeleton.incompatible_rest'),
+      );
+      expect(overRotation.maxRestRotationDegrees, closeTo(0.06, 1e-6));
+      expect(overRotation.diagnostics.first.remediation, contains('Retarget'));
+
+      final overScale = baseline.compareCompatibility(
+        SkeletonDefinition.build(
+          joints: _replaceJoint(
+            fixture.joints,
+            'head',
+            scale: <double>[1.0002, 1, 1],
+          ),
+          skinPalettes: fixture.palettes,
+        ),
+      );
+      expect(overScale.compatible, isFalse);
+      expect(
+        overScale.diagnostics.map((d) => d.code),
+        contains('skeleton.incompatible_rest'),
+      );
+      expect(overScale.maxRestScaleDelta, closeTo(2e-4, 1e-9));
+    });
 
     test('changed id order or joint count is a topology incompatibility', () {
       final fixture = loadFixture('duplicate_names');

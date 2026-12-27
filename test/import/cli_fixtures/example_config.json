@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "skeleton": "../../fixtures/assets/tiny_character.glb",
+  "animations": ["../../fixtures/assets/tiny_character.glb"],
+  "output": "../../../build/sl009_example",
+  "profile": "generic",
+  "strict": false,
+  "force": false,
+  "report": "../../../build/sl009_example/import-report.json",
+  "takes": ["Idle", "Walk"],
+  "clips": [
+    {
+      "take": "Walk",
+      "clipId": "walk_cycle",
+      "loop": false,
+      "semanticTags": ["locomotion", "walk"],
+      "contactPolicy": {
+        "enabled": true,
+        "settings": {"allowNonDistancePlayback": true},
+        "overrides": {"strideMetres": 1.77}
+      }
+    },
+    {
+      "take": "Idle",
+      "clipId": "idle_breath",
+      "semanticTags": ["idle"],
+      "rootPolicy": {"policy": "preserve"}
+    }
+  ]
+}

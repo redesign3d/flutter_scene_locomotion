@@ -1,0 +1,17 @@
+{
+  "command": "/Users/simon/fvm/versions/3.50.4/bin/cache/dart-sdk/bin/dart run scene_locomotion:import --config <workspace>/configs/e2e_glb_bundle.json --output <workspace>/out",
+  "cwd": "<temp consumer caf\u00e9 \u7a7a\u9593>",
+  "exitCode": 0,
+  "librarySha": "bea91352c09c95c47601f254fe640f58e2b2a2a046b37b88ed4d1b39c27bc1a0",
+  "outputFiles": [
+    "character.glb",
+    "clips/idle.motion",
+    "clips/run.motion",
+    "clips/walk.motion",
+    "import-report.json",
+    "library.json",
+    "skeleton.json"
+  ],
+  "stderr": "warning: [contacts/contacts.sliding] [run] Near-ground foot landmarks moved faster than 0.5 m/s for 0.092 s (max 6.977 m/s).\nwarning: [contacts/contacts.sliding] [walk] Near-ground foot landmarks moved faster than 0.5 m/s for 1.083 s (max 2.696 m/s).\n",
+  "stdout": "imported 3 clip(s) to /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 standalone caf\u00e9 \u7a7a\u9593 gg05xzow/out\nclip idle: clips/idle.motion\nclip run: clips/run.motion\nclip walk: clips/walk.motion\nreport: /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016 standalone caf\u00e9 \u7a7a\u9593 gg05xzow/out/import-report.json\n"
+}

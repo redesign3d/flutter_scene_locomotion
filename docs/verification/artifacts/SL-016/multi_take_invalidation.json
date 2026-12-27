@@ -1,0 +1,63 @@
+{
+  "afterSharedRefSkeletonChange": {
+    "bothClipFilesRewritten": true,
+    "changedCategories": {
+      "step": [
+        "source"
+      ],
+      "wave": [
+        "source"
+      ]
+    },
+    "characterUnchangedSha": true,
+    "clipIds": [
+      "step",
+      "wave"
+    ],
+    "contentIdsAfter": {
+      "step": "aa088515876f295f13385a650932d218dd8d41f290811e6556d0912bae8774d2",
+      "wave": "b42fae830c41e7bc410b785b019cef0f35eca4c817de414c21ef6625020f5267"
+    },
+    "contentIdsBefore": {
+      "step": "85dcf6fd24db3fc2d32e39c8d00647cd293082cb97c213369a764f43c39f07a9",
+      "wave": "1bd6bef6fcc3580b8c0ec3105c95adb59a531b77b82381e13d199c359a37b686"
+    },
+    "skeletonUnchangedSha": true
+  },
+  "afterStepChange": {
+    "clipIds": [
+      "step",
+      "wave"
+    ],
+    "contentIdsAfter": {
+      "step": "85dcf6fd24db3fc2d32e39c8d00647cd293082cb97c213369a764f43c39f07a9",
+      "wave": "1bd6bef6fcc3580b8c0ec3105c95adb59a531b77b82381e13d199c359a37b686"
+    },
+    "contentIdsBefore": {
+      "step": "3d700ea8a2f98d8bb5c63ec36ddb9331c729e2e7fced5b8d8fecaa547ee1d23e",
+      "wave": "1bd6bef6fcc3580b8c0ec3105c95adb59a531b77b82381e13d199c359a37b686"
+    },
+    "rewrittenClipFiles": [
+      "step"
+    ],
+    "stepChangedCategories": [
+      "source"
+    ],
+    "stepKeyChanged": true,
+    "waveChangedCategories": [],
+    "waveKeySame": true
+  },
+  "coldCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/configs/multi_take_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/out",
+  "exits": [
+    0,
+    0,
+    0
+  ],
+  "initialClipIds": [
+    "step",
+    "wave"
+  ],
+  "rigShiftedCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/configs/multi_take_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/out",
+  "stepChangedCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/configs/multi_take_glb.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_multi_pqb4wmd7/out",
+  "unrelatedFilePreserved": true
+}

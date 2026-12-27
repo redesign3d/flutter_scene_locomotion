@@ -1,0 +1,45 @@
+{
+  "afterRecoveryRollback": {
+    "inventoryMatchesPrior": true,
+    "objectsDirExists": false,
+    "recoverOutput": "recover:rolledBack",
+    "stagingDirExists": false
+  },
+  "afterRecoveryRollforward": {
+    "idleIsAlt": true,
+    "libraryIsAlt": true,
+    "objectsDirExists": false,
+    "recoverOutput": "recover:rolledForward",
+    "runWalkMatchAlt": true,
+    "stagingDirExists": false,
+    "unrelatedPreserved": true
+  },
+  "manifestPublishedCrash": {
+    "helperExit": 137,
+    "idleIsAlt": true,
+    "libraryIsAlt": true
+  },
+  "midPublishCrash": {
+    "canonicalIdleIsNew": true,
+    "canonicalIdleSha": "668532d0c60e42ea36f1529f6cd740c077529ff8baa251bafc8921f6280111b0",
+    "helperExit": 137,
+    "oldIdleSha": "fe8ad18c57a6dfb76974bdfd0b89173808f576d06ae156dbc3e355cf0b0b3a2d",
+    "oldManifestIdleContentId": "ac6e6103ddc66ac430aead78ef843ffc40e5e0e9e11dd778ee6da99dd7b2f8d4",
+    "oldManifestIdlePath": ".import-objects/old-fe8ad18c57a6dfb76974bdfd0b89173808f576d06ae156dbc3e355cf0b0b3a2d/clips/idle.motion",
+    "oldManifestPointsToImmutableObject": true,
+    "oldObjectMatchesPriorIdle": true,
+    "oldObjectSha": "fe8ad18c57a6dfb76974bdfd0b89173808f576d06ae156dbc3e355cf0b0b3a2d",
+    "priorIdleContentId": "ac6e6103ddc66ac430aead78ef843ffc40e5e0e9e11dd778ee6da99dd7b2f8d4",
+    "unrelatedPreserved": true
+  },
+  "priorInventory": {
+    "character.glb": "34065d54b746b3f88f2674837de0c5b4ba5399ee9b52560cfb32a60d4d5426e2",
+    "clips/idle.motion": "fe8ad18c57a6dfb76974bdfd0b89173808f576d06ae156dbc3e355cf0b0b3a2d",
+    "clips/run.motion": "b101053f641eec3ab028e36aa6ad4b825e821a57e55ac6a32c8948a174c49e5a",
+    "clips/walk.motion": "ba919f4323e1338b7f01f8e4d9bb5238b20c386d05da704daeff4eed2dffb453",
+    "import-report.json": "386d354716f80d0022b7548998da8092cf2826568bf8d56024cd52b05ee3e7cf",
+    "library.json": "bea91352c09c95c47601f254fe640f58e2b2a2a046b37b88ed4d1b39c27bc1a0",
+    "notes.txt": "f641f022503420433a082e885647810297b74db84e34a743976893e73e7e20cc",
+    "skeleton.json": "ea74dacba33ab10da7aee9c72cbb9f13d6703dca4658821a943c51c68d2cc70c"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "axes": {
+    "forwardAxis": "+Y",
+    "rightAxis": "+X",
+    "rightHanded": true,
+    "unitScaleMetres": 1.0,
+    "upAxis": "+Z"
+  },
+  "canonicalJoints": [
+    "Hips",
+    "Spine",
+    "Spine1",
+    "Spine2",
+    "Neck",
+    "Head",
+    "LeftShoulder",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "RightShoulder",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot"
+  ],
+  "files": {
+    "mixamo_full_character.fbx": {
+      "axes": {
+        "forwardAxis": "+Y",
+        "rightAxis": "+X",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "upAxis": "+Z"
+      },
+      "byteLength": 53036,
+      "fps": 30.0,
+      "joints": 20,
+      "kind": "skinned Mixamo-namespaced base character",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion SL-016 by test/import/e2e/support/generate_fbx_e2e_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "sha256": "520ff1818a8e4e288c5c001b797dd19d8344fccd5e257650be3baec421b2db6e"
+    },
+    "motions/mixamo_run.fbx": {
+      "action": "MixamoRun",
+      "axes": {
+        "forwardAxis": "+Y",
+        "rightAxis": "+X",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "upAxis": "+Z"
+      },
+      "byteLength": 165644,
+      "duration": 0.6,
+      "fps": 30.0,
+      "frameCount": 19,
+      "joints": 20,
+      "kind": "animation-only FBX",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion SL-016 by test/import/e2e/support/generate_fbx_e2e_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "sha256": "3473f6d8932aafb47f709519af39cd7b40000315067cb9451d406d3b0c982868"
+    },
+    "motions/mixamo_walk.fbx": {
+      "action": "MixamoWalk",
+      "axes": {
+        "forwardAxis": "+Y",
+        "rightAxis": "+X",
+        "rightHanded": true,
+        "unitScaleMetres": 1.0,
+        "upAxis": "+Z"
+      },
+      "byteLength": 188700,
+      "duration": 1.0,
+      "fps": 30.0,
+      "frameCount": 31,
+      "joints": 20,
+      "kind": "animation-only FBX",
+      "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion SL-016 by test/import/e2e/support/generate_fbx_e2e_fixtures.py; no third-party or proprietary motion capture, meshes or rigs.",
+      "sha256": "316058d1d884c7bc2fe467951ccee7255d602c0691d17c3a3a74ae04a465d987"
+    }
+  },
+  "generatedWithBlenderVersion": "4.2.2 LTS",
+  "generator": "test/import/e2e/support/generate_fbx_e2e_fixtures.py",
+  "joints": [
+    "mixamorig:Hips",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2",
+    "mixamorig:Neck",
+    "mixamorig:Head",
+    "mixamorig:LeftShoulder",
+    "mixamorig:LeftUpperArm",
+    "mixamorig:LeftLowerArm",
+    "mixamorig:LeftHand",
+    "mixamorig:RightShoulder",
+    "mixamorig:RightUpperArm",
+    "mixamorig:RightLowerArm",
+    "mixamorig:RightHand",
+    "mixamorig:LeftUpperLeg",
+    "mixamorig:LeftLowerLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:RightUpperLeg",
+    "mixamorig:RightLowerLeg",
+    "mixamorig:RightFoot"
+  ],
+  "rights": "CC0-1.0 / public-domain equivalent. Original synthetic data authored for scene_locomotion SL-016 by test/import/e2e/support/generate_fbx_e2e_fixtures.py; no third-party or proprietary motion capture, meshes or rigs."
+}

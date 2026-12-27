@@ -1,0 +1,4 @@
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/out
+$ cp fixtures/motions/walk.glb fixtures/motions/idle.glb
+$ fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_single_yvk5h21w/out
+rewrittenOrChanged=['import-report.json', 'library.json', 'clips/idle.motion']

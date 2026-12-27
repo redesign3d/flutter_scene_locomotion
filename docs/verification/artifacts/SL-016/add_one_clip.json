@@ -1,0 +1,42 @@
+{
+  "addedCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_add_4v2ij4e1/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_add_4v2ij4e1/out",
+  "cacheClipJump": "clips/jump.motion",
+  "clipIdsAfter": [
+    "idle",
+    "jump",
+    "run",
+    "walk"
+  ],
+  "clipIdsBefore": [
+    "idle",
+    "run",
+    "walk"
+  ],
+  "coldCommand": "fvm dart run bin/import.dart --config /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_add_4v2ij4e1/configs/e2e_glb_bundle.json --output /var/folders/n0/w506x93103q0bln4p53l8k1m0000gn/T/sl016_ev_add_4v2ij4e1/out",
+  "existingContentIdsUnchanged": true,
+  "existingFilesUnchangedHashOrMtime": {
+    "character.glb": true,
+    "clips/idle.motion": true,
+    "clips/run.motion": true,
+    "clips/walk.motion": true,
+    "notes.txt": true,
+    "skeleton.json": true
+  },
+  "exits": [
+    0,
+    0
+  ],
+  "newClip": {
+    "byteLength": 12056,
+    "contentId": "ab32c89536f26bcb864a17eb385884654c3eb158b6f15d19324b99beb258601a",
+    "path": "clips/jump.motion",
+    "take": "jump"
+  },
+  "newClipFile": {
+    "bytes": 12056,
+    "path": "clips/jump.motion",
+    "sha256": "a029903095c1d52df8817b433626885c4795d0b2b36073d10c766d316dc39c80"
+  },
+  "reportTakeCount": 4,
+  "singleCharacterFile": true
+}
