@@ -51,6 +51,11 @@ bool _isPortablePath(String path) {
   for (final dir in [
     'animation',
     'controllers',
+    'ik',
+    'physics',
+    'motion_warping',
+    'retargeting',
+    'root_motion',
     'graph',
     'montage',
     'events',

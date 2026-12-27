@@ -310,7 +310,11 @@ void main() {
     // BVH known coordinates: oracle vs runtime FK.
     final known = BvhImporter.parse(
       fixtureText('bvh_known.bvh'),
-      options: const BvhImportOptions(sourceId: 'known', basis: _bvhBasis),
+      options: const BvhImportOptions(
+        radianChannels: true,
+        sourceId: 'known',
+        basis: _bvhBasis,
+      ),
     );
     final knownDef = skeletonDefinitionFromSource(known.skeleton);
     final knownClip = buildMotionClip(
@@ -361,11 +365,19 @@ void main() {
     // BVH order equivalence.
     final zxy = BvhImporter.parse(
       fixtureText('bvh_order_zxy.bvh'),
-      options: const BvhImportOptions(sourceId: 'zxy', basis: _bvhBasis),
+      options: const BvhImportOptions(
+        radianChannels: true,
+        sourceId: 'zxy',
+        basis: _bvhBasis,
+      ),
     );
     final xyz = BvhImporter.parse(
       fixtureText('bvh_order_xyz.bvh'),
-      options: const BvhImportOptions(sourceId: 'xyz', basis: _bvhBasis),
+      options: const BvhImportOptions(
+        radianChannels: true,
+        sourceId: 'xyz',
+        basis: _bvhBasis,
+      ),
     );
     final orderSamples = <Map<String, Object?>>[];
     var maxOrderRotationAngle = 0.0;
@@ -410,6 +422,7 @@ void main() {
     final removed = BvhImporter.parse(
       fixtureText('bvh_known.bvh'),
       options: const BvhImportOptions(
+        radianChannels: true,
         sourceId: 'known',
         basis: _bvhBasis,
         removeReferencePose: true,
@@ -506,7 +519,10 @@ void main() {
         'bvh_missing_basis',
         () async => BvhImporter.parse(
           fixtureText('bvh_known.bvh'),
-          options: const BvhImportOptions(sourceId: 'bad'),
+          options: const BvhImportOptions(
+            radianChannels: true,
+            sourceId: 'bad',
+          ),
         ),
         'bvh.missing_basis',
       ),
@@ -548,7 +564,11 @@ void main() {
           entry.id,
           () async => BvhImporter.parse(
             fixtureText(entry.file),
-            options: const BvhImportOptions(sourceId: 'bad', basis: _bvhBasis),
+            options: const BvhImportOptions(
+              radianChannels: true,
+              sourceId: 'bad',
+              basis: _bvhBasis,
+            ),
           ),
           entry.code,
         ),
@@ -560,6 +580,7 @@ void main() {
         () async => BvhImporter.parse(
           fixtureText('bvh_known.bvh'),
           options: const BvhImportOptions(
+            radianChannels: true,
             sourceId: 'bad',
             basis: _bvhBasis,
             takeNames: <String>['MissingTake'],

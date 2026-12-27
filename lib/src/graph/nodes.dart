@@ -283,12 +283,14 @@ class AnimationSlot extends PoseNode {
     String? group,
     String? mask,
     bool root = false,
+    List<String>? axes,
     bool additive = false,
   }) : super(id, 'slot', {
          'base': base,
          'group': group ?? id,
          'mask': mask,
          'root': root,
+         'axes': ?axes,
          'additive': additive,
        });
 }

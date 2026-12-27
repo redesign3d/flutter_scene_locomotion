@@ -357,7 +357,12 @@ class _Plan {
           }
         }
       case 'slot':
-        fields('base mask group root additive');
+        fields('base mask group root additive axes');
+        if (d['axes'] != null &&
+            (d['root'] != true ||
+                _list(d['axes'], k).any((a) => !_rootAxes.contains(a)))) {
+          _bad(k, 'invalid root axes');
+        }
         mask(d['mask']);
         _id(d['group'] ?? n.id, k);
         slots[n.id] = n;

@@ -1,0 +1,314 @@
+import 'package:scene_locomotion/scene_locomotion.dart';
+import 'physics.dart';
+
+/// An example user constraint with scoped access to one authored joint.
+class ShoulderLean implements PoseConstraint {
+  const ShoulderLean(this.spine);
+  final JointHandle spine;
+  @override
+  void apply(ConstraintContext c) {
+    final local = c.read(spine, space: TargetSpace.local);
+    c.rotate(
+      spine,
+      local.rotation *
+          Rotation.axis(V3.forward, c.target.position.x.clamp(-.18, .18)),
+      space: TargetSpace.local,
+    );
+  }
+}
+
+class SurfaceConsumer {
+  final marks = <GraphData>[], ripples = <GraphData>[];
+  void onEvent(MotionEvent e) {
+    if (e.kind != 'contact') return;
+    final row = {'tick': e.tick, 'id': e.id, ...e.payload};
+    marks.add(row);
+    if (e.payload['material'] == 'water') ripples.add(row);
+  }
+}
+
+ReferenceWorld practiceWorld() => ReferenceWorld([
+  Solid('floor', const V3(-12, -1, -18), const V3(12, 0, 8), material: 'water'),
+  Solid('step', const V3(-4, 0, -6), const V3(5, .12, -4)),
+  Solid('wall', const V3(-4, 0, -7.2), const V3(5, 2, -7.18)),
+  Solid(
+    'platform',
+    const V3(-2, -.28, -2),
+    const V3(2, 0, 2),
+    transform: const Placement(V3(6, .2, 0)),
+  ),
+  Solid(
+    'slope',
+    const V3(-2, -1, -2),
+    const V3(2, .52, 2),
+    slope: .25,
+    transform: const Placement(V3(-7, 0, 0)),
+  ),
+  Solid(
+    'roof',
+    const V3(-2, 1.35, -2),
+    const V3(2, 2, 2),
+    transform: const Placement(V3(0, 0, 5)),
+  ),
+]);
+
+HumanoidSkeleton workshopProfile(SkeletonDefinition rig) =>
+    HumanoidSkeleton.resolve(
+      rig,
+      RigFamily.custom,
+      overrides: {
+        'hips': 'Hips',
+        'spine0': 'Spine',
+        'spine1': 'Chest',
+        'head': 'Head',
+        for (final side in ['Left', 'Right'])
+          for (final part in [
+            'UpperLeg',
+            'LowerLeg',
+            'Foot',
+            'UpperArm',
+            'LowerArm',
+            'Hand',
+          ])
+            if (rig.joints.any((j) => j.name == '$side$part'))
+              '${side.toLowerCase()}$part': '$side$part',
+      },
+    );
+
+/// The recorded host and built-in motor both enter through [advance]. All
+/// gameplay effects observe the graph's solved contact events.
+class Playground {
+  Playground(this.instance, this.world)
+    : motor = CharacterController(world),
+      rig = workshopProfile(instance.graph.skeleton),
+      physics = buildPhysics(instance.graph.skeleton) {
+    for (final side in ['left', 'right']) {
+      final p = PoseBuffer(rig.rig);
+      final h = p.frame(rig['${side}Foot']).position.y;
+      soles[side] = Sole(
+        heel: V3(0, -h, .035),
+        toe: V3(0, -h, -.12),
+        capture: .35,
+      );
+    }
+    feet = FootPlacement(rig, world, soles: soles);
+    final spine = JointHandle.of(rig.rig, 'Spine');
+    procedural = ProceduralPose(rig.rig, [
+      ConstraintPass(
+        'lean',
+        ShoulderLean(spine),
+        target: 'lean',
+        writes: [spine],
+      ),
+    ]);
+    detach = instance.listen(effects.onEvent);
+  }
+  static const dt = 1 / 120;
+  final AnimationInstance instance;
+  final CollisionWorld world;
+  final CharacterController motor;
+  final HumanoidSkeleton rig;
+  final PhysicalAnimation physics;
+  final effects = SurfaceConsumer();
+  final soles = <String, Sole>{};
+  final inputs = MovementInputs();
+  final stride = StrideWarp(stride: 1.77, duration: 1.18);
+  late final ProceduralPose procedural;
+  late final FootPlacement feet;
+  late final void Function() detach;
+  Placement actor = const Placement(), previousActor = const Placement();
+  late PoseBuffer last = PoseBuffer(rig.rig), previous = PoseBuffer(rig.rig);
+  List<FootState> contacts = [];
+  MotionWarp? interaction;
+  Placement? handle;
+  double actionTime = 0;
+  bool get free => !physics.ownsRoot;
+  void teleport(Placement p) {
+    motor.reset(p);
+    actor = previousActor = p;
+    physics.reset();
+    procedural.reset();
+    feet.reset();
+    stride.reset();
+    interaction?.cancel();
+    interaction = null;
+    handle = null;
+    instance.reset();
+    inputs.restore(MovementInputs().checkpoint());
+    last.resetToReference();
+    previous.resetToReference();
+    contacts = [];
+  }
+
+  void fall(V3 impulse) {
+    physics.seed(previous, previousActor, last, actor, dt);
+    physics.hit(rig['spine1'], impulse);
+    feet.reset();
+    stride.reset();
+    interaction?.cancel();
+    interaction = null;
+  }
+
+  void door(Placement target) {
+    handle = target;
+    actionTime = 0;
+    instance.playMontage('interact', exclusive: true, priority: 10);
+    interaction = MotionWarp([
+      WarpWindow(
+        'door',
+        0,
+        .55 * .82,
+        section: 'reach',
+        maxTranslation: 1.2,
+        socket: const Placement(V3(-.27, 1.38, -.29)),
+        effector: rig.roles.containsKey('rightHand') ? 'rightHand' : null,
+      ),
+    ]);
+  }
+
+  void Function() checkpoint() {
+    if (!free || interaction?.active != null) {
+      throw StateError(
+        'checkpoint requires an animation-owned locomotion or action step',
+      );
+    }
+    final graph = instance.checkpoint(),
+        motion = inputs.checkpoint(),
+        rewind = motor.checkpoint(),
+        locks = feet.checkpoint(),
+        gait = stride.checkpoint();
+    final p = actor,
+        q = previousActor,
+        a = PoseBuffer(rig.rig)..copyFrom(last),
+        b = PoseBuffer(rig.rig)..copyFrom(previous);
+    final marks = effects.marks.length, ripples = effects.ripples.length;
+    final restorePose = procedural.checkpoint();
+    return () {
+      instance.restore(graph);
+      inputs.restore(motion);
+      rewind();
+      locks();
+      gait();
+      restorePose();
+      actor = p;
+      previousActor = q;
+      last.copyFrom(a);
+      previous.copyFrom(b);
+      effects.marks.length = marks;
+      effects.ripples.length = ripples;
+    };
+  }
+
+  MotorFrame advance(CharacterInput input, {MotorFrame? external}) {
+    final owned = physics.ownsRoot;
+    final warp = interaction;
+    final active = warp != null && warp.results.isEmpty && !owned;
+    final placement = actor;
+    RootMotionDelta root = const RootMotionDelta();
+    if (active) {
+      root = warp.propose(
+        actor,
+        root,
+        const RootMotionDelta(),
+        actionTime,
+        actionTime + dt,
+        {'door': ?handle},
+        section: 'reach',
+      );
+      actionTime += dt;
+    }
+    final frame = owned
+        ? MotorFrame(
+            actor,
+            CollisionResult(actor.position),
+            V3.zero,
+            V3.zero,
+            const RootMotionDelta(),
+          )
+        : external ??
+              motor.step(
+                dt,
+                input,
+                motion: root,
+                authority: active
+                    ? const RootAuthority(
+                        horizontal: MotionOwner.controller,
+                        yaw: MotionOwner.controller,
+                      )
+                    : const RootAuthority(),
+              );
+    frame.publish(instance, inputs, dt, aiming: input.aim);
+    final travel = owned ? 0.0 : frame.actual.horizontal;
+    stride.update(
+      dt,
+      frame.local,
+      strafe: input.aim,
+      authoredHeading: input.aim ? frame.local.heading : 0,
+    );
+    if (stride.decision == GaitDecision.play) {
+      instance.set('strideScale', stride.spatial);
+    }
+    final token = instance.propose(dt, distance: travel)!;
+    actor = frame.actor;
+    instance.resolve(
+      token,
+      actual: frame.actual,
+      suppressAuthoredEvents: owned,
+      correct: (pose) {
+        if (!owned) {
+          // Apply the exit decay before locking the feet. Once the solved
+          // point is published no later pass may move the ankle.
+          if (physics.mode == PhysicalMode.animated) {
+            actor = physics.apply(pose, actor, dt);
+          }
+          stride.orient(pose, rig, strafe: input.aim);
+          procedural.apply(pose, dt, {
+            'lean': PoseTarget(Placement(V3(frame.local.x * .04, 0, 0))),
+          }, parent: actor);
+          final weights = frame.velocity.flat.length < .05
+              ? const {'left': 1.0, 'right': 1.0}
+              : instance.contacts;
+          contacts = feet.solve(
+            pose,
+            actor,
+            dt,
+            weights,
+            grounded: frame.collision.grounded,
+            stride: stride,
+          );
+          if (active) {
+            warp.resolve(
+              actor,
+              obstructed: frame.collision.blocked,
+              pose: pose,
+              rig: rig,
+            );
+          }
+        } else {
+          contacts = [];
+        }
+        if (owned || physics.mode == PhysicalMode.partial) {
+          actor = physics.apply(pose, actor, dt);
+        }
+        if (!owned) instance.publishContacts(contacts);
+        instance.placeActor(actor);
+        previous.copyFrom(last);
+        last.copyFrom(pose);
+      },
+    );
+    previousActor = placement;
+    if (owned && free) {
+      motor.reset(actor);
+      feet.reset();
+      procedural.reset();
+    }
+    return frame;
+  }
+
+  void dispose() {
+    detach();
+    physics.dispose();
+    interaction?.cancel();
+    instance.dispose();
+  }
+}

@@ -6,6 +6,11 @@ The [library API](doc/api.md#opening-an-imported-character) loads named clips
 on demand and binds a sampled pose to a model. The [pose graph API](doc/formats/graph.md) adds typed inputs, state
 machines, blend spaces, layered actions, fixed steps and checkpoints.
 
+[Character movement and world interaction](doc/world.md) covers retargeting,
+collision, terrain contacts, stride and interaction warps, physical animation
+and recovery. [P1 verification](docs/verification/P1.md) records the current
+coverage. The verification workflow is manual only.
+
 ## Motion workshop
 
 The [interactive example](example/lib/main.dart) reads a serialized graph

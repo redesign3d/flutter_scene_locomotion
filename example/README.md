@@ -1,5 +1,13 @@
 # Motion workshop
 
+Switch on **Character controls** to use WASD, hold Shift to sprint or Q to strafe,
+drag to turn, press Space to jump and C to toggle crouch. **Fall** gives physics
+control. Once the character settles, **Get up** requests a clearance check and
+the corresponding recovery. **Respawn** clears support locks and physical state.
+The view follows the character. The collision course is simulated off camera.
+[Playground](lib/scenarios/gameplay.dart) also accepts an external motor frame.
+
+
 Run from the root of scene_locomotion on macOS with Xcode and the pinned Flutter SDK on PATH.
 
 ```sh

@@ -26,6 +26,18 @@ part '../state_machine/machine.dart';
 part '../serialization/graph.dart';
 part '../controllers/locomotion_graph.dart';
 
+part '../ik/spatial.dart';
+part '../ik/constraints.dart';
+part '../skeleton/humanoid.dart';
+part '../retargeting/remap.dart';
+part '../root_motion/authority.dart';
+part '../controllers/world.dart';
+part '../controllers/character.dart';
+part '../motion_warping/stride.dart';
+part '../ik/foot_placement.dart';
+part '../motion_warping/target.dart';
+part '../physics/physical_animation.dart';
+
 const String _lifecycleStage = 'lifecycle';
 const String _graphStage = 'graph';
 
@@ -528,6 +540,7 @@ final class AnimationInstance {
     MotionProposal proposal, {
     RootMotionDelta? actual,
     void Function(PoseBuffer)? correct,
+    bool suppressAuthoredEvents = false,
   }) {
     _ensureAlive('resolve');
     if (!identical(proposal, _pending)) {
@@ -543,6 +556,11 @@ final class AnimationInstance {
           _graph._plan.groups.values.any((g) => g['distance'] == true)) {
         _r.load(proposal._saved!, rollback: true);
         _r.run(proposal.dt, actual.horizontal, _candidate);
+      }
+      if (suppressAuthoredEvents) {
+        _r.events.queue.removeWhere((e) => e['clip'] != null);
+        _r.events.windows.removeWhere((_, e) => e['clip'] != null);
+        _r.contacts.clear();
       }
       correct?.call(_candidate);
       _previous.copyFrom(_stepCount == 0 ? _candidate : _pose);

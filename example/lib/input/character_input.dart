@@ -1,0 +1,57 @@
+import 'package:flutter/services.dart';
+import 'package:scene_locomotion/scene_locomotion.dart';
+
+/// Feed from a Focus node, pointer deltas and an optional analog stick.
+class CharacterDevices {
+  final keys = <LogicalKeyboardKey>{};
+  V3 stick = V3.zero;
+  double yaw = 0;
+  bool crouched = false;
+  void key(KeyEvent event) {
+    final key = event.logicalKey;
+    if (event is KeyUpEvent) {
+      keys.remove(key);
+      return;
+    }
+    if (event is KeyDownEvent &&
+        keys.add(key) &&
+        key == LogicalKeyboardKey.keyC) {
+      crouched = !crouched;
+    }
+  }
+
+  void pointer(double dx) {
+    yaw += dx * .005;
+  }
+
+  void focus(bool focused) {
+    if (!focused) {
+      keys.clear();
+      stick = V3.zero;
+      crouched = false;
+    }
+  }
+
+  void reset() {
+    focus(false);
+    yaw = 0;
+  }
+
+  CharacterInput read() {
+    double held(LogicalKeyboardKey k) => keys.contains(k) ? 1 : 0;
+    final keyboard = V3(
+      held(LogicalKeyboardKey.keyD) - held(LogicalKeyboardKey.keyA),
+      0,
+      held(LogicalKeyboardKey.keyS) - held(LogicalKeyboardKey.keyW),
+    );
+    return CharacterInput(
+      move: (keyboard + stick).limit(1),
+      camera: yaw,
+      look: yaw,
+      aim: keys.contains(LogicalKeyboardKey.keyQ),
+      sprint: keys.contains(LogicalKeyboardKey.shiftLeft),
+      jump: keys.contains(LogicalKeyboardKey.space),
+      crouch: crouched,
+    );
+  }
+}
