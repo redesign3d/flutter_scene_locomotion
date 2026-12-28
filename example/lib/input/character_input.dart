@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 /// Feed from a Focus node, pointer deltas and an optional analog stick.
 class CharacterDevices {

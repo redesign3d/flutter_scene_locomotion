@@ -10,10 +10,10 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/animation/pose_buffer.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_buffer.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 const String formatsSeedDir = 'test/import/formats';
 

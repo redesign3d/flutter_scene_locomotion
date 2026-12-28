@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 const speeds = {'walk': 1.5, 'jog': 3.0, 'run': 5.0, 'sprint': 8.0};
 const strides = {

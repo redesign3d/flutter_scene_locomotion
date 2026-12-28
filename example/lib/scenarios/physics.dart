@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 /// Two authored recoveries. A supine actor rolls into a sit, a prone one
 /// pushes onto hands and knees. Both rise through a deep squat.

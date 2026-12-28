@@ -3,10 +3,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
-import 'package:scene_locomotion/src/import/gltf_parser.dart';
-import 'package:scene_locomotion/src/import/import_paths.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/src/import/gltf_parser.dart';
+import 'package:flutter_scene_locomotion/src/import/import_paths.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
 
 import '../../bin/import.dart' as cli;
 

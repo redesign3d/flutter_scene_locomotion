@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
 
 import '../../benchmarks/compression/run_compression_benchmark.dart';
 

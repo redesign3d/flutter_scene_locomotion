@@ -5,8 +5,8 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/pose_buffer.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_buffer.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 /// Three-joint synthetic skeleton with distinct rest transforms.
 ///

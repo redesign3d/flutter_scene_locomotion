@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/pose_math.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_math.dart';
 
 import 'pose_fixtures.dart';
 import 'pose_reference.dart';

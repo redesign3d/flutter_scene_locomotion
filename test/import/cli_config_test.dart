@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/core/diagnostics.dart';
-import 'package:scene_locomotion/src/import/import_config.dart';
-import 'package:scene_locomotion/src/import/import_paths.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/import/import_config.dart';
+import 'package:flutter_scene_locomotion/src/import/import_paths.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
 
 void main() {
   group('import path and glob helpers', () {

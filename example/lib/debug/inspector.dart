@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart' hide Animation, Clip;
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 import '../scenarios/session.dart';
 
 enum OverlayLayer { skeleton, axes, contacts, trajectory, heat }

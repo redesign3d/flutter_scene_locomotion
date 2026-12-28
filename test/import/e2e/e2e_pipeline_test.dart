@@ -4,11 +4,11 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
-import 'package:scene_locomotion/src/import/import_cache.dart';
-import 'package:scene_locomotion/src/import/import_config.dart';
-import 'package:scene_locomotion/src/import/import_pipeline.dart';
-import 'package:scene_locomotion/src/serialization/motion_json.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/src/import/import_cache.dart';
+import 'package:flutter_scene_locomotion/src/import/import_config.dart';
+import 'package:flutter_scene_locomotion/src/import/import_pipeline.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_json.dart';
 
 import 'support/e2e_support.dart';
 

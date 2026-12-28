@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:args/args.dart';
-import 'package:scene_locomotion/src/core/diagnostics.dart';
-import 'package:scene_locomotion/src/import/import_config.dart';
-import 'package:scene_locomotion/src/import/import_paths.dart';
-import 'package:scene_locomotion/src/import/import_pipeline.dart';
-import 'package:scene_locomotion/src/import/import_report.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/import/import_config.dart';
+import 'package:flutter_scene_locomotion/src/import/import_paths.dart';
+import 'package:flutter_scene_locomotion/src/import/import_pipeline.dart';
+import 'package:flutter_scene_locomotion/src/import/import_report.dart';
 
 const String _usage = '''
-Usage: dart run scene_locomotion:import [options]
+Usage: dart run flutter_scene_locomotion:import [options]
 
 Imports one character skeleton plus animation sources and publishes an
 animation-only motion library (character.glb, skeleton.json, library.json,

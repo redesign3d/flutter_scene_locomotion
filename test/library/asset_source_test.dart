@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/motion_library.dart';
-import 'package:scene_locomotion/src/flutter_scene/asset_source.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_library.dart';
+import 'package:flutter_scene_locomotion/src/flutter_scene/asset_source.dart';
 
 import 'library_test_support.dart';
 

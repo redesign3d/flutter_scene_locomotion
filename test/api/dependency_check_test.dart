@@ -17,14 +17,14 @@ const Set<String> _portableDartLibraries = <String>{
 };
 
 const Set<String> _allowedRuntimePackages = <String>{
-  'scene_locomotion',
+  'flutter_scene_locomotion',
   'flutter',
   'flutter_scene',
 };
 
 const List<String> _forbiddenCrossCheckoutTokens = <String>[
-  'scene_lightveil',
-  'scene_locomotion_contract',
+  'flutter_scene_lightveil',
+  'flutter_scene_locomotion_contract',
 ];
 
 String? _normalize(String path) {
@@ -132,14 +132,15 @@ List<String> checkSource(
         );
         continue;
       }
-      if (package != 'scene_locomotion') {
+      if (package != 'flutter_scene_locomotion') {
         if (portable) {
           violations.add('$relativePath: portable core cannot import "$uri"');
         }
         continue;
       }
-      final target = 'lib/${rest.substring('scene_locomotion/'.length)}';
-      final targetName = rest.substring('scene_locomotion/'.length);
+      final target =
+          'lib/${rest.substring('flutter_scene_locomotion/'.length)}';
+      final targetName = rest.substring('flutter_scene_locomotion/'.length);
       if (targetName.startsWith('src/import/') ||
           targetName.startsWith('import/') ||
           targetName.startsWith('src/blender/') ||
@@ -183,11 +184,11 @@ List<String> checkSource(
   return violations;
 }
 
-/// Transitive runtime graph reachable from `lib/scene_locomotion.dart`.
+/// Transitive runtime graph reachable from `lib/flutter_scene_locomotion.dart`.
 Set<String> reachableFromBarrel() {
-  final start = File('lib/scene_locomotion.dart');
+  final start = File('lib/flutter_scene_locomotion.dart');
   final seen = <String>{};
-  final queue = <String>['lib/scene_locomotion.dart'];
+  final queue = <String>['lib/flutter_scene_locomotion.dart'];
   while (queue.isNotEmpty) {
     final path = queue.removeLast();
     if (!seen.add(path)) continue;
@@ -196,8 +197,9 @@ Set<String> reachableFromBarrel() {
     for (final entry in _directives(source)) {
       final uri = entry.uri;
       String? target;
-      if (uri.startsWith('package:scene_locomotion/')) {
-        target = 'lib/${uri.substring('package:scene_locomotion/'.length)}';
+      if (uri.startsWith('package:flutter_scene_locomotion/')) {
+        target =
+            'lib/${uri.substring('package:flutter_scene_locomotion/'.length)}';
       } else if (!uri.contains(':')) {
         target = _normalize(_join(baseDir, uri));
       }
@@ -266,21 +268,21 @@ void main() {
       expect(
         checkSource(
           'lib/src/core/fake.dart',
-          "import 'package:scene_lightveil/player.dart';",
+          "import 'package:flutter_scene_lightveil/player.dart';",
         ),
         contains(contains('not an allowed runtime dependency')),
       );
       expect(
         checkSource(
           'lib/src/core/fake.dart',
-          "import '/Users/simon/development/scene_lightveil/lib/x.dart';",
+          "import '/Users/simon/development/flutter_scene_lightveil/lib/x.dart';",
         ),
         contains(contains('absolute import')),
       );
       expect(
         checkSource(
           'lib/src/core/fake.dart',
-          "import '../../../scene_lightveil/lib/x.dart';",
+          "import '../../../flutter_scene_lightveil/lib/x.dart';",
         ),
         contains(contains('escapes lib/')),
       );
@@ -292,7 +294,7 @@ void main() {
         "import 'dart:ui';",
         "import 'package:flutter/widgets.dart';",
         "import 'package:flutter_scene/scene.dart';",
-        "import 'package:scene_locomotion/src/flutter_scene/asset_source.dart';",
+        "import 'package:flutter_scene_locomotion/src/flutter_scene/asset_source.dart';",
       ]) {
         expect(
           checkSource('lib/src/core/fake.dart', line),
@@ -304,7 +306,7 @@ void main() {
         checkSource(
           'lib/src/core/fake.dart',
           "import 'dart:math';\nimport '../skeleton/skeleton_definition.dart';\n"
-              "import 'package:scene_locomotion/src/core/diagnostics.dart';",
+              "import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';",
         ),
         isEmpty,
       );
@@ -323,7 +325,7 @@ void main() {
 
     test('runtime barrel does not transitively import IO or process code', () {
       final reachable = reachableFromBarrel();
-      expect(reachable, contains('lib/scene_locomotion.dart'));
+      expect(reachable, contains('lib/flutter_scene_locomotion.dart'));
       expect(reachable, contains('lib/src/core/diagnostics.dart'));
       expect(reachable, contains('lib/src/core/lifecycle.dart'));
 
@@ -361,7 +363,7 @@ void main() {
           .toSet();
       expect(packageImports, <String>{
         'package:flutter_test/flutter_test.dart',
-        'package:scene_locomotion/scene_locomotion.dart',
+        'package:flutter_scene_locomotion/flutter_scene_locomotion.dart',
       });
       final dartImports = _directives(source)
           .where((entry) => entry.directive == 'import')
@@ -390,7 +392,8 @@ void main() {
           final rest = entry.uri.substring('package:'.length);
           final slash = rest.indexOf('/');
           final package = slash == -1 ? rest : rest.substring(0, slash);
-          if (package != 'scene_locomotion') importedPackages.add(package);
+          if (package != 'flutter_scene_locomotion')
+            importedPackages.add(package);
         }
       }
       for (final package in importedPackages) {

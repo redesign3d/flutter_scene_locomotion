@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 void evidence(String id, Object data) {
   final dir = Directory('build/world-evidence')..createSync(recursive: true);

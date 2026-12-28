@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 import '../../tool/fixtures/glb_writer.dart';
 
 /// Build a skinned ellipsoid for each measured segment, including wrists.

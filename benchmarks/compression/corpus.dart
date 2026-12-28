@@ -16,9 +16,9 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/animation/pose_math.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_math.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 /// Builds the reference humanoid rig with wrists, feet, head and a 1.8 m
 /// lever arm (`lever_tip` is tagged as an effector).

@@ -8,7 +8,7 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
 
 /// Normalizes a quaternion `[x, y, z, w]`; zero length becomes identity.
 List<double> oracleNormalizeQuat(List<double> q) {

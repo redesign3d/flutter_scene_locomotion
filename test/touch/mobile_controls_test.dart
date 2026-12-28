@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/flutter_controls.dart';
+import 'package:flutter_scene_locomotion/flutter_controls.dart';
 
 void main() {
   testWidgets(

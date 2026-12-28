@@ -5,7 +5,7 @@ import 'dart:math';
 import 'package:flutter_scene/scene.dart' as fs;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 import 'package:vector_math/vector_math.dart' show Vector3;
 import '../test/world/replay.dart';
 import '../test/world/skin.dart';

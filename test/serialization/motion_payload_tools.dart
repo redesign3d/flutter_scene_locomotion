@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
-import 'package:scene_locomotion/src/serialization/motion_limits.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_limits.dart';
 
 /// Test-only payload surgery helpers. Production code never imports this file.
 Uint8List resealPayload(Uint8List bytes) {

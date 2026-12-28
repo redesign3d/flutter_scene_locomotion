@@ -12,7 +12,7 @@ Drag the left stick to walk and push to its rim to sprint. Swipe the view to
 turn, and use the right buttons to crouch, aim or jump. The top-right button
 returns to the workshop panels.
 
-Run from the root of scene_locomotion with Xcode or the Android SDK and the pinned Flutter SDK on PATH.
+Run from the root of flutter_scene_locomotion with Xcode or the Android SDK and the pinned Flutter SDK on PATH.
 
 ```sh
 flutter pub get

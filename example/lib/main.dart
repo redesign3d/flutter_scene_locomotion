@@ -3,8 +3,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_scene/scene.dart' as fs;
 import 'package:material_ui/material_ui.dart' hide Animation, Clip;
-import 'package:scene_locomotion/scene_locomotion.dart';
-import 'package:scene_locomotion/flutter_controls.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_controls.dart';
 
 import 'debug/inspector.dart';
 import 'scenarios/gameplay.dart';
