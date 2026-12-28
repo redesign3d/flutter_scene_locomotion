@@ -1,7 +1,7 @@
 /// Headless Blender FBX bridge for the authoring import pipeline.
 ///
 /// This file is authoring-only code: it is not exported from
-/// `lib/scene_locomotion.dart` and must never be reachable from the runtime
+/// `lib/flutter_scene_locomotion.dart` and must never be reachable from the runtime
 /// barrel. It launches `tool/blender/fbx_bridge.py` with an explicit argument
 /// list (no shell), a factory-startup headless Blender process, disabled script
 /// auto-execution and isolated temporary files, then converts the bridge's
@@ -99,9 +99,9 @@ final class BlenderFbxImporter {
       throw _exception(
         'fbx.bridge_missing',
         'Packaged Blender bridge "$_bridgeRelativePath" could not be resolved '
-            'from the scene_locomotion package.',
+            'from the flutter_scene_locomotion package.',
         remediation:
-            'Keep tool/blender/fbx_bridge.py inside the scene_locomotion '
+            'Keep tool/blender/fbx_bridge.py inside the flutter_scene_locomotion '
             'package checkout.',
       );
     }
@@ -160,10 +160,10 @@ final class BlenderFbxImporter {
       throw _exception(
         'fbx.bridge_missing',
         'Packaged Blender bridge "$_bridgeRelativePath" could not be resolved '
-            'from the scene_locomotion package while importing "$path".',
+            'from the flutter_scene_locomotion package while importing "$path".',
         resourceId: path,
         remediation:
-            'Keep tool/blender/fbx_bridge.py inside the scene_locomotion '
+            'Keep tool/blender/fbx_bridge.py inside the flutter_scene_locomotion '
             'package checkout.',
       );
     }
@@ -915,7 +915,9 @@ final class BlenderFbxImporter {
   static Future<String?> _resolveBridgeScript() async {
     try {
       final packageUri = await Isolate.resolvePackageUri(
-        Uri.parse('package:scene_locomotion/scene_locomotion.dart'),
+        Uri.parse(
+          'package:flutter_scene_locomotion/flutter_scene_locomotion.dart',
+        ),
       );
       if (packageUri != null && packageUri.scheme == 'file') {
         final packageFile = File.fromUri(packageUri);

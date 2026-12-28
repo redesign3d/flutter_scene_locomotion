@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:scene_locomotion/src/core/diagnostics.dart';
-import 'package:scene_locomotion/src/core/lifecycle.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/core/lifecycle.dart';
 
 import 'support.dart';
 

@@ -1,15 +1,15 @@
-# Authoring import (`dart run scene_locomotion:import`)
+# Authoring import (`dart run flutter_scene_locomotion:import`)
 
 `bin/import.dart` rebuilds one character skeleton plus any number of
 animation-only source files into a runtime-loadable motion library. It is an
 authoring/desktop command: the pipeline lives under `lib/src/import/`, is not
-exported from `lib/scene_locomotion.dart`, and is not shipped to Flutter web or
+exported from `lib/flutter_scene_locomotion.dart`, and is not shipped to Flutter web or
 mobile.
 
 ## Quick start
 
 ```sh
-dart run scene_locomotion:import \
+dart run flutter_scene_locomotion:import \
   --skeleton assets/characters/y_bot.fbx \
   --animations assets/animations/ \
   --output assets/motion/ \
@@ -19,7 +19,7 @@ dart run scene_locomotion:import \
 Or with a versioned JSON configuration file:
 
 ```sh
-dart run scene_locomotion:import --config import.json
+dart run flutter_scene_locomotion:import --config import.json
 ```
 
 Every run that publishes writes:
@@ -705,12 +705,12 @@ relative to the config file directory; override `--output` to write elsewhere):
 
 | Sample config | Inputs | Command |
 |---|---|---|
-| `e2e_glb_bundle.json` | Skinned GLB base + animation-only GLB folder (`walk`, `run`, `idle`) | `dart run scene_locomotion:import --config test/import/e2e/configs/e2e_glb_bundle.json --output build/glb_out` |
-| `multi_take_glb.json` | One multi-take GLB (`step`, `wave`) | `dart run scene_locomotion:import --config test/import/e2e/configs/multi_take_glb.json --output build/multi_out` |
-| `external_gltf.json` | External `.gltf` + `.bin` buffer | `dart run scene_locomotion:import --config test/import/e2e/configs/external_gltf.json --output build/ext_out` |
-| `bvh.json` | BVH motion folder with declared `basis` | `dart run scene_locomotion:import --config test/import/e2e/configs/bvh.json --output build/bvh_out` |
-| `skinned_mixamo_fbx.json` | Skinned Mixamo FBX base + animation-only FBX folder | `dart run scene_locomotion:import --config test/import/e2e/configs/skinned_mixamo_fbx.json --output build/fbx_out --blender /Applications/Blender.app/Contents/MacOS/Blender` |
-| `batch_500_glb.json` | One 500-take GLB batch | `dart run scene_locomotion:import --config test/import/e2e/configs/batch_500_glb.json --output build/batch_out` |
+| `e2e_glb_bundle.json` | Skinned GLB base + animation-only GLB folder (`walk`, `run`, `idle`) | `dart run flutter_scene_locomotion:import --config test/import/e2e/configs/e2e_glb_bundle.json --output build/glb_out` |
+| `multi_take_glb.json` | One multi-take GLB (`step`, `wave`) | `dart run flutter_scene_locomotion:import --config test/import/e2e/configs/multi_take_glb.json --output build/multi_out` |
+| `external_gltf.json` | External `.gltf` + `.bin` buffer | `dart run flutter_scene_locomotion:import --config test/import/e2e/configs/external_gltf.json --output build/ext_out` |
+| `bvh.json` | BVH motion folder with declared `basis` | `dart run flutter_scene_locomotion:import --config test/import/e2e/configs/bvh.json --output build/bvh_out` |
+| `skinned_mixamo_fbx.json` | Skinned Mixamo FBX base + animation-only FBX folder | `dart run flutter_scene_locomotion:import --config test/import/e2e/configs/skinned_mixamo_fbx.json --output build/fbx_out --blender /Applications/Blender.app/Contents/MacOS/Blender` |
+| `batch_500_glb.json` | One 500-take GLB batch | `dart run flutter_scene_locomotion:import --config test/import/e2e/configs/batch_500_glb.json --output build/batch_out` |
 
 ### Export instructions
 
@@ -835,8 +835,8 @@ library ID.
 ### Standalone and incremental workflows
 
 - Running from another working directory or a separate consumer package works
-  as long as `scene_locomotion:import` resolves through that package's
-  dependency graph (`dart run scene_locomotion:import --config ... --output
+  as long as `flutter_scene_locomotion:import` resolves through that package's
+  dependency graph (`dart run flutter_scene_locomotion:import --config ... --output
   ...`). All config-relative paths resolve from the config file directory, so
   the repository checkout is not the working directory. `test/import/e2e/
   e2e_pipeline_test.dart` creates a temporary consumer package with a path

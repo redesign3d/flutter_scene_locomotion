@@ -1,4 +1,4 @@
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 import 'physics.dart';
 
 /// An example user constraint with scoped access to one authored joint.

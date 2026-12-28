@@ -1,4 +1,4 @@
-"""Headless Blender bridge for the scene_locomotion FBX authoring importer.
+"""Headless Blender bridge for the flutter_scene_locomotion FBX authoring importer.
 
 Run by `lib/src/import/fbx_bridge.dart` as:
 

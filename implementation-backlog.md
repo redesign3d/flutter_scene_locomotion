@@ -1,14 +1,14 @@
-# scene_locomotion implementation backlog
+# flutter_scene_locomotion implementation backlog
 
 **Goal** — Let a Flutter Scene application load one character, register any number of compatible motion captures and compose them into user-defined animation graphs. A game should be able to add swimming, a new gait, an interaction or an entirely different skeleton without changing the engine. A simple four-clip user must retain the existing API.
 
-**Scope** — This is the implementation specification for the standalone [scene_locomotion repository](https://github.com/redesign3d/scene_locomotion). All issues start **Open**. This document describes intended behavior. No feature is complete because it appears here.
+**Scope** — This is the implementation specification for the standalone [flutter_scene_locomotion repository](https://github.com/redesign3d/flutter_scene_locomotion). All issues start **Open**. This document describes intended behavior. No feature is complete because it appears here.
 
 **Two exclusions** — No visual graph editor or node canvas in this release. No crowd system, crowd-specific batching, shared crowd poses or population simulation. Serializable graphs, live diagnostics, an interactive example, per-instance quality controls and independent characters sharing immutable assets **are required**.
 
 ## Delivery rules
 
-- Work in `scene_locomotion` on top of `8e88e34`. Leave `scene_lightveil`, its subtree at `packages/scene_locomotion`, its lockfiles and its deployment untouched. No subtree update, dependency override, sibling path dependency or changes to the private research checkout. Exercise compatibility in this repository. A later consumer upgrade is a separate decision.
+- Work in `flutter_scene_locomotion` on top of `8e88e34`. Leave `flutter_scene_lightveil`, its subtree at `packages/flutter_scene_locomotion`, its lockfiles and its deployment untouched. No subtree update, dependency override, sibling path dependency or changes to the private research checkout. Exercise compatibility in this repository. A later consumer upgrade is a separate decision.
 - Each `SL-xxx` section is one Jira story. Import its heading as summary, opening paragraph as description, chapter as epic, chapter priority as priority, **Requires** as blocking links, **Work** as subtasks, **Accept** as mandatory acceptance criteria and **Evidence** as the required demonstration. File paths designate ownership, including tests. No estimates. No optional stories. P0, P1 and P2 specify delivery order, not permission to stop.
 - Status flow is **Open → In progress → Review → Done**. Use **Blocked** with a reproducible reason when a gate cannot run. A failing check, unavailable target machine, missing input, missing artifact or unexplained deviation cannot be marked Done. Reopen dependent claims affected by a regression. Record the actual failure and next corrective step.
 - Implement in numeric order within each epic or follow the dependency links for independent work. Complete the previous priority gate before declaring the next priority complete. A gate requires **every** issue in its range. Do not merge unrelated rewrites into a story.
@@ -21,11 +21,11 @@
 
 See the [P2 release review](docs/verification/release.md). Epic E follow-up issues remain open.
 
-[SL-036](https://github.com/redesign3d/scene_locomotion/issues/1) · [SL-037](https://github.com/redesign3d/scene_locomotion/issues/2) · [SL-038](https://github.com/redesign3d/scene_locomotion/issues/3) · [SL-039](https://github.com/redesign3d/scene_locomotion/issues/4) · [SL-040](https://github.com/redesign3d/scene_locomotion/issues/5) · [SL-041](https://github.com/redesign3d/scene_locomotion/issues/6) · [SL-042](https://github.com/redesign3d/scene_locomotion/issues/7) · [SL-043](https://github.com/redesign3d/scene_locomotion/issues/8) · [SL-044](https://github.com/redesign3d/scene_locomotion/issues/9) · [SL-045](https://github.com/redesign3d/scene_locomotion/issues/10)
+[SL-036](https://github.com/redesign3d/flutter_scene_locomotion/issues/1) · [SL-037](https://github.com/redesign3d/flutter_scene_locomotion/issues/2) · [SL-038](https://github.com/redesign3d/flutter_scene_locomotion/issues/3) · [SL-039](https://github.com/redesign3d/flutter_scene_locomotion/issues/4) · [SL-040](https://github.com/redesign3d/flutter_scene_locomotion/issues/5) · [SL-041](https://github.com/redesign3d/flutter_scene_locomotion/issues/6) · [SL-042](https://github.com/redesign3d/flutter_scene_locomotion/issues/7) · [SL-043](https://github.com/redesign3d/flutter_scene_locomotion/issues/8) · [SL-044](https://github.com/redesign3d/flutter_scene_locomotion/issues/9) · [SL-045](https://github.com/redesign3d/flutter_scene_locomotion/issues/10)
 
 The [P1 world report](docs/verification/P1.md) covers SL-036–045, including replay results, fixture provenance and outstanding checks. Read it alongside the relevant story before promoting any items. The manual workflow has not been dispatched for Epic E.
 
-See [local verification through SL-035](docs/verification/P0.md) for reproduction, test results and outstanding gates. The [earlier A and B review](docs/verification/epics-a-b-review.md) explains the original failures. The new implementation reaches the graph and gameplay example. The local CPU suite, native renderer and clean consumer passed. The Linux CPU and macOS GPU jobs both passed at `e63ed7d` in [hosted run 52115442158](https://github.com/redesign3d/scene_locomotion/actions/runs/52115442158). Subsequent verification workflows are manual only. SL-029 remains **Blocked** on temporal review. Epic D is in **Review** pending that gate and the remaining acceptance checks.
+See [local verification through SL-035](docs/verification/P0.md) for reproduction, test results and outstanding gates. The [earlier A and B review](docs/verification/epics-a-b-review.md) explains the original failures. The new implementation reaches the graph and gameplay example. The local CPU suite, native renderer and clean consumer passed. The Linux CPU and macOS GPU jobs both passed at `e63ed7d` in [hosted run 52115442158](https://github.com/redesign3d/flutter_scene_locomotion/actions/runs/52115442158). Subsequent verification workflows are manual only. SL-029 remains **Blocked** on temporal review. Epic D is in **Review** pending that gate and the remaining acceptance checks.
 
 Each SL-017–035 record links the production path, assertions and public traces. Checked work rows have an implementation path in the linked record. Checked acceptance rows require a verified result for every subcriterion. Unchecked rows remain for review even where the implementation is present. SL-001 has hosted evidence. SL-029 A1a and A2b still require the playback review. The [playback checklist](docs/verification/P0.md#native-readbacks) identifies the files and criteria. SL-036 begins the next feature epic. Keep external motion files and local recordings out of Git.
 
@@ -141,7 +141,7 @@ Read the delivery rules, engineering contract, the selected story and its predec
 
 ### Starting point and boundaries
 
-At the starting revision, `lib/scene_locomotion.dart` contains `Gait`, `LocomotionMixer` and a private track wrapper. The mixer binds four distinct names on one Flutter Scene `Node`, seeks clips on a private `AnimationPlayer`, advances gait by speed and stride, and exposes a binary foot contact query. There is no generic graph, converter, pose database or standalone test suite. Lightveil currently owns Y Bot asset preparation, input, 120 Hz physics, foot IK, contacts and recovery. Use its [controller](https://github.com/redesign3d/scene_lightveil/blob/c9aaedd/example/lib/player_character.dart) and [baker](https://github.com/redesign3d/scene_lightveil/blob/c9aaedd/tool/bake_y_bot.py) as read-only behavior references. Their take lengths, bone names and frame cuts are not general importer rules.
+At the starting revision, `lib/flutter_scene_locomotion.dart` contains `Gait`, `LocomotionMixer` and a private track wrapper. The mixer binds four distinct names on one Flutter Scene `Node`, seeks clips on a private `AnimationPlayer`, advances gait by speed and stride, and exposes a binary foot contact query. There is no generic graph, converter, pose database or standalone test suite. Lightveil currently owns Y Bot asset preparation, input, 120 Hz physics, foot IK, contacts and recovery. Use its [controller](https://github.com/redesign3d/flutter_scene_lightveil/blob/c9aaedd/example/lib/player_character.dart) and [baker](https://github.com/redesign3d/flutter_scene_lightveil/blob/c9aaedd/tool/bake_y_bot.py) as read-only behavior references. Their take lengths, bone names and frame cuts are not general importer rules.
 
 Flutter Scene 0.25 exposes `Node`, `Skin`, `Animation`, `AnimationClip` and `AnimationPlayer`. The current engine player indexes its clips by animation name and visits registered bindings during update. Do not register an entire library there or assume it exposes a general random-access pose API. The graph needs independent cursors, joint masks, repeated use of the same source, additive deltas and control over when to write the final pose. Use the public adapter at the rendering boundary. Keep the existing private player available for compatibility.
 
@@ -221,7 +221,7 @@ P0 proves the core playback and graph portions of R1–R3 and R7 with recorded h
 
 ### SL-001 · Freeze existing behavior and build the fixture harness
 
-> **[Local follow-up](docs/verification/P0.md#reopened-work)** · The legacy baseline, fixture and native GPU tests passed locally. Both jobs passed in [hosted run 52115442158](https://github.com/redesign3d/scene_locomotion/actions/runs/52115442158) at `e63ed7d`.
+> **[Local follow-up](docs/verification/P0.md#reopened-work)** · The legacy baseline, fixture and native GPU tests passed locally. Both jobs passed in [hosted run 52115442158](https://github.com/redesign3d/flutter_scene_locomotion/actions/runs/52115442158) at `e63ed7d`.
 
 **Requires** none. **Files** `test/legacy/`, `test/fixtures/`, `tool/fixtures/`, `.github/workflows/verify.yml`.
 
@@ -244,7 +244,7 @@ Protect current consumers before moving code. Make CPU pose verification indepen
 
 ### SL-002 · Establish runtime boundaries and public lifecycle
 
-**Requires** SL-001. **Files** `lib/scene_locomotion.dart`, `lib/src/`, `pubspec.yaml`, `doc/api.md`, `test/api/`.
+**Requires** SL-001. **Files** `lib/flutter_scene_locomotion.dart`, `lib/src/`, `pubspec.yaml`, `doc/api.md`, `test/api/`.
 
 Keep the engine usable from a Flutter app, and the authoring path usable by a command-line process.
 
@@ -414,7 +414,7 @@ Support the common workflow of one download with skin followed by a folder of an
 - [x] Define output `character.glb`, `skeleton.json`, `library.json`, `clips/<id>.motion` and `import-report.json`. Use a staging directory and publish atomically. Reject writes over inputs, path traversal and ambiguous destinations. Return nonzero on any failed required take.
 
 ```sh
-dart run scene_locomotion:import \
+dart run flutter_scene_locomotion:import \
   --skeleton assets/characters/y_bot.fbx \
   --animations assets/animations/ \
   --output assets/motion/ \

@@ -9,7 +9,7 @@ and defines the public lifecycle that later stories build on.
 
 ## Public entry points
 
-Public runtime types are exported from `package:scene_locomotion/scene_locomotion.dart`.
+Public runtime types are exported from `package:flutter_scene_locomotion/flutter_scene_locomotion.dart`.
 The legacy `Gait` and `LocomotionMixer` API remains defined in that file with
 unchanged signatures, defaults and behavior.
 
@@ -34,7 +34,7 @@ unchanged signatures, defaults and behavior.
 Minimal consumer (see `test/api/public_surface_test.dart`):
 
 ```dart
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 final compiled = AnimationGraph(
   id: 'locomotion',
@@ -62,9 +62,9 @@ The clock-only constructor remains supported.
 | `lib/src/skeleton/`, `lib/src/animation/pose*`, `motion_clip*`, `sampler*`, `lib/src/serialization/motion_*` | Same portable Dart libraries; `lib/src/core/diagnostics.dart`; each other | Rendering, widgets, device/file IO, Blender, process runners |
 | `lib/src/flutter_scene/` | Public `package:flutter_scene/scene.dart` and public Flutter framework/plugin APIs (e.g. `flutter/services` for asset bytes) | `dart:io`, desktop process runners, authoring CLI, engine `src/` imports |
 | `lib/src/import/`, `bin/`, `tool/blender/` (authoring/CLI) | `dart:io`, process execution, Blender, portable core/data | May not be imported by the runtime barrel or portable core |
-| `test/`, `tool/fixtures/` | Test tooling, package public sources or `package:scene_locomotion/src/...` for module tests | Must not replace production paths with alternate evaluators |
+| `test/`, `tool/fixtures/` | Test tooling, package public sources or `package:flutter_scene_locomotion/src/...` for module tests | Must not replace production paths with alternate evaluators |
 
-`lib/scene_locomotion.dart` is the Flutter-facing runtime barrel: it exports the
+`lib/flutter_scene_locomotion.dart` is the Flutter-facing runtime barrel: it exports the
 portable core/data types plus the legacy Flutter Scene mixer. Its transitive
 import graph must contain no `dart:io`, `dart:ffi`, desktop process runner, or
 authoring/CLI import so Flutter web builds stay valid. The plain-Dart CLI smoke

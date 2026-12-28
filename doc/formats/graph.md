@@ -1,6 +1,6 @@
 # Pose graphs and checkpoints
 
-Import `package:scene_locomotion/scene_locomotion.dart`. The [workshop graph](../../example/assets/graphs/workshop.json) is exported from [Dart](../../example/lib/scenarios/actions.dart) with `flutter test test/graph/export_workshop.dart`. Re-export after editing the Dart fixture. Production playback reads the JSON.
+Import `package:flutter_scene_locomotion/flutter_scene_locomotion.dart`. The [workshop graph](../../example/assets/graphs/workshop.json) is exported from [Dart](../../example/lib/scenarios/actions.dart) with `flutter test test/graph/export_workshop.dart`. Re-export after editing the Dart fixture. Production playback reads the JSON.
 
 ## Authoring
 

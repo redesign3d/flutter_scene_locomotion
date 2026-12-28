@@ -4,7 +4,7 @@ library;
 
 import 'dart:io';
 
-import 'package:scene_locomotion/src/import/import_cache.dart';
+import 'package:flutter_scene_locomotion/src/import/import_cache.dart';
 
 void main(List<String> args) {
   if (args.isEmpty) {

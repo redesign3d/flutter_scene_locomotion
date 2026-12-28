@@ -4,10 +4,11 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_scene/scene.dart';
-import 'package:scene_locomotion/scene_locomotion.dart' as motion;
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart'
+    as motion;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:scene_locomotion/src/import/import_cache.dart';
+import 'package:flutter_scene_locomotion/src/import/import_cache.dart';
 import 'package:vector_math/vector_math.dart' show Vector3;
 
 import 'support/e2e_support.dart';

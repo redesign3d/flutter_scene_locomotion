@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/animation/pose_buffer.dart';
-import 'package:scene_locomotion/src/animation/pose_math.dart';
-import 'package:scene_locomotion/src/core/diagnostics.dart';
-import 'package:scene_locomotion/src/import/root_motion.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_buffer.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_math.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/import/root_motion.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 import 'root_fixtures.dart';
 

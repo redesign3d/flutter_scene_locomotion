@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/import/fbx_bridge.dart';
+import 'package:flutter_scene_locomotion/src/import/fbx_bridge.dart';
 
 import '../e2e/support/e2e_support.dart' show dartExecutable;
 import 'fbx_test_support.dart';
@@ -16,7 +16,7 @@ Future<Map<String, Object?>> runProbeChild({
     final script = File('${temp.path}/probe_child.dart');
     script.writeAsStringSync('''
 import 'dart:convert';
-import 'package:scene_locomotion/src/import/fbx_bridge.dart';
+import 'package:flutter_scene_locomotion/src/import/fbx_bridge.dart';
 
 Future<void> main() async {
   try {

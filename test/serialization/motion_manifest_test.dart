@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/core/diagnostics.dart';
-import 'package:scene_locomotion/src/serialization/motion_manifest.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_manifest.dart';
 
 SceneLocomotionException _expectFormatError(
   void Function() body,

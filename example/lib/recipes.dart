@@ -3,7 +3,7 @@
 library;
 
 import 'dart:math';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 AnimationInstance playOne(
   SkeletonDefinition rig,

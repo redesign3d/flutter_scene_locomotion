@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:scene_locomotion/src/animation/pose_buffer.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_buffer.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 /// Independent test-fixture quaternion from axis/angle (not production code).
 List<double> fixtureAxisAngle(double ax, double ay, double az, double radians) {

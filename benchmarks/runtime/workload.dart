@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/animation/byte_source.dart';
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/animation/motion_library.dart';
-import 'package:scene_locomotion/src/animation/pose_buffer.dart';
-import 'package:scene_locomotion/src/core/lifecycle.dart';
-import 'package:scene_locomotion/src/serialization/motion_clip_codec.dart';
-import 'package:scene_locomotion/src/serialization/motion_manifest.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/animation/byte_source.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_library.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_buffer.dart';
+import 'package:flutter_scene_locomotion/src/core/lifecycle.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_clip_codec.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_manifest.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 typedef Row = Map<String, Object?>;
 

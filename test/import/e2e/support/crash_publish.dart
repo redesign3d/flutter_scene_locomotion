@@ -11,7 +11,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:scene_locomotion/src/import/import_cache.dart';
+import 'package:flutter_scene_locomotion/src/import/import_cache.dart';
 
 Future<void> main(List<String> args) async {
   final outputDir = args[0];

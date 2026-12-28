@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/core/diagnostics.dart';
-import 'package:scene_locomotion/src/serialization/motion_clip_codec.dart';
-import 'package:scene_locomotion/src/serialization/motion_json.dart';
-import 'package:scene_locomotion/src/serialization/motion_manifest.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_clip_codec.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_json.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_manifest.dart';
 
 const String _usage = '''
 Usage: dart run bin/inspect_motion.dart <clip.motion | manifest.json> [--json]

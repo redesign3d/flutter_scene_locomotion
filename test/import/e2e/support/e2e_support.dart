@@ -10,8 +10,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_scene/scene.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
-import 'package:scene_locomotion/src/import/import_cache.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/src/import/import_cache.dart';
 
 /// Locates the Dart executable of the active Flutter SDK without assuming FVM.
 String dartExecutable() {
@@ -104,7 +104,7 @@ final class CliRun {
 /// Runs the production CLI in a child Dart process.
 ///
 /// When [consumerPackageDirectory] is set, the command runs from that
-/// directory using `dart run scene_locomotion:import`, proving standalone
+/// directory using `dart run flutter_scene_locomotion:import`, proving standalone
 /// package resolution outside the repository checkout.
 Future<CliRun> runImportCliProcess(
   List<String> args, {
@@ -116,7 +116,7 @@ Future<CliRun> runImportCliProcess(
     command = <String>[
       dartExecutable(),
       'run',
-      'scene_locomotion:import',
+      'flutter_scene_locomotion:import',
       ...args,
     ];
   } else {
@@ -290,7 +290,7 @@ List<double> jointWorldPosition(
 }
 
 /// Creates a temporary consumer package outside the repository checkout that
-/// resolves `scene_locomotion:import` through its own `.dart_tool` package
+/// resolves `flutter_scene_locomotion:import` through its own `.dart_tool` package
 /// configuration (a path-style consumer without network access).
 String createStandaloneConsumerPackage({
   String directoryPrefix = 'sl016 consumer café 空間 ',
@@ -304,7 +304,7 @@ publish_to: none
 environment:
   sdk: '>=3.10.0 <4.0.0'
 dependencies:
-  scene_locomotion:
+  flutter_scene_locomotion:
     path: ${repoRoot()}
 ''');
   final packageConfigFile = File(
@@ -317,7 +317,7 @@ dependencies:
   final configDir = packageConfigFile.parent;
   for (final package in packages) {
     final rootUri = package['rootUri'];
-    if (package['name'] == 'scene_locomotion' || rootUri is! String) {
+    if (package['name'] == 'flutter_scene_locomotion' || rootUri is! String) {
       package['rootUri'] = repoRootUri;
       continue;
     }

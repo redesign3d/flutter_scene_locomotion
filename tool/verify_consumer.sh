@@ -59,7 +59,7 @@ for version in '^0.25.0' '0.25.0'; do
     fi
     exit
   fi
-  dart run scene_locomotion:import --config configs/e2e_glb_bundle.json --output bundle
+  dart run flutter_scene_locomotion:import --config configs/e2e_glb_bundle.json --output bundle
   flutter test --no-pub -d macos integration_test/offline_test.dart
   if [[ "$version" = '^0.25.0' ]]; then
     flutter test --no-pub -d macos --dart-define=SHOWCASE_OUTPUT="$showcase_output" integration_test/showcase_test.dart

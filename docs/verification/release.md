@@ -1,7 +1,7 @@
 # Release review · 0.1.0 development snapshot
 
 **Blocked.** The [backlog](../../implementation-backlog.md), [P0](P0.md)
-and [P1](P1.md) remain authoritative. [Epic E issues 1–10](https://github.com/redesign3d/scene_locomotion/issues)
+and [P1](P1.md) remain authoritative. [Epic E issues 1–10](https://github.com/redesign3d/flutter_scene_locomotion/issues)
 remain open. Lightveil stayed at 668e1f0 with the ffb4e16 locomotion tree.
 
 ## Local verification

@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
-import 'package:scene_locomotion/src/import/import_paths.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/src/import/import_paths.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
 
 import '../../bin/import.dart' as cli;
 
@@ -176,7 +176,10 @@ void main() {
           'Run',
           'Jump',
         ]);
-        expect(manifest.metadata['generator'], 'scene_locomotion:import');
+        expect(
+          manifest.metadata['generator'],
+          'flutter_scene_locomotion:import',
+        );
         expect(manifest.metadata['profile'], 'generic');
         expect(manifest.metadata['takeCount'], 4);
 
