@@ -11,7 +11,7 @@ import '../../example/lib/scenarios/actions.dart';
 import '../../example/lib/scenarios/gameplay.dart';
 
 SkeletonDefinition workshopRig(double length) {
-  final bytes = File('example/assets/actor.glb').readAsBytesSync();
+  final bytes = File('test/fixtures/workshop/actor.glb').readAsBytesSync();
   final json = jsonDecode(
     utf8.decode(
       bytes.sublist(
@@ -21,7 +21,7 @@ SkeletonDefinition workshopRig(double length) {
     ),
   );
   final list = List<String>.from(
-    jsonDecode(File('example/assets/joints.json').readAsStringSync()),
+    jsonDecode(File('test/fixtures/workshop/joints.json').readAsStringSync()),
   );
   final joints = <SkeletonJointInput>[];
   for (final path in list) {

@@ -20,7 +20,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/actor.glb
-    - assets/joints.json
     - assets/graphs/
     - assets/models/
