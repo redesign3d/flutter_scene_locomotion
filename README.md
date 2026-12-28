@@ -79,6 +79,40 @@ dependencies:
 5. Run `flutter test test/consumer/recipes_test.dart` to check the recipes.
    Hosted verification is manual only.
 
+## Optional touch controls
+
+Import `package:scene_locomotion/flutter_controls.dart` separately from the
+animation APIs. Place `MobileCharacterControls` over the viewport in a `Stack`:
+
+```dart
+if (supportsCharacterTouchControls)
+  MobileCharacterControls(
+    focused: viewportFocus.hasFocus,
+    onFocusRequested: viewportFocus.requestFocus,
+    onMove: (axes, sprint) {
+      devices.stick = V3(axes.dx, 0, axes.dy);
+      devices.sprint = sprint;
+    },
+    onLook: (delta) => rotateCamera(delta),
+    onJump: requestJump,
+  ),
+```
+
+The axes use screen right/down; the stick preserves analog magnitude and the
+outer ring requests sprint. The surrounding viewport must rebuild when its
+focus changes. The first interaction after focus loss requests focus; held
+input is cleared on focus loss, pointer cancellation, app deactivation,
+disabling or disposal. Optional `onCrouch` and `onAim` callbacks add toggle
+buttons. Screen readers can move or stop with the joystick's custom actions
+and look using directional actions. The overlay confines its hit testing to
+its viewport; place HUD buttons above it in the stack. The touch capability
+helper recognizes iOS, Android and touch-capable web browsers, including
+tablets. Hosts can choose a different visibility policy if needed.
+
+The workshop expands the playable viewport on touch devices; its top-right
+button returns to the workshop panel. Its input adapter queues a jump until the
+next simulation step so a quick tap is not lost between frames.
+
 ## Four-clip character mixer
 
 The mixer plays four in-place clips on one rig through Flutter Scene.
@@ -122,3 +156,4 @@ new controller drives the character. Keep proprietary motion files local.
 ## License
 
 Package code is [MIT](LICENSE) © 2026 Simon Daeubler.
+The workshop uses [KayKit Adventurers characters and motion clips](example/assets/models/README.md) under CC0 1.0.

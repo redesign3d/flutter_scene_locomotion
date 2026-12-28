@@ -8,6 +8,8 @@ class CharacterDevices {
   double yaw = 0;
   bool crouched = false, sprint = false, strafe = false, jump = false;
   double turn = 0;
+  bool _jumpQueued = false;
+  void queueJump() => _jumpQueued = true;
   void key(KeyEvent event) {
     final key = event.logicalKey;
     if (event is KeyUpEvent) {
@@ -30,6 +32,7 @@ class CharacterDevices {
       keys.clear();
       stick = V3.zero;
       crouched = false;
+      sprint = strafe = jump = _jumpQueued = false;
     }
   }
 
@@ -46,6 +49,8 @@ class CharacterDevices {
       0,
       held(LogicalKeyboardKey.keyS) - held(LogicalKeyboardKey.keyW),
     );
+    final requestedJump = _jumpQueued;
+    _jumpQueued = false;
     return CharacterInput(
       move: (keyboard + stick).limit(1),
       camera: yaw,
@@ -55,7 +60,7 @@ class CharacterDevices {
           (held(LogicalKeyboardKey.keyE) - held(LogicalKeyboardKey.keyZ)) * 2,
       aim: strafe || keys.contains(LogicalKeyboardKey.keyQ),
       sprint: sprint || keys.contains(LogicalKeyboardKey.shiftLeft),
-      jump: jump || keys.contains(LogicalKeyboardKey.space),
+      jump: requestedJump || jump || keys.contains(LogicalKeyboardKey.space),
       crouch: crouched,
     );
   }

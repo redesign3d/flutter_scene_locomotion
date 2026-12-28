@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_scene/scene.dart' as fs;
 import 'package:material_ui/material_ui.dart' hide Animation, Clip;
 import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:scene_locomotion/flutter_controls.dart';
 
 import 'debug/inspector.dart';
 import 'scenarios/gameplay.dart';
@@ -129,6 +130,7 @@ class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
     OverlayLayer.trajectory,
   };
   bool paused = false;
+  bool touchExpanded = false;
   bool breakOnEvent = false, breakOnTransition = false;
   int? scrub;
   double rate = 1, carry = 0;
@@ -192,7 +194,17 @@ class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
     saved = null;
     failure = null;
     s.reset(course);
+    touchExpanded =
+        supportsCharacterTouchControls &&
+        !s.lab &&
+        course != Course.tour &&
+        course != Course.changes;
     if (!s.lab) focus.requestFocus();
+    if (touchExpanded) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && touchExpanded) focus.requestFocus();
+      });
+    }
   }
 
   void singleStep() {
@@ -655,7 +667,10 @@ class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
         Focus(
           focusNode: focus,
           autofocus: true,
-          onFocusChange: d.focus,
+          onFocusChange: (focused) {
+            d.focus(focused);
+            setState(() {});
+          },
           onKeyEvent: (_, event) {
             if (event is KeyDownEvent) {
               switch (event.logicalKey) {
@@ -721,6 +736,31 @@ class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
             ),
           ),
         ),
+        if (supportsCharacterTouchControls &&
+            !s.lab &&
+            s.course != Course.tour &&
+            s.course != Course.changes)
+          MobileCharacterControls(
+            focused: focus.hasFocus,
+            onFocusRequested: focus.requestFocus,
+            onMove: (move, sprint) {
+              if (move != Offset.zero) focus.requestFocus();
+              d.stick = V3(move.dx, 0, move.dy);
+              d.sprint = sprint;
+            },
+            onLook: (delta) => update(() {
+              focus.requestFocus();
+              d.pointer(delta.dx);
+              s.orbit.yaw = d.yaw;
+              s.orbit.tilt = (s.orbit.tilt + delta.dy * .006).clamp(-.1, 1.32);
+            }),
+            onJump: () {
+              focus.requestFocus();
+              d.queueJump();
+            },
+            onCrouch: (value) => d.crouched = value,
+            onAim: (value) => d.strafe = value,
+          ),
         Positioned(
           top: 16,
           left: 16,
@@ -747,6 +787,28 @@ class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
             ),
           ),
         ),
+        if (supportsCharacterTouchControls &&
+            !s.lab &&
+            s.course != Course.tour &&
+            s.course != Course.changes)
+          Positioned(
+            top: 8,
+            right: 8,
+            child: IconButton.filledTonal(
+              tooltip: touchExpanded
+                  ? 'Show workshop controls'
+                  : 'Expand player viewport',
+              onPressed: () {
+                setState(() => touchExpanded = !touchExpanded);
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) focus.requestFocus();
+                });
+              },
+              icon: Icon(
+                touchExpanded ? Icons.fullscreen_exit : Icons.fullscreen,
+              ),
+            ),
+          ),
         if (s.player.quality?.tier == QualityTier.offscreen)
           const IgnorePointer(
             child: Center(
@@ -762,6 +824,9 @@ class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final narrow = MediaQuery.sizeOf(context).width < 760;
+    if (touchExpanded && supportsCharacterTouchControls) {
+      return Scaffold(body: SafeArea(child: viewport()));
+    }
     return Scaffold(
       body: SafeArea(
         child: Flex(

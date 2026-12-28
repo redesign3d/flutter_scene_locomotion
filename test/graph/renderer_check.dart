@@ -224,12 +224,16 @@ void main() {
         const dir = 'build/graph-evidence';
         Directory('$dir/movie').createSync(recursive: true);
         final empty = await render(scene, camera, '$dir/empty.png');
-        final bytes = File('example/assets/actor.glb').readAsBytesSync();
+        final bytes = File(
+          'test/fixtures/workshop/actor.glb',
+        ).readAsBytesSync();
         final root = await fs.Node.fromGlbBytes(bytes);
         final rig = actorRig(
           root,
           List<String>.from(
-            jsonDecode(File('example/assets/joints.json').readAsStringSync()),
+            jsonDecode(
+              File('test/fixtures/workshop/joints.json').readAsStringSync(),
+            ),
           ),
         );
         final takes = workshopTakes(rig);

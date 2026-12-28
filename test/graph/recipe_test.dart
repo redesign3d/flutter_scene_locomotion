@@ -12,7 +12,7 @@ import 'core_test.dart' show record;
 
 void main() {
   final paths = List<String>.from(
-    jsonDecode(File('example/assets/joints.json').readAsStringSync()),
+    jsonDecode(File('test/fixtures/workshop/joints.json').readAsStringSync()),
   );
   final rig = SkeletonDefinition.build(
     joints: [
