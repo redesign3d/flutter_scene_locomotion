@@ -10,8 +10,8 @@ library;
 
 import 'dart:math' as math;
 
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
 
 /// One canonical humanoid joint description (runtime rest, metres).
 final class CanonicalJointSpec {

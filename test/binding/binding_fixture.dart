@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_scene/scene.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 /// Shared fixture/skeleton helpers for the SL-008 binding tests.
 ///

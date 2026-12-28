@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 /// Deterministic three-joint chain used by every SL-006 serialization test.
 SkeletonDefinition buildSerializationSkeleton() {

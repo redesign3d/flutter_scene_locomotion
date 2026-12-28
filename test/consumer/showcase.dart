@@ -5,7 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter_scene/scene.dart' as fs;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 // ignore: avoid_relative_lib_imports
 import '../../example/lib/scenarios/showcase.dart';
 // ignore: avoid_relative_lib_imports

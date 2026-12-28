@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/animation/pose_buffer.dart';
-import 'package:scene_locomotion/src/core/lifecycle.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/animation/pose_buffer.dart';
+import 'package:flutter_scene_locomotion/src/core/lifecycle.dart';
 import 'trials.dart' show summary;
 import 'workload.dart';
 

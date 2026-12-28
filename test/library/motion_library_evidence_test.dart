@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/motion_library.dart';
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_library.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
 
 import 'library_test_support.dart';
 

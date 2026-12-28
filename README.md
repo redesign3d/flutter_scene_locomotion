@@ -1,13 +1,13 @@
-# scene_locomotion
+# flutter_scene_locomotion
 
 <p>
-  <a href="https://github.com/redesign3d/scene_locomotion/releases"><img alt="Version 0.0.0" src="https://img.shields.io/badge/version-0.0.0-315478"></a>
+  <a href="https://github.com/redesign3d/flutter_scene_locomotion/releases"><img alt="Version 0.0.0" src="https://img.shields.io/badge/version-0.0.0-315478"></a>
   <!-- Enable after publication on pub.dev
-  <a href="https://pub.dev/packages/scene_locomotion"><img alt="pub.dev" src="https://img.shields.io/pub/v/scene_locomotion"></a>
+  <a href="https://pub.dev/packages/flutter_scene_locomotion"><img alt="pub.dev" src="https://img.shields.io/pub/v/flutter_scene_locomotion"></a>
   -->
-  <a href="https://github.com/redesign3d/scene_locomotion/actions/workflows/verify.yml"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/redesign3d/scene_locomotion/verify.yml?branch=main&amp;label=CI"></a>
+  <a href="https://github.com/redesign3d/flutter_scene_locomotion/actions/workflows/verify.yml"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/redesign3d/flutter_scene_locomotion/verify.yml?branch=main&amp;label=CI"></a>
   <a href="#license"><img alt="Code license MIT" src="https://img.shields.io/badge/license-MIT-22863a"></a>
-  <a href="https://github.com/redesign3d/scene_locomotion/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/redesign3d/scene_locomotion?style=flat"></a>
+  <a href="https://github.com/redesign3d/flutter_scene_locomotion/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/redesign3d/flutter_scene_locomotion?style=flat"></a>
 </p>
 
 <p>
@@ -60,9 +60,9 @@ place of main for reproducible builds. The package uses Flutter Scene ^0.25.0.
 
 ```yaml
 dependencies:
-  scene_locomotion:
+  flutter_scene_locomotion:
     git:
-      url: https://github.com/redesign3d/scene_locomotion.git
+      url: https://github.com/redesign3d/flutter_scene_locomotion.git
       ref: main
 ```
 
@@ -81,7 +81,7 @@ dependencies:
 
 ## Optional touch controls
 
-Import `package:scene_locomotion/flutter_controls.dart` separately from the
+Import `package:flutter_scene_locomotion/flutter_controls.dart` separately from the
 animation APIs. Place `MobileCharacterControls` over the viewport in a `Stack`:
 
 ```dart

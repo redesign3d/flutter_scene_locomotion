@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/import/fbx_bridge.dart';
+import 'package:flutter_scene_locomotion/src/import/fbx_bridge.dart';
 
 import 'fbx_test_support.dart';
 

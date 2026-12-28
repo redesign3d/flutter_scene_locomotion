@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter_scene/scene.dart' as fs;
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 import 'package:vector_math/vector_math.dart' show Vector3, Vector4;
 
 extension ScenePoint on V3 {

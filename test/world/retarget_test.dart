@@ -2,9 +2,9 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
-import 'package:scene_locomotion/src/import/bvh_parser.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/src/import/bvh_parser.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
 
 import 'rigs.dart';
 

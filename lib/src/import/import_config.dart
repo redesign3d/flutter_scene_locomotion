@@ -1,5 +1,5 @@
 /// Versioned import configuration, CLI override resolution and path rules for
-/// the `scene_locomotion:import` authoring command.
+/// the `flutter_scene_locomotion:import` authoring command.
 ///
 /// The JSON configuration schema (version 1) is documented in
 /// `doc/import.md`. Explicit CLI flags take precedence over configuration

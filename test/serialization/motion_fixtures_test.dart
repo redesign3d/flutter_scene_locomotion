@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/serialization/motion_clip_codec.dart';
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
-import 'package:scene_locomotion/src/serialization/motion_manifest.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_clip_codec.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_manifest.dart';
 
 import 'motion_fixtures.dart';
 

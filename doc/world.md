@@ -1,6 +1,6 @@
 # Character movement and world interaction
 
-Import `package:scene_locomotion/scene_locomotion.dart`. The [playground](../example/lib/scenarios/gameplay.dart) is a complete consumer. It uses a 120 Hz clock. Only presentation calls `apply`. A fixed step advances one action, movement, collision and contact timeline even if no frame is drawn.
+Import `package:flutter_scene_locomotion/flutter_scene_locomotion.dart`. The [playground](../example/lib/scenarios/gameplay.dart) is a complete consumer. It uses a 120 Hz clock. Only presentation calls `apply`. A fixed step advances one action, movement, collision and contact timeline even if no frame is drawn.
 
 ## Map and calibrate
 

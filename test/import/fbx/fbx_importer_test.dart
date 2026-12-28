@@ -2,10 +2,10 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/import/fbx_bridge.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/import/fbx_bridge.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
 
 import 'fbx_test_support.dart';
 
@@ -1405,7 +1405,7 @@ void main() {
     test(
       'missing source, malformed FBX and armature-less FBX fail cleanly',
       () async {
-        const missingPath = '/tmp/scene_locomotion_missing_source.fbx';
+        const missingPath = '/tmp/flutter_scene_locomotion_missing_source.fbx';
         final missing = await captureDiagnostic(
           () => BlenderFbxImporter.importFile(
             path: missingPath,
@@ -1668,7 +1668,7 @@ void main() {
 
     test('Blender-specific code is isolated from the runtime barrel', () {
       final barrel = File(
-        '$repositoryRoot/lib/scene_locomotion.dart',
+        '$repositoryRoot/lib/flutter_scene_locomotion.dart',
       ).readAsStringSync();
       expect(barrel, isNot(contains('fbx')));
       expect(barrel, isNot(contains('src/import')));
