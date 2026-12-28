@@ -142,12 +142,12 @@ void main() {
       lever.dispose();
       // The separate, skinned workshop supplies the jump take. Exercise the
       // serialized recipe in this clean consumer, including contact feedback.
-      final bytes = File('assets/actor.glb').readAsBytesSync();
+      final bytes = File('fixtures/workshop/actor.glb').readAsBytesSync();
       final actor = await fs.Node.fromGlbBytes(bytes);
       final rig = actorRig(
         actor,
         List<String>.from(
-          jsonDecode(File('assets/joints.json').readAsStringSync()),
+          jsonDecode(File('fixtures/workshop/joints.json').readAsStringSync()),
         ),
       );
       final recipe = AnimationGraph.fromJson(

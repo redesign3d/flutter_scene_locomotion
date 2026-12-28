@@ -19,6 +19,7 @@ if 'EnableFlutterGPU' not in s:
     p.write_text(s)
 PY
 device="${DEVICE:-macos}"
+showcase_output="${SHOWCASE_OUTPUT-$root/build/fg}"
 mode="${1:-}"
 if [[ "$mode" = "--demo" || "$mode" = "--demo-local" ]]; then
   sed "s|path: \.\.$|path: $root|" "$root/example/pubspec.yaml" > pubspec.yaml
@@ -43,13 +44,14 @@ sed 's|../../example/lib/|package:motion_workshop/|g' "$root/test/consumer/offli
 /usr/libexec/PlistBuddy -c 'Set :com.apple.security.app-sandbox false' macos/Runner/DebugProfile.entitlements
 sed 's|../../example/lib/|package:motion_workshop/|g' "$root/test/consumer/showcase.dart" > integration_test/showcase_test.dart
 cp -R "$root/test/import/e2e/configs" "$root/test/import/e2e/fixtures" .
+cp -R "$root/test/fixtures/workshop" fixtures/workshop
 for version in '^0.25.0' '0.25.0'; do
   sed -e "s|path: \.\.$|path: $root|" -e "s|flutter_scene: .*|flutter_scene: $version|" "$root/example/pubspec.yaml" > pubspec.yaml
   flutter pub get --offline
   grep -A7 '^  flutter_scene:' pubspec.lock
   if [[ "$mode" = "--showcase" || "$mode" = "--web" ]]; then
     if [[ "$mode" = "--showcase" ]]; then
-      flutter test --no-pub -d macos --dart-define=SHOWCASE_OUTPUT="$root/build/fg" integration_test/showcase_test.dart
+      flutter test --no-pub -d macos --dart-define=SHOWCASE_OUTPUT="$showcase_output" integration_test/showcase_test.dart
     else
       flutter build web --no-pub --no-wasm-dry-run --no-web-resources-cdn
       mkdir -p "$root/build/fg/web"
@@ -60,7 +62,7 @@ for version in '^0.25.0' '0.25.0'; do
   dart run scene_locomotion:import --config configs/e2e_glb_bundle.json --output bundle
   flutter test --no-pub -d macos integration_test/offline_test.dart
   if [[ "$version" = '^0.25.0' ]]; then
-    flutter test --no-pub -d macos --dart-define=SHOWCASE_OUTPUT="$root/build/fg" integration_test/showcase_test.dart
+    flutter test --no-pub -d macos --dart-define=SHOWCASE_OUTPUT="$showcase_output" integration_test/showcase_test.dart
     flutter build web --no-pub --no-wasm-dry-run --no-web-resources-cdn
     mkdir -p "$root/build/fg/web"
     cp -R build/web/. "$root/build/fg/web/"

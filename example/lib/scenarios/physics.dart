@@ -78,7 +78,27 @@ PhysicalAnimation buildPhysics(SkeletonDefinition rig) {
     head: j('Head'),
     left: j('LeftUpperLeg'),
     right: j('RightUpperLeg'),
-    joints: rig.joints.map((e) => e.index),
+    // Imported rigs can contain coincident IK and attachment controls. Only
+    // anatomical bones form physical links; omitted descendants follow them.
+    joints: [
+      for (final name in [
+        'Hips',
+        'Spine',
+        'Chest',
+        'Head',
+        for (final side in ['Left', 'Right'])
+          for (final part in [
+            'UpperLeg',
+            'LowerLeg',
+            'Foot',
+            'UpperArm',
+            'LowerArm',
+            'Hand',
+          ])
+            '$side$part',
+      ])
+        if (rig.joints.any((joint) => joint.name == name)) j(name),
+    ],
     masses: {j('Hips'): 4, j('Chest'): 3},
     radii: {j('Head'): .12, j('Hips'): .11, j('Chest'): .105},
     limits: [

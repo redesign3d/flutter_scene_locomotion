@@ -88,6 +88,96 @@ PoseDatabase showcaseDatabase(SkeletonDefinition rig, List<MotionClip> clips) {
   );
 }
 
+/// Replace graph roles with the character's own in-place animation takes.
+/// The graph supplies contact events; preserve their phase on each real take.
+List<MotionClip> workshopImportedTakes(fs.Node model, SkeletonDefinition rig) {
+  final clips = workshopTakes(rig);
+  final converted = <String, MotionClip>{};
+  String? sourceFor(String id) {
+    final parts = id.split('.');
+    final gait = parts.first;
+    if (gait == 'crouch' || id == 'crouchedIdle') return null;
+    if (strides.containsKey(gait)) {
+      final direction = parts.length > 1 ? parts.last : 'forward';
+      if (direction == 'back' || direction.endsWith('Back')) {
+        return 'Walking_Backwards';
+      }
+      if (direction == 'left' || direction == 'leftForward') {
+        return 'Running_Strafe_Left';
+      }
+      if (direction == 'right' || direction == 'rightForward') {
+        return 'Running_Strafe_Right';
+      }
+      return gait == 'walk' ? 'Walking_A' : 'Running_A';
+    }
+    return switch (id) {
+      'idle' => 'Idle',
+      'anticipate' || 'takeoff' || 'takeoffMoving' => 'Jump_Start',
+      'rise' || 'apex' || 'fall' => 'Jump_Idle',
+      'land' || 'heavyLand' => 'Jump_Land',
+      'wave' => 'Cheer',
+      'hit' => 'Hit_A',
+      'reach' || 'interact' => 'Interact',
+      _ => null,
+    };
+  }
+
+  for (var i = 0; i < clips.length; i++) {
+    final authored = clips[i];
+    final name = sourceFor(authored.id);
+    if (name == null) continue;
+    final take = converted.putIfAbsent(name, () {
+      final animation = model.findAnimationByName(name);
+      if (animation == null) throw StateError('Missing KayKit take $name');
+      return EmbeddedAnimationAdapter.convertAnimation(
+        modelRoot: model,
+        skeleton: rig,
+        animation: animation,
+        id: name,
+        sampleRateHz: 30,
+      );
+    });
+    final ratio = take.duration / authored.duration;
+    // KayKit's backwards walk starts on the opposite foot from its forward
+    // walk, so the graph's contact events must follow the take's gait phase.
+    String side(String value) => name == 'Walking_Backwards'
+        ? switch (value) {
+            'left' => 'right',
+            'right' => 'left',
+            'LeftFoot' => 'RightFoot',
+            'RightFoot' => 'LeftFoot',
+            _ => value,
+          }
+        : value;
+    clips[i] = MotionClip(
+      id: authored.id,
+      skeletonFingerprint: rig.fingerprint,
+      duration: take.duration,
+      tracks: take.tracks,
+      markers: [
+        for (final m in authored.markers)
+          MotionMarker(
+            id: side(m.id),
+            time: m.time * ratio,
+            bone: m.bone == null ? null : side(m.bone!),
+          ),
+      ],
+      contactWindows: [
+        for (final w in authored.contactWindows)
+          ContactWindow(
+            id: side(w.id),
+            side: side(w.side),
+            startTime: w.startTime * ratio,
+            endTime: w.endTime * ratio,
+            loaded: w.loaded,
+          ),
+      ],
+      metadata: take.metadata,
+    );
+  }
+  return clips;
+}
+
 /// Private bundles use the exact paths emitted by the importer under a
 /// temporary host asset prefix. No file picker or desktop-only IO at runtime.
 class _LocalAssets implements MotionByteSource {
@@ -118,8 +208,8 @@ class ProfileBinding implements PoseBinding {
 }
 
 enum Body {
-  standard('Standard'),
-  tall('Long legs'),
+  standard('Knight'),
+  tall('Barbarian'),
   private('Local Mixamo');
 
   const Body(this.label);
@@ -156,12 +246,12 @@ class Showcase {
       final root = await fs.Node.fromGlbBytes(
         await source.load(
           body == Body.tall
-              ? 'assets/models/actor-1.25.glb'
-              : 'assets/models/actor-1.0.glb',
+              ? 'assets/models/barbarian.glb'
+              : 'assets/models/knight.glb',
         ),
       );
       final rig = actorRig(root, paths);
-      final clips = workshopTakes(rig);
+      final clips = workshopImportedTakes(root, rig);
       fs.Node model = root;
       var target = rig;
       SkeletonRetargeter? remap;
@@ -234,24 +324,6 @@ class Showcase {
           }
         } finally {
           library.dispose();
-        }
-      } else if (body == Body.tall) {
-        final short = await fs.Node.fromGlbBytes(
-          await source.load('assets/models/actor-1.0.glb'),
-        );
-        final sourceRig = actorRig(short, paths);
-        final map = SkeletonRetargeter(
-          workshopProfile(sourceRig),
-          workshopProfile(rig),
-          travel: TravelPolicy.proportional,
-        );
-        for (final motion in workshopTakes(
-          sourceRig,
-        ).where((clip) => speeds.containsKey(clip.id))) {
-          clips[clips.indexWhere((c) => c.id == motion.id)] = map.bake(
-            motion,
-            hz: 60,
-          );
         }
       }
       final base = move == .08 && turn == 1.2
