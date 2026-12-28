@@ -1,4 +1,4 @@
-import 'package:scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

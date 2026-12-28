@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_scene/scene.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 import '../../tool/fixtures/sha256.dart';
 
@@ -21,7 +21,7 @@ const String fullFixturePath = 'test/fixtures/assets/tiny_character.glb';
 const String zeroDurationFixturePath =
     'test/fixtures/malformed/zero_duration_clips.glb';
 const String baselineTracePath = 'test/fixtures/baseline/legacy_trace.json';
-const String libraryPath = 'lib/scene_locomotion.dart';
+const String libraryPath = 'lib/flutter_scene_locomotion.dart';
 
 const double walkSpeed = 1.5;
 const double runSpeed = 4.0;

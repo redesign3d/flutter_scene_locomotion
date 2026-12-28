@@ -1,4 +1,4 @@
-/// Production import pipeline for `scene_locomotion:import`.
+/// Production import pipeline for `flutter_scene_locomotion:import`.
 ///
 /// Discovers supported sources, imports them with the real format modules,
 /// normalizes the rig and each take, applies per-clip trim/loop/root/contact
@@ -701,7 +701,9 @@ final class _RunContext {
     } on SceneLocomotionException {
       return const {};
     }
-    if (previous.metadata['generator'] != 'scene_locomotion:import') {
+    final generator = previous.metadata['generator'];
+    if (generator != 'flutter_scene_locomotion:import' &&
+        generator != 'scene_locomotion:import') {
       return const {};
     }
     final obsolete = <String>{};
@@ -2482,7 +2484,7 @@ final class _RunContext {
       skeletonFingerprint: definition.fingerprint,
       clips: List<MotionClipEntry>.unmodifiable(clipEntries),
       metadata: <String, Object?>{
-        'generator': 'scene_locomotion:import',
+        'generator': 'flutter_scene_locomotion:import',
         'configSchemaVersion': config.schemaVersion,
         'profile': config.profile,
         'strict': config.strict,

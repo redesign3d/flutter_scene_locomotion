@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/import/import_cache.dart';
+import 'package:flutter_scene_locomotion/src/import/import_cache.dart';
 
 void main() {
   test('e2e fixture manifests match committed bytes and provenance', () {

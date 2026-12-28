@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 // ignore: avoid_relative_lib_imports
 import '../../example/lib/recipes.dart';
 import '../library/library_test_support.dart';

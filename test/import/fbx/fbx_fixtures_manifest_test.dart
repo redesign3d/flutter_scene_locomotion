@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
 
 import 'fbx_test_support.dart';
 

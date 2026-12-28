@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:scene_locomotion/src/core/lifecycle.dart';
+import 'package:flutter_scene_locomotion/src/core/lifecycle.dart';
 import 'workload.dart';
 import 'trials.dart' show summary;
 

@@ -20,7 +20,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
 
 import '../../../../tool/fixtures/glb_writer.dart';
 

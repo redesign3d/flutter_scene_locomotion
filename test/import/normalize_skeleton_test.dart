@@ -5,10 +5,10 @@ library;
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/core/diagnostics.dart';
-import 'package:scene_locomotion/src/import/normalize.dart';
-import 'package:scene_locomotion/src/import/source_model.dart';
-import 'package:scene_locomotion/src/serialization/motion_hash.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/import/normalize.dart';
+import 'package:flutter_scene_locomotion/src/import/source_model.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_hash.dart';
 
 import 'normalize_fixtures.dart';
 import 'normalize_test_support.dart';

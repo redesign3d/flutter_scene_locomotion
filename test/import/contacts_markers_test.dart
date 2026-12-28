@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/src/animation/markers.dart';
-import 'package:scene_locomotion/src/animation/motion_clip.dart';
-import 'package:scene_locomotion/src/core/diagnostics.dart';
+import 'package:flutter_scene_locomotion/src/animation/markers.dart';
+import 'package:flutter_scene_locomotion/src/animation/motion_clip.dart';
+import 'package:flutter_scene_locomotion/src/core/diagnostics.dart';
 
 void main() {
   group('normalized marker times', () {

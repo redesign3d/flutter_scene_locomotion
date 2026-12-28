@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 // The consumer depends on this package. A dependency back creates a cycle.
 // ignore: avoid_relative_lib_imports
 import '../../example/lib/scenarios/actions.dart';

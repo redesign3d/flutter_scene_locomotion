@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 /// Locates the Dart executable of the active Flutter SDK (the same SDK that
 /// runs `fvm flutter test`) so the consumer test does not depend on a global
@@ -57,7 +57,8 @@ void main() {
       final repoUri = Uri.directory('$repo/').toString();
       for (final package in packages) {
         final rootUri = package['rootUri'];
-        if (package['name'] == 'scene_locomotion' || rootUri is! String) {
+        if (package['name'] == 'flutter_scene_locomotion' ||
+            rootUri is! String) {
           package['rootUri'] = repoUri;
           continue;
         }
@@ -76,7 +77,7 @@ publish_to: none
 environment:
   sdk: '>=3.10.0 <4.0.0'
 dependencies:
-  scene_locomotion:
+  flutter_scene_locomotion:
     path: $repo
 ''');
       final fixture = File('$repo/test/fixtures/assets/tiny_character.glb');
@@ -106,7 +107,7 @@ dependencies:
         _dartExecutable(),
         <String>[
           'run',
-          'scene_locomotion:import',
+          'flutter_scene_locomotion:import',
           '--config',
           'config/import setting.json',
         ],

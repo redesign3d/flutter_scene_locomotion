@@ -5,9 +5,9 @@ library;
 import 'dart:convert';
 import 'dart:io';
 import 'package:args/args.dart';
-import 'package:scene_locomotion/src/core/lifecycle.dart';
-import 'package:scene_locomotion/src/serialization/motion_clip_codec.dart';
-import 'package:scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/src/core/lifecycle.dart';
+import 'package:flutter_scene_locomotion/src/serialization/motion_clip_codec.dart';
+import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
 
 GraphData _read(String path) => jsonDecode(File(path).readAsStringSync());
 

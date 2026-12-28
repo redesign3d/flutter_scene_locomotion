@@ -1,6 +1,6 @@
 # Motion storage format (v1.0)
 
-`scene_locomotion` stores reusable animation samples in two animation-only
+`flutter_scene_locomotion` stores reusable animation samples in two animation-only
 artifacts:
 
 1. a versioned UTF-8 JSON **manifest** (`MotionManifest`), and

@@ -3,7 +3,7 @@ import 'dart:typed_data' show Float64List;
 
 import 'package:flutter_scene/scene.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scene_locomotion/scene_locomotion.dart';
+import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
 import '../../../tool/fixtures/glb_writer.dart';
 import 'support/e2e_support.dart';
