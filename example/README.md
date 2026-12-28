@@ -7,6 +7,10 @@ the corresponding recovery. **Respawn** clears support locks and physical state.
 The view follows the character. The collision course is simulated off camera.
 [Playground](lib/scenarios/gameplay.dart) also accepts an external motor frame.
 
+On a phone or touch browser, enable **Character controls** on a playable course.
+Drag the left stick to walk and push to its rim to sprint. Swipe the view to
+turn, and use the right buttons to crouch, aim or jump. The top-right button
+returns to the workshop panels.
 
 Run from the root of scene_locomotion with Xcode or the Android SDK and the pinned Flutter SDK on PATH.
 
@@ -23,7 +27,7 @@ The launcher creates a temporary host with Flutter GPU enabled. It copies the fi
 * Switch off **Scripted sequence**. Set speed and heading independently, aim the head and try **wave** while walking. **hit** plays on another layer. **interact** takes full-body control. Try cancelling before contact and releasing during the hold.
 * Choose **¼×** and **Pause** for slow inspection. Save during the hold, release, restore and release again. The host restores the movement input history, counters and action ID alongside the graph checkpoint.
 
-[The script and authored tracks](lib/scenarios/actions.dart) supply 79 synthetic takes on the repository's [CC0 test rig](../test/fixtures/manifest.json). The example loads [versioned JSON](assets/graphs/workshop.json) using only public runtime APIs. To change the graph, edit its Dart authoring function and regenerate the JSON from the repository root.
+The workshop uses KayKit's CC0 Knight and Barbarian characters and their embedded locomotion takes; see [asset provenance](assets/models/README.md). [The script and authored tracks](lib/scenarios/actions.dart) supply supplemental graph actions. The example loads [versioned JSON](assets/graphs/workshop.json) using only public runtime APIs. To change the graph, edit its Dart authoring function and regenerate the JSON from the repository root.
 
 ```sh
 flutter test --no-pub test/graph/export_workshop.dart
