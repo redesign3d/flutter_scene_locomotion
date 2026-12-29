@@ -127,7 +127,7 @@ class Playground {
   MotionWarp? interaction;
   ActionHandle? _interactionAction;
   Placement? handle;
-  double actionTime = 0;
+  double _reachDuration = 0;
   bool get free => !physics.ownsRoot;
   void teleport(Placement p) {
     motor.reset(p);
@@ -159,24 +159,26 @@ class Playground {
     interaction = null;
     _interactionAction = null;
     handle = null;
-    actionTime = 0;
+    _reachDuration = 0;
   }
 
   void door(Placement target) {
     if (!free) return;
     _clearInteraction();
     handle = target;
-    actionTime = 0;
     _interactionAction = instance.playMontage(
       'interact',
       exclusive: true,
       priority: 10,
     );
+    // The hand marker is normalized to the first, single-loop section.
+    // Imported takes can have a different duration from the authored one.
+    _reachDuration = _interactionAction!.remaining;
     interaction = MotionWarp([
       WarpWindow(
         'door',
         0,
-        .55 * .82,
+        _reachDuration * .82,
         section: 'reach',
         maxTranslation: 1.2,
         socket: const Placement(V3(-.27, 1.38, -.29)),
@@ -246,15 +248,19 @@ class Playground {
         warp != null &&
         warp.results.isEmpty &&
         !owned &&
-        action?.status == ActionStatus.playing;
+        action != null &&
+        action.status == ActionStatus.playing &&
+        action.section == 'reach';
     final placement = actor;
     // A pending graph proposal consumes neither collision travel nor the
     // motion warp's remaining correction. Save both before predicting.
     final rewind = owned || external != null ? null : motor.checkpoint();
     final restoreWarp = active ? warp.checkpoint() : null;
-    final savedTime = actionTime;
     RootMotionDelta root = const RootMotionDelta();
     if (active) {
+      // Acquisition already consumed the first tick. Follow the actual
+      // montage clock so contact and the solved warp finish on the same tick.
+      final actionTime = action.progress * _reachDuration;
       root = warp.propose(
         actor,
         root,
@@ -264,7 +270,6 @@ class Playground {
         {'door': ?handle},
         section: 'reach',
       );
-      actionTime += dt;
     }
     final frame = owned
         ? MotorFrame(
@@ -318,7 +323,6 @@ class Playground {
       inputs.restore(savedMotion);
       savedGait();
       restoreWarp?.call();
-      actionTime = savedTime;
       return idle();
     }
     actor = frame.actor;
@@ -354,7 +358,7 @@ class Playground {
                   grounded: frame.collision.grounded,
                   stride: strideEnabled ? stride : null,
                 );
-          if (active && action?.status != ActionStatus.playing) {
+          if (active && action.status != ActionStatus.playing) {
             warp.cancel();
             handle = null;
           } else if (active) {
