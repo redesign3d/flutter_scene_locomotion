@@ -24,11 +24,13 @@ graphs, motion matching, layered actions, collision-aware movement and foot IK.
 Use the four-clip mixer for a simple character or compose a custom graph.
 
 **Development preview** · [Release status](docs/verification/release.md) ·
+[Feature and command index](doc/feature-index.md) ·
+[Migration guide](doc/migration.md) ·
 [Performance](docs/performance.md) · [API](doc/api.md)
 
 ## Run the workshop
 
-Use Flutter 3.50.4 with Xcode or the Android SDK. The launcher creates a
+Run the launcher on macOS with Flutter 3.50.4 and Xcode. It creates a
 disposable host with Flutter GPU enabled and bundled character assets.
 
 ```sh
@@ -36,13 +38,18 @@ flutter pub get
 bash tool/verify_consumer.sh --demo
 ```
 
-For iOS or Android, set `DEVICE` to the simulator, emulator or device ID:
-`DEVICE=<id> bash tool/verify_consumer.sh --demo`.
+For Chrome use `DEVICE=chrome bash tool/verify_consumer.sh --demo`. For iOS or
+Android, set `DEVICE` to the target ID listed by `flutter devices` and install the
+corresponding platform SDK.
 
 Start with **Guided run**. Select **Direction changes** and press **M** to
 compare search against authored blends. In **Free movement**, use WASD,
-Shift and Space. Drag to orbit. Press P to pause, period to step and V to
-inspect. Select **Blend lab** to experiment with the action layers.
+Shift and Space. Drag to orbit or use **Front**/**Side**/**Rear** presets.
+Press P to pause, period to step, R to reset and V to inspect. Select
+**Blend lab** to experiment with the action layers. The complete control,
+feature and recipe index is in [doc/feature-index.md](doc/feature-index.md).
+Use `bash tool/verify_consumer.sh --showcase` for the renderer and gameplay
+showcase check.
 
 ## Supported platforms
 
@@ -70,8 +77,10 @@ dependencies:
 
 1. [Import clips](doc/import.md) and [bind a character](doc/api.md#opening-an-imported-character).
 2. Start with [runnable Dart recipes](example/lib/recipes.dart) for playback,
-   a prop state machine, a tail or layered motion matching. See the
-   [graph format](doc/formats/graph.md) for serialization.
+   a prop state machine, a tail, layered motion matching and
+   contact routing. See the [feature index](doc/feature-index.md) for the
+   feature-to-command map and [graph format](doc/formats/graph.md) for
+   serialization.
 3. [Bake a pose database](doc/formats/pose_database.md) for trajectory search.
    Keep the authored gait as fallback.
 4. Connect [movement and contacts](doc/world.md). The [example session](example/lib/scenarios/session.dart)
@@ -150,6 +159,9 @@ final mixer = LocomotionMixer(
 To migrate gradually, register the same takes in a library and build the
 graph alongside the mixer. Transfer pose ownership to the graph once the
 new controller drives the character. Keep proprietary motion files local.
+See the [migration guide](doc/migration.md) for the mapping, saved-state
+rules and optional local Y Bot/user-motion workflow through the same
+importer.
 
 [Implementation backlog](implementation-backlog.md) · [Verification workflow](.github/workflows/verify.yml)
 
