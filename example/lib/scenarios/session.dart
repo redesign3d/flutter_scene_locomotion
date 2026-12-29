@@ -27,6 +27,13 @@ class Session {
     arena = Playground(player, world)
       ..beforePose = beforePose
       ..animatedPose = observePose;
+    // Events are delivered after collision and the hand solve. In the blend
+    // lab the authored event is the only contact signal.
+    workshop.canActivate = () =>
+        lab ||
+        (arena.free &&
+            arena.handle != null &&
+            arena.interaction?.results.lastOrNull?.outcome == WarpOutcome.reached);
     quality = CharacterQuality(
       rig,
       reduceAt: 7,
@@ -125,6 +132,9 @@ class Session {
     arena.effects.marks.clear();
     arena.effects.ripples.clear();
     workshop.activations = 0;
+    workshop.handTicks = 0;
+    workshop.activationTick = -1;
+    workshop.targetBlocked = false;
     devices.reset();
     Stage.animate(world, 0);
     spawn(switch (next) {
@@ -331,6 +341,7 @@ class Session {
 
   void dispose() {
     player.debugger?.dispose();
+    workshop.canActivate = null;
     workshop.detach();
     arena.dispose();
     show.scene.dispose();
