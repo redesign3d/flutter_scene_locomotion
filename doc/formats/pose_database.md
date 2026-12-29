@@ -6,6 +6,18 @@ The authored graph is still the fallback. See the [complete
 consumer](../../example/lib/scenarios/session.dart), [graph](../../example/lib/scenarios/showcase.dart)
 and [fixtures](../../test/motion_matching/matching_test.dart).
 
+## Bake offline and stream at runtime
+
+Use `package:flutter_scene_locomotion/pose_database.dart` for Dart command-line
+tools. This entry point keeps Flutter services and scene bindings out of the
+baker. Use the main package entry point for the Flutter player.
+
+Pass the decoded database, an authored fallback clip and an open motion
+library to [streamedDatabaseSearch](../../example/lib/recipes.dart). The
+graph checks skeleton and clip revisions against the manifest before
+playback. It can start with the fallback and retain the current clip while
+a selected replacement loads. Dispose the player before the library.
+
 ## Build from clips
 
 Run these commands at the repository root after `flutter pub get`. The test
