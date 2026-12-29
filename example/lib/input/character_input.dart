@@ -31,6 +31,7 @@ class CharacterDevices {
     if (!focused) {
       keys.clear();
       stick = V3.zero;
+      turn = 0;
       crouched = false;
       sprint = strafe = jump = _jumpQueued = false;
     }
