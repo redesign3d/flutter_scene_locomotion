@@ -27,6 +27,54 @@ class Hinge extends PoseExtension {
   }
 }
 
+Future<Uint8List> captureScene(fs.Scene scene) async {
+  final recorder = ui.PictureRecorder();
+  scene.render(
+    fs.PerspectiveCamera(
+      fovRadiansY: .68,
+      position: Vector3(1.9, 1.3, 3.8),
+      target: Vector3(.1, .85, 0),
+    ),
+    ui.Canvas(recorder),
+    viewport: const ui.Rect.fromLTWH(0, 0, 480, 360),
+    pixelRatio: 1,
+  );
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(480, 360);
+  try {
+    final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+    return Uint8List.fromList(
+      rgba.buffer.asUint8List(rgba.offsetInBytes, rgba.lengthInBytes),
+    );
+  } finally {
+    image.dispose();
+    picture.dispose();
+  }
+}
+
+double maxPoseDifference(List<double> a, List<double> b) {
+  var worst = 0.0;
+  for (var i = 0; i < a.length; i++) {
+    final delta = (a[i] - b[i]).abs();
+    if (delta > worst) worst = delta;
+  }
+  return worst;
+}
+
+int changedPixels(Uint8List a, Uint8List b) {
+  if (a.length != b.length) throw StateError('image size mismatch');
+  var changed = 0;
+  for (var i = 0; i < a.length; i += 4) {
+    if ((a[i] - b[i]).abs() > 8 ||
+        (a[i + 1] - b[i + 1]).abs() > 8 ||
+        (a[i + 2] - b[i + 2]).abs() > 8 ||
+        (a[i + 3] - b[i + 3]).abs() > 8) {
+      changed++;
+    }
+  }
+  return changed;
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('consuming application imports and renders real graph motion', (
@@ -40,6 +88,7 @@ void main() {
         source: Source(),
         manifestPath: 'library.json',
       );
+      expect(library.clipIds, ['idle', 'jump', 'run', 'walk']);
       final model = await fs.Node.fromGlbBytes(
         await Source().load(library.characterAssetPath),
       );
@@ -76,33 +125,138 @@ void main() {
         i.set('signed', speed);
         i.step(.25);
         expect(i.apply(), isTrue);
-        final recorder = ui.PictureRecorder();
-        scene.render(
-          fs.PerspectiveCamera(
-            fovRadiansY: .68,
-            position: Vector3(1.9, 1.3, 3.8),
-            target: Vector3(.1, .85, 0),
-          ),
-          ui.Canvas(recorder),
-          viewport: const ui.Rect.fromLTWH(0, 0, 480, 360),
-          pixelRatio: 1,
-        );
-        final picture = recorder.endRecording();
-        final image = await picture.toImage(480, 360);
-        final rgba = (await image.toByteData(
-          format: ui.ImageByteFormat.rawRgba,
-        ))!;
-        images.add(
-          Uint8List.fromList(
-            rgba.buffer.asUint8List(rgba.offsetInBytes, rgba.lengthInBytes),
-          ),
-        );
-        image.dispose();
-        picture.dispose();
+        images.add(await captureScene(scene));
       }
+      final idleRunChanged = changedPixels(images[1], images[3]);
+      expect(idleRunChanged, greaterThan(100));
       expect(images.last, isNot(orderedEquals(images[1])));
       expect(binding.presentedCommitCount, 4);
+      final commitsBeforeBadReplacement = binding.commitCount;
+      // An invalid replacement reports the exact mismatch and leaves the
+      // rendered running instance intact and usable.
+      final badPlan = AnimationGraph(
+        id: 'consumer',
+        output: 'idle',
+        inputs: [
+          Parameter('signed', ParameterKind.scalar, 0, min: -5, max: 5),
+          Parameter('extra', ParameterKind.boolean, false),
+        ],
+        nodes: [Clip('idle', 'idle')],
+      ).compile(skeleton: library.skeleton, library: library);
+      final checkpointBefore = i.checkpoint();
+      SceneLocomotionException? rejection;
+      try {
+        i.replaceGraph(badPlan);
+      } catch (error) {
+        if (error is SceneLocomotionException) {
+          rejection = error;
+        } else {
+          rethrow;
+        }
+      }
+      expect(rejection, isNotNull);
+      final diagnostic = rejection!.diagnostics.single;
+      expect(diagnostic.stage, 'graph');
+      expect(diagnostic.code, 'invalid_graph_field');
+      expect(diagnostic.fieldPath, 'replacement');
+      expect(diagnostic.severity, DiagnosticSeverity.error);
+      expect(
+        diagnostic.message,
+        contains('incompatible graph or parameter layout'),
+      );
+      expect(jsonEncode(i.checkpoint()), jsonEncode(checkpointBefore));
+      expect(binding.commitCount, commitsBeforeBadReplacement);
+      final intact = await captureScene(scene);
+      final intactChanged = changedPixels(intact, images.last);
+      expect(intactChanged, 0);
+      expect(binding.commitCount, commitsBeforeBadReplacement);
+      i.set('signed', -2);
+      i.step(.25);
+      expect(i.apply(), isTrue);
+      expect(binding.commitCount, commitsBeforeBadReplacement + 1);
+      final continued = await captureScene(scene);
+      final continuedChanged = changedPixels(continued, intact);
+      expect(continuedChanged, greaterThan(idleRunChanged ~/ 2));
+      // ignore: avoid_print
+      print(
+        'CONSUMER_BAD_REPLACEMENT ${diagnostic.stage}/${diagnostic.code}/'
+        '${diagnostic.fieldPath} intactChanged=$intactChanged '
+        'continuedChanged=$continuedChanged idleRunChanged=$idleRunChanged',
+      );
       i.dispose();
+      // An unfamiliar serialized state graph uses the additional animation-only
+      // jump source on the same skinned mesh without touching engine source.
+      final unfamiliar = AnimationGraph(
+        id: 'unfamiliar',
+        output: 'machine',
+        inputs: [Parameter('gate', ParameterKind.boolean, false)],
+        nodes: [
+          Clip('base', 'idle'),
+          Clip('jump', 'jump', rate: 1.25),
+          StateMachine(
+            'machine',
+            'rest',
+            {'rest': 'base', 'play': 'jump'},
+            [
+              Transition(
+                'go',
+                'rest',
+                'play',
+                when: {
+                  'eq': ['gate', true],
+                },
+              ),
+            ],
+          ),
+        ],
+      );
+      final unfamiliarBinding = FlutterSceneBinding.bind(
+        modelRoot: model,
+        skeleton: library.skeleton,
+        scene: scene,
+      );
+      final unfamiliarInstance =
+          AnimationGraph.fromJson(jsonDecode(unfamiliar.encode()))
+              .compile(skeleton: library.skeleton, library: library)
+              .createInstance(binding: unfamiliarBinding);
+      unfamiliarInstance.step(.2);
+      expect(unfamiliarInstance.apply(), isTrue);
+      final restTrace = unfamiliarInstance.inspect();
+      expect(restTrace['nodes']['machine']['state'], 'rest');
+      expect(restTrace['samples'], contains('base'));
+      final restPose = <double>[
+        ...unfamiliarInstance.pose.translations,
+        ...unfamiliarInstance.pose.rotations,
+      ];
+      final restImage = await captureScene(scene);
+      final restCommits = unfamiliarBinding.commitCount;
+      unfamiliarInstance.set('gate', true);
+      unfamiliarInstance.step(.25);
+      final unfamiliarTrace = unfamiliarInstance.inspect();
+      expect(unfamiliarTrace['nodes']['machine']['state'], 'play');
+      expect(unfamiliarTrace['samples'], contains('jump'));
+      expect(
+        unfamiliarInstance.pose.rotations.every((x) => x.isFinite),
+        isTrue,
+      );
+      final jumpPose = <double>[
+        ...unfamiliarInstance.pose.translations,
+        ...unfamiliarInstance.pose.rotations,
+      ];
+      expect(jumpPose, isNot(orderedEquals(restPose)));
+      final poseDelta = maxPoseDifference(jumpPose, restPose);
+      expect(poseDelta, greaterThan(.05));
+      expect(unfamiliarInstance.apply(), isTrue);
+      expect(unfamiliarBinding.commitCount, restCommits + 1);
+      final jumpImage = await captureScene(scene);
+      final jumpChanged = changedPixels(jumpImage, restImage);
+      expect(jumpChanged, greaterThan(idleRunChanged * 4));
+      // ignore: avoid_print
+      print(
+        'CONSUMER_JUMP_RENDER changedPixels=$jumpChanged '
+        'poseDelta=$poseDelta poseValues=${jumpPose.length}',
+      );
+      unfamiliarInstance.dispose();
       // A prop graph with a versioned, app-defined procedural node.
       final registry = GraphRegistry(
         nodes: {
