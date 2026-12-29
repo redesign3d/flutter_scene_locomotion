@@ -199,3 +199,55 @@ void Function() routeFootsteps(
     }
   });
 }
+
+/// The same matching graph when candidates arrive asynchronously from a
+/// versioned [MotionLibrary] manifest. The fallback remains an authored clip,
+/// so a pending first candidate never publishes a rest pose.
+AnimationInstance streamedSearch(
+  SkeletonDefinition rig,
+  MotionClip fallback,
+  List<PoseSource> moves,
+  MotionLibrary library,
+) {
+  return streamedDatabaseSearch(
+    rig,
+    fallback,
+    PoseDatabase.bake(rig, moves),
+    library,
+  );
+}
+
+/// Use a decoded database in applications so opening a graph requires only
+/// the manifest and the fallback. The selected clips load on demand.
+AnimationInstance streamedDatabaseSearch(
+  SkeletonDefinition rig,
+  MotionClip fallback,
+  PoseDatabase database,
+  MotionLibrary library,
+) {
+  final plan = AnimationGraph(
+    id: 'streamed',
+    nodes: [
+      Clip('fallback', fallback.id),
+      MotionMatch(
+        'search',
+        fallback: 'fallback',
+        hold: 0,
+        threshold: 0,
+        cooldown: 0,
+        reward: 0,
+      ),
+    ],
+    output: 'search',
+  );
+  final player = plan
+      .compile(skeleton: rig, clips: [fallback], library: library)
+      .createInstance();
+  try {
+    player.attachDatabase('search', database);
+    return player;
+  } catch (_) {
+    player.dispose();
+    rethrow;
+  }
+}
