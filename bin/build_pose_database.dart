@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter_scene_locomotion/src/core/lifecycle.dart';
-import 'package:flutter_scene_locomotion/src/serialization/motion_clip_codec.dart';
-import 'package:flutter_scene_locomotion/src/skeleton/skeleton_definition.dart';
+import 'package:flutter_scene_locomotion/pose_database.dart';
 
 /// Paths in the recipe are relative to the recipe itself.
 PoseDatabase bakeRecipe(File recipe) {
