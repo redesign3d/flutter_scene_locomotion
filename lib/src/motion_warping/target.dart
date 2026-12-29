@@ -108,6 +108,30 @@ class MotionWarp {
       p.scale.isFinite &&
       p.scale > 0;
 
+  /// Keep the window and its correction budget when a proposed step stalls.
+  void Function() checkpoint() {
+    final active = _active, target = _target;
+    final finish = _finish, blocked = _blocked, clamped = _clamped;
+    final used = _used, turned = _turned;
+    final closed = Set<String>.of(_closed);
+    final outcomes = List<WarpResult>.of(results);
+    return () {
+      _active = active;
+      _target = target;
+      _finish = finish;
+      _blocked = blocked;
+      _clamped = clamped;
+      _used = used;
+      _turned = turned;
+      _closed
+        ..clear()
+        ..addAll(closed);
+      results
+        ..clear()
+        ..addAll(outcomes);
+    };
+  }
+
   void cancel() => _close(WarpOutcome.cancelled);
   void reset() {
     cancel();
