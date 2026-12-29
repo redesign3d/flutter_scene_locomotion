@@ -10,9 +10,9 @@ Only small review videos/sheets belong under docs/verification/artifacts.
 import json
 import math
 import os
-import shutil
 import subprocess
 import sys
+import tempfile
 
 W, H = 960, 540
 TOP_H = 360
@@ -77,7 +77,7 @@ def circle(buf, cx, cy, r, color, fill=False, thick=1):
 
 
 def joints_and_edges(j, roles):
-    spines = [r for r in roles if r.startswith("spine")]
+    spines = sorted(r for r in roles if r.startswith("spine"))
     spine_last = spines[-1] if spines else "hips"
     edges = []
     chain = ["hips"] + spines
@@ -212,12 +212,20 @@ def draw_contacts(buf, contacts, duration, x0, y0, x1, y1):
         col = LEFT if kind.startswith("left") else RIGHT if kind.startswith("right") else HAND
         a = x0 + 2 + (x1 - x0 - 4) * c["startS"] / duration
         b = x0 + 2 + (x1 - x0 - 4) * c["endS"] / duration
-        ry = y0 + 5 * SS + row * 7 * SS
-        rect(buf, int(a), int(ry), int(b), int(ry + 4 * SS), col)
+        pitch = (y1 - y0) // len(rows)
+        ry = y0 + SS + row * pitch
+        rect(buf, int(a), ry, int(b), ry + pitch - SS, col)
 
 
 def render_clip(report, clip_name, outdir):
+    if not clip_name or any(c in clip_name for c in "/\\:"):
+        raise ValueError("CLIP must be a file name, not a path")
     clip = next(c for c in report["clips"] if c["clip"] == clip_name)
+    with tempfile.TemporaryDirectory(dir=os.path.abspath(outdir)) as frames:
+        return _render(clip, clip_name, outdir, frames)
+
+
+def _render(clip, clip_name, outdir, frames):
     telemetry = clip["telemetry30Hz"]
     contacts = clip.get("contacts", []) + clip.get("handContacts", [])
     anchors = contacts
@@ -233,8 +241,6 @@ def render_clip(report, clip_name, outdir):
     target_box = (PANEL_W + 6, 10, W - 12, TOP_H - 8)
     source_proj = Projector(pts, source_box)
     target_proj = source_proj.rebox(target_box)
-    frames = os.path.join(outdir, f".{clip_name}.frames")
-    os.makedirs(frames, exist_ok=True)
     for n, sample in enumerate(telemetry):
         buf = frame_buffer()
         # Panels share the same projector bounds so target leg scale is visible.
@@ -277,7 +283,7 @@ def render_clip(report, clip_name, outdir):
                     out[o + 2] = bs // npx
             f.write(out)
     ffmpeg = os.environ.get("FFMPEG", "ffmpeg")
-    stem = os.path.join(outdir, clip_name.replace(" ", "-").replace(".fbx", ""))
+    stem = os.path.join(frames, clip_name.replace(" ", "-").replace(".fbx", ""))
     one = stem + "-1x.mp4"
     quarter = stem + "-quarter.mp4"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-framerate", "30", "-i",
@@ -294,9 +300,16 @@ def render_clip(report, clip_name, outdir):
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", one, "-vf",
                     f"select='{select}',scale=480:270,tile=2x2", "-frames:v", "1", sheet],
                    check=True)
-    shutil.rmtree(frames)
+    # Replace the output entries only after encoding succeeds. This also
+    # avoids following a pre-existing symlink when FFmpeg opens its output.
+    def publish(path):
+        destination = os.path.join(outdir, os.path.basename(path))
+        os.replace(path, destination)
+        return destination
+
     return {"clip": clip_name, "frames": len(telemetry), "durationS": telemetry[-1]["tS"],
-            "oneX": one, "quarter": quarter, "sheet": sheet, "sheetFrames": chosen}
+            "oneX": publish(one), "quarter": publish(quarter),
+            "sheet": publish(sheet), "sheetFrames": chosen}
 
 
 def main():
