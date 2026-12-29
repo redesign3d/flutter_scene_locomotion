@@ -225,6 +225,14 @@ class Playground {
 
   MotorFrame advance(CharacterInput input, {MotorFrame? external}) {
     final owned = physics.ownsRoot;
+    MotorFrame idle() => MotorFrame(
+      actor,
+      owned || external != null ? CollisionResult(actor.position) : motor.collision,
+      V3.zero,
+      V3.zero,
+      const RootMotionDelta(),
+    );
+    if (instance.isPaused) return idle();
     final warp = interaction;
     final action = _interactionAction;
     if (action != null &&
@@ -240,6 +248,11 @@ class Playground {
         !owned &&
         action?.status == ActionStatus.playing;
     final placement = actor;
+    // A pending graph proposal consumes neither collision travel nor the
+    // motion warp's remaining correction. Save both before predicting.
+    final rewind = owned || external != null ? null : motor.checkpoint();
+    final restoreWarp = active ? warp.checkpoint() : null;
+    final savedTime = actionTime;
     RootMotionDelta root = const RootMotionDelta();
     if (active) {
       root = warp.propose(
@@ -273,6 +286,8 @@ class Playground {
                       )
                     : const RootAuthority(),
               );
+    final savedMotion = inputs.checkpoint();
+    final savedGait = stride.checkpoint();
     frame.publish(instance, inputs, dt, aiming: input.aim);
     beforePose?.call(frame);
     final travel = owned ? 0.0 : frame.actual.horizontal;
@@ -297,7 +312,15 @@ class Playground {
         stride.decision == GaitDecision.play ? stride.spatial : 1.0,
       );
     }
-    final token = instance.propose(dt, distance: travel)!;
+    final token = instance.propose(dt, distance: travel);
+    if (token == null) {
+      rewind?.call();
+      inputs.restore(savedMotion);
+      savedGait();
+      restoreWarp?.call();
+      actionTime = savedTime;
+      return idle();
+    }
     actor = frame.actor;
     instance.resolve(
       token,
