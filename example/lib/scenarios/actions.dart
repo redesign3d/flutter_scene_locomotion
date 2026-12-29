@@ -377,7 +377,7 @@ class Workshop {
         location = e.transform?.sublist(12, 15);
         if (e.id == 'hand' && e.kind == 'point') {
           handTicks++;
-          if (!targetBlocked) {
+          if (!targetBlocked && (canActivate?.call() ?? true)) {
             // Game-level validity check: a blocked target must not respond.
             activations++;
             activationTick = instance.stepCount;
@@ -397,6 +397,9 @@ class Workshop {
 
   /// Whether the interaction target accepts contact this run.
   bool targetBlocked = false;
+
+  /// The gameplay host can require a solved contact before toggling a prop.
+  bool Function()? canActivate;
 
   /// Hand point events seen and the tick of the last valid prop response.
   int handTicks = 0, activationTick = -1;
