@@ -590,6 +590,47 @@ void main() {
       );
     });
 
+    test('turning about an offset start keeps the pose in its own frame', () {
+      final skeleton = buildRootMotionSkeleton();
+      final clip = buildTurningLoopClip(skeleton: skeleton);
+      final root = skeleton.indexOfId('root')!;
+      const start = <double>[1.2, 0, -0.7];
+      for (final retainSway in [false, true]) {
+        RootMotionResult extract(List<double> offset) =>
+            RootMotionExtractor.extract(
+              clip: clip,
+              skeleton: skeleton,
+              options: RootExtractionOptions(
+                policy: RootMotionPolicy.exportedDelta,
+                extractPlanar: true,
+                extractYaw: true,
+                keepLateralWeightShift: retainSway,
+                planarStartTransform: offset,
+              ),
+            );
+        final origin = extract(const []);
+        final shifted = extract(start);
+        // After a quarter turn, (x, z) maps to (-z, x).
+        final delta = origin.cycleDisplacement;
+        expect(
+          shifted.cycleDisplacement[0],
+          closeTo(delta[0] + start[0] + start[2], 1e-9),
+        );
+        expect(
+          shifted.cycleDisplacement[2],
+          closeTo(delta[2] + start[2] - start[0], 1e-9),
+        );
+        for (final t in [0.0, clip.duration / 2, clip.duration]) {
+          final a = sampleComponentPose(origin.clip, skeleton, t);
+          final b = sampleComponentPose(shifted.clip, skeleton, t);
+          final p = jointWorldPosition(a, root);
+          final q = jointWorldPosition(b, root);
+          expect(q[0] - p[0], closeTo(start[0], 1e-9));
+          expect(q[2] - p[2], closeTo(start[2], 1e-9));
+        }
+      }
+    });
+
     test('extractYaw=false keeps root yaw in pose and identity rootTrack', () {
       final skeleton = buildRootMotionSkeleton();
       final original = buildTurningLoopClip(skeleton: skeleton);
