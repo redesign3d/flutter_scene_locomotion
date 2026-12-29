@@ -125,6 +125,7 @@ class Playground {
   late PoseBuffer last = PoseBuffer(rig.rig), previous = PoseBuffer(rig.rig);
   List<FootState> contacts = [];
   MotionWarp? interaction;
+  ActionHandle? _interactionAction;
   Placement? handle;
   double actionTime = 0;
   bool get free => !physics.ownsRoot;
@@ -135,9 +136,7 @@ class Playground {
     procedural.reset();
     feet.reset();
     stride.reset();
-    interaction?.cancel();
-    interaction = null;
-    handle = null;
+    _clearInteraction();
     instance.reset();
     instance.quality?.teleport();
     inputs.restore(MovementInputs().checkpoint());
@@ -151,14 +150,28 @@ class Playground {
     physics.hit(rig['spine1'], impulse);
     feet.reset();
     stride.reset();
+    _clearInteraction();
+  }
+
+  void _clearInteraction() {
+    _interactionAction?.cancel();
     interaction?.cancel();
     interaction = null;
+    _interactionAction = null;
+    handle = null;
+    actionTime = 0;
   }
 
   void door(Placement target) {
+    if (!free) return;
+    _clearInteraction();
     handle = target;
     actionTime = 0;
-    instance.playMontage('interact', exclusive: true, priority: 10);
+    _interactionAction = instance.playMontage(
+      'interact',
+      exclusive: true,
+      priority: 10,
+    );
     interaction = MotionWarp([
       WarpWindow(
         'door',
@@ -173,7 +186,7 @@ class Playground {
   }
 
   void Function() checkpoint() {
-    if (!free || interaction?.active != null) {
+    if (!free || (_interactionAction != null && interaction!.results.isEmpty)) {
       throw StateError(
         'checkpoint requires an animation-owned locomotion or action step',
       );
@@ -182,15 +195,19 @@ class Playground {
         motion = inputs.checkpoint(),
         rewind = motor.checkpoint(),
         locks = feet.checkpoint(),
-        gait = stride.checkpoint();
+        gait = stride.checkpoint(),
+        body = physics.checkpoint();
     final p = actor,
         q = previousActor,
         a = PoseBuffer(rig.rig)..copyFrom(last),
         b = PoseBuffer(rig.rig)..copyFrom(previous);
     final marks = effects.marks.length, ripples = effects.ripples.length;
+    final savedContacts = List<FootState>.of(contacts);
     final restorePose = procedural.checkpoint();
     return () {
+      _clearInteraction();
       instance.restore(graph);
+      contacts = List.of(savedContacts);
       inputs.restore(motion);
       rewind();
       locks();
@@ -202,13 +219,26 @@ class Playground {
       previous.copyFrom(b);
       effects.marks.length = marks;
       effects.ripples.length = ripples;
+      body();
     };
   }
 
   MotorFrame advance(CharacterInput input, {MotorFrame? external}) {
     final owned = physics.ownsRoot;
     final warp = interaction;
-    final active = warp != null && warp.results.isEmpty && !owned;
+    final action = _interactionAction;
+    if (action != null &&
+        (action.finished || action.status == ActionStatus.blendingOut)) {
+      warp?.cancel();
+      handle = null;
+      _interactionAction = null;
+    }
+    // A requested montage can still be rejected. Wait for actual ownership.
+    final active =
+        warp != null &&
+        warp.results.isEmpty &&
+        !owned &&
+        action?.status == ActionStatus.playing;
     final placement = actor;
     RootMotionDelta root = const RootMotionDelta();
     if (active) {
@@ -246,16 +276,26 @@ class Playground {
     frame.publish(instance, inputs, dt, aiming: input.aim);
     beforePose?.call(frame);
     final travel = owned ? 0.0 : frame.actual.horizontal;
-    stride.update(
-      dt,
-      frame.local,
-      strafe: input.aim,
-      authoredHeading: input.aim ? frame.local.heading : 0,
-    );
     if (!strideEnabled) {
+      stride.reset();
       instance.set('strideScale', 1.0);
-    } else if (stride.decision == GaitDecision.play) {
-      instance.set('strideScale', stride.spatial);
+    } else {
+      final wish = input.mode == MovementMode.disabled
+          ? V3.zero
+          : input.direction(frame.actor.rotation.heading).flat;
+      final authoredHeading = wish.length < 1e-9
+          ? 0.0
+          : frame.actor.rotation.inverse.rotate(wish).heading;
+      stride.update(
+        dt,
+        frame.local,
+        strafe: input.aim,
+        authoredHeading: authoredHeading,
+      );
+      instance.set(
+        'strideScale',
+        stride.decision == GaitDecision.play ? stride.spatial : 1.0,
+      );
     }
     final token = instance.propose(dt, distance: travel)!;
     actor = frame.actor;
@@ -275,6 +315,9 @@ class Playground {
           procedural.apply(pose, dt, {
             'lean': PoseTarget(Placement(V3(frame.local.x * .04, 0, 0))),
           }, parent: actor);
+          if (physics.mode == PhysicalMode.partial) {
+            actor = physics.apply(pose, actor, dt);
+          }
           final weights = frame.velocity.flat.length < .05
               ? const {'left': 1.0, 'right': 1.0}
               : instance.contacts;
@@ -288,7 +331,10 @@ class Playground {
                   grounded: frame.collision.grounded,
                   stride: strideEnabled ? stride : null,
                 );
-          if (active) {
+          if (active && action?.status != ActionStatus.playing) {
+            warp.cancel();
+            handle = null;
+          } else if (active) {
             warp.resolve(
               actor,
               obstructed: frame.collision.blocked,
@@ -298,8 +344,6 @@ class Playground {
           }
         } else {
           contacts = [];
-        }
-        if (owned || physics.mode == PhysicalMode.partial) {
           actor = physics.apply(pose, actor, dt);
         }
         if (!owned) instance.publishContacts(contacts);
@@ -319,11 +363,31 @@ class Playground {
         last.copyFrom(pose);
       },
     );
+    // Only an accepted action starts a reaction. Seed from the two final
+    // poses, leaving this tick's published contacts untouched.
+    if (!owned &&
+        instance.events.any(
+          (e) => e.action != null && e.id == 'hit' && e.kind == 'playing',
+        )) {
+      final joint = rig.roles['rightHand'] ?? rig['spine1'];
+      physics.seed(
+        previous,
+        placement,
+        last,
+        actor,
+        dt,
+        full: false,
+        partialDuration: .22,
+      );
+      physics.hit(joint, actor.rotation.rotate(const V3(0, 0, 3)));
+    }
     previousActor = placement;
     if (owned && free) {
       motor.reset(actor);
       feet.reset();
       procedural.reset();
+      stride.reset();
+      _clearInteraction();
     }
     return frame;
   }

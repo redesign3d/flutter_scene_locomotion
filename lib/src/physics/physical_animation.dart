@@ -202,6 +202,10 @@ class PhysicalAnimation {
   final double sleepSpeed, sleepTime;
   PhysicalMode mode = PhysicalMode.animated;
   final _parents = <int, int>{};
+  final _links = <BoneLink>[];
+  Map<int, double> _partialWeights = const {};
+  double? _partialRemaining;
+  Map<int, double> get partialWeights => Map.unmodifiable(_partialWeights);
   double _quiet = 0, _time = 0;
   bool _closed = false;
   bool get ownsRoot =>
@@ -220,6 +224,18 @@ class PhysicalAnimation {
   InertialDecay? _entry, _exit;
   PoseBuffer? _last, _previous;
   String? get recovery => _recovery?.clip.id;
+  void _validatePartial(Map<int, double> weights, double? duration) {
+    if (duration != null && (!duration.isFinite || duration <= 0)) {
+      throw ArgumentError.value(duration, 'partialDuration');
+    }
+    for (final entry in weights.entries) {
+      final w = entry.value;
+      if (!joints.contains(entry.key) || !w.isFinite || w < 0 || w > 1) {
+        throw ArgumentError.value(entry, 'weights');
+      }
+    }
+  }
+
   void seed(
     PoseBuffer previous,
     Placement previousActor,
@@ -227,10 +243,14 @@ class PhysicalAnimation {
     Placement actor,
     double dt, {
     bool full = true,
+    Map<int, double> weights = const {},
+    double? partialDuration,
   }) {
     if (_closed) throw StateError('disposed');
     _stepTime(dt);
+    _validatePartial(weights, partialDuration);
     reset();
+    _interval = dt;
     for (final i in joints) {
       final p = current.frame(i, actor).position,
           q = previous.frame(i, previousActor).position;
@@ -251,25 +271,72 @@ class PhysicalAnimation {
       }
       if (parent < 0) continue;
       _parents[i] = parent;
-      backend.connect((
+      final link = (
         a: parent,
         b: i,
         length: (backend.bodies[parent]!.position - backend.bodies[i]!.position)
             .length,
-      ));
+      );
+      backend.connect(link);
+      _links.add(link);
     }
     for (final limit in limits) {
       backend.limit(limit);
     }
     mode = full ? PhysicalMode.falling : PhysicalMode.partial;
+    if (!full) {
+      _partialWeights = Map.of(weights);
+      _partialRemaining = partialDuration;
+    }
     _last = PoseBuffer(rig)..copyFrom(current);
     _previous = PoseBuffer(rig)..copyFrom(previous);
   }
 
-  void hit(int joint, V3 impulse) {
+  Map<int, double> _defaultPartialWeights(int joint) {
+    final map = <int, double>{};
+    int? current = joint;
+    var weight = .8, depth = 0;
+    while (current != null &&
+        backend.bodies.containsKey(current) &&
+        depth < 3) {
+      map[current] = max(map[current] ?? 0, weight);
+      current = _parents[current];
+      weight *= .65;
+      depth++;
+    }
+    final childWeight = (map[joint] ?? 0) * .7;
+    for (final e in _parents.entries) {
+      if (e.value == joint && backend.bodies.containsKey(e.key)) {
+        map[e.key] = max(map[e.key] ?? 0, childWeight);
+      }
+    }
+    return map;
+  }
+
+  void hit(
+    int joint,
+    V3 impulse, {
+    Map<int, double> weights = const {},
+    double? partialDuration,
+  }) {
+    if (_closed) throw StateError('disposed');
+    if (!backend.bodies.containsKey(joint)) {
+      throw ArgumentError.value(joint, 'joint', 'No active physical body');
+    }
+    _validatePartial(weights, partialDuration);
     if (mode == PhysicalMode.recovering) {
       final last = _last!, prev = _previous!, p = _recoveryActor!;
       seed(prev, p, last, p, _interval);
+    }
+    if (mode == PhysicalMode.partial) {
+      if (weights.isNotEmpty) {
+        _partialWeights = Map.of(weights);
+      } else if (_partialWeights.isEmpty) {
+        _partialWeights = _defaultPartialWeights(joint);
+      }
+      if (partialDuration != null) {
+        _partialRemaining = partialDuration;
+      }
     }
     if (mode == PhysicalMode.resting) mode = PhysicalMode.falling;
     _quiet = 0;
@@ -290,7 +357,7 @@ class PhysicalAnimation {
     }
     _recovery = ClipSampler(faceUp ? faceUpClip : faceDownClip);
     _time = 0;
-    _recoveryActor = actor;
+    _recoveryActor = Placement(support.position, actor.rotation, actor.scale);
     _entry = InertialDecay(
       _last!,
       _previous,
@@ -321,6 +388,9 @@ class PhysicalAnimation {
     }
     if (mode == PhysicalMode.recovering) {
       final sampler = _recovery!;
+      // Recovery owns the full pose while it is active; graph or montage
+      // motion resumes only after the graph takes ownership back.
+      pose.resetToReference();
       sampler.sampleAt(pose, min(_time, sampler.clip.duration));
       _entry!.apply(pose, _time);
       _time += dt;
@@ -330,6 +400,8 @@ class PhysicalAnimation {
         _exit = InertialDecay(_last!, _previous, dt, .22);
         _time = 0;
         backend.clear();
+        _links.clear();
+        _parents.clear();
         mode = PhysicalMode.animated;
         _recovery = null;
         _entry = null;
@@ -337,21 +409,21 @@ class PhysicalAnimation {
       return result;
     }
     final full = ownsRoot, bodies = backend.bodies;
+    final effective = full
+        ? const <int, double>{}
+        : weights.isNotEmpty
+        ? weights
+        : _partialWeights;
     for (final b in bodies.values) {
-      b.pinned = !full && (weights[b.joint] ?? 0) == 0;
+      final w = full ? 1.0 : (effective[b.joint] ?? 0).clamp(0.0, 1.0);
+      b.pinned = !full && w <= 0;
       b.drive = pose.frame(b.joint, actor).position;
-      b.stiffness = drive[b.joint] ?? (full ? 0 : 85);
+      b.stiffness = drive[b.joint] ?? (full ? 0 : 85 * w);
     }
     backend.advance(dt);
     if (full) {
-      // A ragdoll owns mapped local transforms, including twist and leaf
-      // rotations. Never let a newly sampled montage bleed into their solve.
-      for (final i in joints) {
-        final f = _last!.localFrame(i);
-        pose.move(i, f.position);
-        pose.orient(i, f.rotation);
-        pose.setScale(i, f.scale, f.scale, f.scale);
-      }
+      // Preserve unmapped joints too. The graph may be sampling a montage.
+      pose.copyFrom(_last!);
       final p = bodies[pelvis]!.position;
       final floor = backend is PlanePhysics
           ? (backend as PlanePhysics).floor
@@ -378,7 +450,7 @@ class PhysicalAnimation {
       var turn = Rotation.identity;
       double sum = 0;
       for (final j in children) {
-        final amount = full ? 1.0 : (weights[j] ?? 0).clamp(0.0, 1.0);
+        final amount = full ? 1.0 : (effective[j] ?? 0).clamp(0.0, 1.0);
         if (amount == 0) continue;
         final axis = pose.frame(j, actor).position - f.position;
         final goal = bodies[j]!.position - bodies[i]!.position;
@@ -391,6 +463,11 @@ class PhysicalAnimation {
       }
     }
     _remember(pose);
+    final remaining = _partialRemaining;
+    if (!full && remaining != null) {
+      _partialRemaining = remaining - dt;
+      if (remaining <= dt + 1e-9) releasePartial();
+    }
     return actor;
   }
 
@@ -399,12 +476,137 @@ class PhysicalAnimation {
     _last!.copyFrom(p);
   }
 
+  void releasePartial({bool blend = true}) {
+    if (mode != PhysicalMode.partial) return;
+    if (blend && _last != null && _previous != null) {
+      _exit = InertialDecay(_last!, _previous, _interval, .18);
+      _time = 0;
+    }
+    backend.clear();
+    _links.clear();
+    _parents.clear();
+    _partialWeights = const {};
+    _partialRemaining = null;
+    mode = PhysicalMode.animated;
+  }
+
+  InertialDecay _copyDecay(InertialDecay d) {
+    final source = PoseBuffer(rig)..copyFrom(d.source);
+    final previous = d.previous == null
+        ? null
+        : (PoseBuffer(rig)..copyFrom(d.previous!));
+    final copy = InertialDecay(
+      source,
+      previous,
+      d.interval,
+      d.duration,
+      mask: d.mask,
+      maxVelocity: d.maxVelocity,
+      durations: d.durations,
+    );
+    copy.offset.setAll(0, d.offset);
+    copy.velocity.setAll(0, d.velocity);
+    if (d._start != null) {
+      copy._start = PoseBuffer(rig)..copyFrom(d._start!);
+    }
+    copy._velocityReady = d._velocityReady;
+    return copy;
+  }
+
+  void Function() checkpoint() {
+    if (_closed) throw StateError('disposed');
+    final savedMode = mode, savedQuiet = _quiet, savedTime = _time;
+    final savedInterval = _interval;
+    final savedLast = _last == null
+        ? null
+        : (PoseBuffer(rig)..copyFrom(_last!));
+    final savedPrevious = _previous == null
+        ? null
+        : (PoseBuffer(rig)..copyFrom(_previous!));
+    final savedParents = Map<int, int>.of(_parents);
+    final savedLinks = List<BoneLink>.of(_links);
+    final savedWeights = Map<int, double>.of(_partialWeights);
+    final savedRemaining = _partialRemaining;
+    final plane = backend is PlanePhysics ? backend as PlanePhysics : null;
+    final remainder = plane?._remainder;
+    final savedEntry = _entry == null ? null : _copyDecay(_entry!);
+    final savedExit = _exit == null ? null : _copyDecay(_exit!);
+    final savedRecovery = _recovery?.clip;
+    final savedRecoveryActor = _recoveryActor;
+    final savedBodies = [
+      for (final b in backend.bodies.values)
+        (
+          joint: b.joint,
+          position: b.position,
+          velocity: b.velocity,
+          mass: b.mass,
+          radius: b.radius,
+          drive: b.drive,
+          stiffness: b.stiffness,
+          pinned: b.pinned,
+          contact: b.contact,
+        ),
+    ];
+    return () {
+      if (_closed) throw StateError('disposed');
+      backend.clear();
+      if (plane != null && remainder != null) plane._remainder = remainder;
+      for (final saved in savedBodies) {
+        final b =
+            PhysicalBody(
+                saved.joint,
+                saved.position,
+                mass: saved.mass,
+                radius: saved.radius,
+                velocity: saved.velocity,
+              )
+              ..drive = saved.drive
+              ..stiffness = saved.stiffness
+              ..pinned = saved.pinned
+              ..contact = saved.contact;
+        backend.add(b);
+      }
+      for (final link in savedLinks) {
+        backend.connect(link);
+      }
+      // An animation-owned checkpoint has no bodies or links to constrain.
+      if (savedBodies.isNotEmpty) {
+        for (final limit in limits) {
+          backend.limit(limit);
+        }
+      }
+      _parents
+        ..clear()
+        ..addAll(savedParents);
+      _links
+        ..clear()
+        ..addAll(savedLinks);
+      _partialWeights = Map.of(savedWeights);
+      _partialRemaining = savedRemaining;
+      _quiet = savedQuiet;
+      _time = savedTime;
+      _interval = savedInterval;
+      mode = savedMode;
+      _last = savedLast == null ? null : (PoseBuffer(rig)..copyFrom(savedLast));
+      _previous = savedPrevious == null
+          ? null
+          : (PoseBuffer(rig)..copyFrom(savedPrevious));
+      _entry = savedEntry == null ? null : _copyDecay(savedEntry);
+      _exit = savedExit == null ? null : _copyDecay(savedExit);
+      _recovery = savedRecovery == null ? null : ClipSampler(savedRecovery);
+      _recoveryActor = savedRecoveryActor;
+    };
+  }
+
   void reset() {
     backend.clear();
     _parents.clear();
+    _links.clear();
     mode = PhysicalMode.animated;
     _exit = _entry = null;
     _last = _previous = null;
+    _partialWeights = const {};
+    _partialRemaining = null;
     _quiet = _time = 0;
     _recovery = null;
     _recoveryActor = null;

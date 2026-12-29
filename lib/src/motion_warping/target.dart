@@ -90,6 +90,24 @@ class MotionWarp {
     _clamped = false;
   }
 
+  bool _valid(Placement p) =>
+      p.position.x.isFinite &&
+      p.position.y.isFinite &&
+      p.position.z.isFinite &&
+      p.rotation.x.isFinite &&
+      p.rotation.y.isFinite &&
+      p.rotation.z.isFinite &&
+      p.rotation.w.isFinite &&
+      (p.rotation.x * p.rotation.x +
+                  p.rotation.y * p.rotation.y +
+                  p.rotation.z * p.rotation.z +
+                  p.rotation.w * p.rotation.w -
+                  1)
+              .abs() <=
+          1e-4 &&
+      p.scale.isFinite &&
+      p.scale > 0;
+
   void cancel() => _close(WarpOutcome.cancelled);
   void reset() {
     cancel();
@@ -124,9 +142,10 @@ class MotionWarp {
     final win = matches.firstOrNull;
     if (_active != win) cancel();
     if (win == null) return authored;
-    final target = win.snapshot && _target != null
+    final candidate = win.snapshot && _target != null
         ? _target
         : targets[win.name];
+    final target = candidate != null && _valid(candidate) ? candidate : null;
     if (target == null) {
       if (_active != null || to >= win.end) {
         _active = win;
