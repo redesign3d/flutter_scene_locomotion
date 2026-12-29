@@ -22,7 +22,20 @@ void main(List<String> args) {
         ),
     ],
   );
-  final h = HumanoidSkeleton.resolve(rig, RigFamily.values.byName(args[1]));
+  final family = RigFamily.values.byName(args[1]);
+  final extra = args.length > 2
+      ? jsonDecode(File(args[2]).readAsStringSync())
+      : null;
+  final overrides =
+      extra is Map && extra['extension'] is Map && extra['paths'] is Map
+      ? vrmBones(Map<String, dynamic>.from(extra['extension'] as Map), {
+          for (final e in (extra['paths'] as Map).entries)
+            int.parse(e.key as String): e.value as String,
+        })
+      : extra is Map
+      ? Map<String, String>.from(extra)
+      : const <String, String>{};
+  final h = HumanoidSkeleton.resolve(rig, family, overrides: overrides);
   final report = h.report();
   File('${args[0]}.report.json').writeAsStringSync(jsonEncode(report));
   if (report['capabilities'].values.contains(false)) {
