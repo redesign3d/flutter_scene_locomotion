@@ -1,11 +1,17 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import 'touch_capability.dart';
+
+// Material icon glyphs retained without importing the deprecated material library.
+const _crouchIcon = IconData(0xe03d, fontFamily: 'MaterialIcons');
+const _aimIcon = IconData(0xe2dc, fontFamily: 'MaterialIcons');
+const _jumpIcon = IconData(0xe0a0, fontFamily: 'MaterialIcons');
+const _touchIcon = IconData(0xf453, fontFamily: 'MaterialIcons');
 
 /// Whether the current platform is likely to support direct touch input.
 bool get supportsCharacterTouchControls =>
@@ -82,8 +88,9 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
   void didUpdateWidget(covariant MobileCharacterControls oldWidget) {
     super.didUpdateWidget(oldWidget);
     if ((oldWidget.enabled && !widget.enabled) ||
-        (oldWidget.focused && !widget.focused))
+        (oldWidget.focused && !widget.focused)) {
       reset();
+    }
   }
 
   @override
@@ -136,29 +143,13 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
       action();
     }
 
-    return Semantics(
-      button: true,
+    return _ControlButton(
+      icon: icon,
       label: label,
-      toggled: active,
-      onTap: press,
-      child: ExcludeSemantics(
-        child: Material(
-          color: active == true
-              ? const Color(0xdd298d87)
-              : const Color(0xbb253b4a),
-          elevation: 3,
-          shape: const CircleBorder(side: BorderSide(color: Color(0xaaffffff))),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: press,
-            child: SizedBox(
-              width: size,
-              height: size,
-              child: Icon(icon, color: Colors.white),
-            ),
-          ),
-        ),
-      ),
+      active: active,
+      size: size,
+      enabled: widget.enabled && widget.focused,
+      press: press,
     );
   }
 
@@ -211,19 +202,22 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
                 child: Listener(
                   behavior: HitTestBehavior.opaque,
                   onPointerDown: (e) {
-                    if (accept() && lookPointer == null)
+                    if (accept() && lookPointer == null) {
                       setState(() => lookPointer = e.pointer);
+                    }
                   },
                   onPointerMove: (e) {
                     if (e.pointer == lookPointer) widget.onLook(e.delta);
                   },
                   onPointerUp: (e) {
-                    if (e.pointer == lookPointer)
+                    if (e.pointer == lookPointer) {
                       setState(() => lookPointer = null);
+                    }
                   },
                   onPointerCancel: (e) {
-                    if (e.pointer == lookPointer)
+                    if (e.pointer == lookPointer) {
                       setState(() => lookPointer = null);
+                    }
                   },
                 ),
               ),
@@ -237,15 +231,11 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
                   child: const Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.touch_app_outlined,
-                        color: Colors.white,
-                        size: 23,
-                      ),
+                      Icon(_touchIcon, color: Color(0xffffffff), size: 23),
                       Text(
                         'LOOK',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xffffffff),
                           fontSize: 10,
                           letterSpacing: 1.2,
                           fontWeight: FontWeight.w700,
@@ -313,7 +303,7 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
                     children: [
                       if (widget.onCrouch != null)
                         button(
-                          Icons.accessibility_new,
+                          _crouchIcon,
                           'Toggle crouch',
                           () {
                             setState(() => crouch = !crouch);
@@ -324,7 +314,7 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
                         ),
                       if (widget.onAim != null)
                         button(
-                          Icons.gps_fixed,
+                          _aimIcon,
                           'Toggle aim',
                           () {
                             setState(() => aim = !aim);
@@ -334,7 +324,7 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
                           size: buttonSize,
                         ),
                       button(
-                        Icons.arrow_upward,
+                        _jumpIcon,
                         'Jump',
                         widget.onJump,
                         size: buttonSize,
@@ -347,6 +337,104 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
           ],
         );
       },
+    );
+  }
+}
+
+class _ControlButton extends StatefulWidget {
+  const _ControlButton({
+    required this.icon,
+    required this.label,
+    required this.press,
+    required this.enabled,
+    required this.size,
+    this.active,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback press;
+  final bool enabled;
+  final double size;
+  final bool? active;
+
+  @override
+  State<_ControlButton> createState() => _ControlButtonState();
+}
+
+class _ControlButtonState extends State<_ControlButton> {
+  bool _focused = false, _hovered = false;
+
+  KeyEventResult _activate(FocusNode node, KeyEvent event) {
+    const keys = [
+      SingleActivator(LogicalKeyboardKey.enter),
+      SingleActivator(LogicalKeyboardKey.numpadEnter),
+      SingleActivator(LogicalKeyboardKey.space),
+    ];
+    if (!keys.any((key) => key.accepts(event, HardwareKeyboard.instance))) {
+      return KeyEventResult.ignored;
+    }
+    // Consume repeats too, so WidgetsApp cannot reactivate a held button.
+    if (event is KeyDownEvent) widget.press();
+    return KeyEventResult.handled;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final active = widget.active == true;
+    final highlighted = _focused || _hovered;
+    return Semantics(
+      button: true,
+      label: widget.label,
+      toggled: widget.active,
+      onTap: widget.press,
+      child: ExcludeSemantics(
+        child: Focus(
+          canRequestFocus: widget.enabled,
+          onKeyEvent: _activate,
+          onFocusChange: (focused) => setState(() => _focused = focused),
+          child: MouseRegion(
+            onEnter: (_) => setState(() => _hovered = true),
+            onExit: (_) => setState(() => _hovered = false),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.press,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: active
+                      ? const Color(0xdd298d87)
+                      : const Color(0xbb253b4a),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: highlighted
+                        ? const Color(0xffffffff)
+                        : const Color(0xaaffffff),
+                    width: _focused ? 3 : (_hovered ? 2 : 1),
+                  ),
+                  boxShadow: [
+                    const BoxShadow(
+                      color: Color(0x33000000),
+                      blurRadius: 4,
+                      offset: Offset(0, 2),
+                    ),
+                    if (_focused)
+                      const BoxShadow(
+                        color: Color(0xcc94e8d8),
+                        blurRadius: 6,
+                        spreadRadius: 2,
+                      ),
+                  ],
+                ),
+                child: SizedBox(
+                  width: widget.size,
+                  height: widget.size,
+                  child: Icon(widget.icon, color: const Color(0xffffffff)),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -398,7 +486,7 @@ class _StickPainter extends CustomPainter {
       knob,
       r * .37,
       Paint()
-        ..color = Colors.white
+        ..color = const Color(0xffffffff)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );
