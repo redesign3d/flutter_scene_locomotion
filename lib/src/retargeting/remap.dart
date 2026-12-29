@@ -207,10 +207,17 @@ final class SkeletonRetargeter {
     final sampler = ClipSampler(clip),
         input = PoseBuffer(source.rig),
         out = PoseBuffer(target.rig);
-    final count = (clip.duration * hz).ceil() + 1;
-    final times = Float64List.fromList(
-      List.generate(count, (k) => min(clip.duration, k / hz)),
-    );
+    final grid = <double>[];
+    for (var k = 0; ; k++) {
+      final t = k / hz;
+      if (t >= clip.duration) {
+        grid.add(clip.duration);
+        break;
+      }
+      grid.add(t);
+    }
+    final count = grid.length;
+    final times = Float64List.fromList(grid);
     final tracks = <MotionTrack>[];
     for (final j in target.rig.joints) {
       for (final c in [
