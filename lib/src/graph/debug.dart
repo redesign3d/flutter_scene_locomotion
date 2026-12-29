@@ -537,7 +537,7 @@ final class AnimationTrace {
             step,
             'pending',
             d['pending'],
-            debug.waitingFor,
+            _publicValue(debug.waitingFor),
           );
         }
         final a = d['actual'];
