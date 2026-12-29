@@ -54,6 +54,7 @@ final class AnimationDebugger {
   GraphData? _input;
   PoseBuffer? _source;
   bool _suppress = false;
+  int _samplePhase = 0;
   int get length => _length;
   List<String> get waitingFor => List.unmodifiable(_misses);
 
@@ -97,6 +98,8 @@ final class AnimationDebugger {
       _host.addAll(outcomes);
     }
     _retry();
+    // resolve advances the policy before the debugger receives the frame.
+    _samplePhase = instance.quality?._phase ?? 0;
     final i = instance._r.input;
     _input = {
       'dt': dt,
@@ -237,7 +240,9 @@ final class AnimationDebugger {
       'slots': {for (final e in r.actions.active.entries) e.key: e.value._m},
       'actual': a.lastMotion.toJson(),
       'proposal': r.proposal.toJson(),
-      'quality': a.quality?.statistics,
+      'quality': a.quality == null
+          ? null
+          : {...a.quality!.statistics, 'phase': _samplePhase},
       'work': {
         'sampledTracks': a.sampledTracks,
         'sampledJoints': a.sampledJoints,
@@ -429,6 +434,19 @@ final class AnimationTrace {
       _map(row['inputs'], 'inputs');
       _list(row['events'], 'events');
       _list(row['guards'], 'guards');
+      if (row['quality'] != null) {
+        final policy = _map(row['quality'], 'trace.quality');
+        if (policy.containsKey('phase')) {
+          final phase = policy['phase'], stride = policy['stride'];
+          if (stride is! int ||
+              stride < 0 ||
+              phase is! int ||
+              phase < 0 ||
+              phase >= (stride == 0 ? 2 : stride)) {
+            _bad('trace.quality.phase', 'invalid sampling phase');
+          }
+        }
+      }
       prior = step;
     }
   }
@@ -559,12 +577,17 @@ final class AnimationTrace {
             }
           },
         );
-        final measured = _exportFrame(debug[0], false);
+        final measured =
+            _publicValue(_exportFrame(debug[0], false)) as GraphData;
         for (final field in [
           'inputs',
           'guards',
+          'weights',
+          'roots',
           'paths',
           'intervals',
+          'samplesByIndex',
+          'masks',
           'search',
           'slots',
           'proposal',
@@ -610,7 +633,7 @@ final class AnimationTrace {
     }
     final q = a.quality!;
     q._tier = tier;
-    q._phase = policy['fullSample'] ? 0 : 1;
+    q._phase = policy['phase'] ?? (policy['fullSample'] ? 0 : 1);
     q._cut = policy['cut'];
   }
 
