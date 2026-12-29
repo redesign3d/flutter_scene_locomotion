@@ -375,7 +375,14 @@ class Workshop {
       if (e.kind == 'point' || e.kind == 'begin' || e.kind == 'end') {
         last = e.id;
         location = e.transform?.sublist(12, 15);
-        if (e.id == 'hand' && e.kind == 'point') activations++;
+        if (e.id == 'hand' && e.kind == 'point') {
+          handTicks++;
+          if (!targetBlocked && (canActivate?.call() ?? true)) {
+            // Game-level validity check: a blocked target must not respond.
+            activations++;
+            activationTick = instance.stepCount;
+          }
+        }
         if (e.id == 'left' || e.id == 'right') {
           foot = e.id;
           footTime = instance.elapsedSeconds;
@@ -387,6 +394,15 @@ class Workshop {
   final AnimationInstance instance;
   final movement = MovementInputs();
   int activations = 0;
+
+  /// Whether the interaction target accepts contact this run.
+  bool targetBlocked = false;
+
+  /// The gameplay host can require a solved contact before toggling a prop.
+  bool Function()? canActivate;
+
+  /// Hand point events seen and the tick of the last valid prop response.
+  int handTicks = 0, activationTick = -1;
   String last = '', foot = '';
   double footTime = -1;
   List<double>? location;
@@ -395,6 +411,9 @@ class Workshop {
     'graph': instance.checkpoint(),
     'input': movement.checkpoint(),
     'activations': activations,
+    'targetBlocked': targetBlocked,
+    'handTicks': handTicks,
+    'activationTick': activationTick,
     'last': last,
     'foot': foot,
     'footTime': footTime,
@@ -406,6 +425,9 @@ class Workshop {
     instance.restore(saved['graph']);
     movement.restore(saved['input']);
     activations = saved['activations'];
+    targetBlocked = saved['targetBlocked'];
+    handTicks = saved['handTicks'];
+    activationTick = saved['activationTick'];
     last = saved['last'];
     foot = saved['foot'];
     footTime = saved['footTime'];

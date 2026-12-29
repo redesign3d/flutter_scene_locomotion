@@ -45,6 +45,8 @@ sed 's|../../example/lib/|package:motion_workshop/|g' "$root/test/consumer/offli
 sed 's|../../example/lib/|package:motion_workshop/|g' "$root/test/consumer/showcase.dart" > integration_test/showcase_test.dart
 cp -R "$root/test/import/e2e/configs" "$root/test/import/e2e/fixtures" .
 cp -R "$root/test/fixtures/workshop" fixtures/workshop
+# Add an extra animation-only source (jump.glb) to the motion folder.
+cp "$root/test/import/e2e/fixtures/extras/jump.glb" fixtures/motions/jump.glb
 for version in '^0.25.0' '0.25.0'; do
   sed -e "s|path: \.\.$|path: $root|" -e "s|flutter_scene: .*|flutter_scene: $version|" "$root/example/pubspec.yaml" > pubspec.yaml
   flutter pub get --offline
