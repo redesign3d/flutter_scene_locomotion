@@ -237,14 +237,14 @@ final class RootMotionExtractor {
     final startX = worldTranslation[0];
     final startY = worldTranslation[1];
     final startZ = worldTranslation[2];
+    var ex = 0.0;
+    var ez = 0.0;
     for (var i = 1; i < sampleCount; i++) {
       final previous = i - 1;
       final currentHeading = startYaw + unwrappedYawAt[i];
       final referenceHeading = options.extractYaw ? currentHeading : startYaw;
       final forwardX = math.sin(referenceHeading);
       final forwardZ = -math.cos(referenceHeading);
-      var ex = deltaTranslation[previous * 3];
-      var ez = deltaTranslation[previous * 3 + 2];
       if (options.extractPlanar) {
         if (options.keepLateralWeightShift) {
           final dx = worldTranslation[i * 3] - worldTranslation[previous * 3];
@@ -257,9 +257,6 @@ final class RootMotionExtractor {
           ex = worldTranslation[i * 3] - startX;
           ez = worldTranslation[i * 3 + 2] - startZ;
         }
-      } else {
-        ex = 0;
-        ez = 0;
       }
       final ey = options.extractVertical
           ? worldTranslation[i * 3 + 1] - startY
@@ -269,6 +266,13 @@ final class RootMotionExtractor {
       deltaTranslation[i * 3 + 2] = ez;
       if (options.extractYaw) {
         final yawQuat = yawRotationQuaternion(unwrappedYawAt[i]);
+        if (options.extractPlanar && (startX != 0 || startZ != 0)) {
+          // E(t) maps the starting pose to the moving root. Rotate the
+          // initial offset once per sample, outside accumulated travel.
+          final rotated = quatRotateVector(yawQuat, [startX, 0, startZ]);
+          deltaTranslation[i * 3] += startX - rotated[0];
+          deltaTranslation[i * 3 + 2] += startZ - rotated[2];
+        }
         for (var c = 0; c < 4; c++) {
           deltaRotation[i * 4 + c] = yawQuat[c];
         }

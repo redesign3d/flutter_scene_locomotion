@@ -286,7 +286,7 @@ final class _RunContext {
       'bvhParser': '2',
       'fbxBridge': '2',
       'skeletonNormalizer': '2',
-      'rootMotion': '1',
+      'rootMotion': '2',
       'loopRepair': '1',
       'contactDetector': '2',
       'compressor': '1',
