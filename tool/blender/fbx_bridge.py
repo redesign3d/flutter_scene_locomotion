@@ -701,6 +701,80 @@ def sample_take(armature, action, bones, canonical, fps, object_rest, bone_units
     }
 
 
+def collect_selected_actions(
+    action_infos, selected, armatures, belongs_to, selected_is_skinned
+):
+    candidates = []
+    invalid_actions = []
+    for info in action_infos:
+        if belongs_to(info, selected.name):
+            action = info['action']
+            start, end = (
+                float(action.frame_range[0]),
+                float(action.frame_range[1]),
+            )
+            span = int(round(end - start))
+            candidates.append({
+                'action': action,
+                'rawName': info['rawName'],
+                'name': derived_take_name(info['rawName'], selected.name),
+                'embedded': selected_is_skinned,
+                'frameStart': int(round(start)),
+                'frameEnd': int(round(start)) + span,
+                'frameCount': span + 1,
+            })
+        else:
+            issues = []
+            if info['fcurves'] == 0:
+                issues.append('no_fcurves')
+            elif info['targetBones'] and not info['matchedRigs']:
+                missing = sorted(
+                    set(info['targetBones'])
+                    - {
+                        bone.name
+                        for armature in armatures
+                        for bone in armature.data.bones
+                    }
+                )
+                issues.append('missing_target_bones:' + ','.join(missing))
+            elif not info['targetBones'] and not info['objectLevel']:
+                issues.append('unsupported_channels')
+            if issues and not info['matchedRigs']:
+                invalid_actions.append({
+                    'rawName': info['rawName'],
+                    'name': derived_take_name(info['rawName'], selected.name),
+                    'issues': issues,
+                    'targetBones': list(info['targetBones']),
+                })
+    return candidates, invalid_actions
+
+
+def invalid_action_error(invalid_actions, selected, items, requested=None):
+    labels = ', '.join(
+        '"%s" (%s)' % (item['rawName'], '; '.join(item['issues']))
+        for item in items
+    )
+    message = (
+        'FBX action is invalid in armature "%s": %s.'
+        % (selected.name, labels)
+    )
+    if requested is not None:
+        message = (
+            'Requested FBX take "%s" is an invalid action in armature "%s": %s.'
+            % (requested, selected.name, labels)
+        )
+    return BridgeError(
+        'invalid_action',
+        message,
+        remediation='Fix the source action so its F-curves target existing '
+        'bones on the selected armature.',
+        details={
+            'armature': selected.name,
+            'actions': invalid_actions,
+        },
+    )
+
+
 def do_import(request):
     input_path = request.get('input')
     if not isinstance(input_path, str) or not input_path:
@@ -782,78 +856,14 @@ def do_import(request):
     )
 
     selected_is_skinned = bool(skinned_meshes)
-    candidates = []
-    invalid_actions = []
-    for info in action_infos:
-        if belongs_to(info, selected.name):
-            action = info['action']
-            start, end = (
-                float(action.frame_range[0]),
-                float(action.frame_range[1]),
-            )
-            span = int(round(end - start))
-            candidates.append({
-                'action': action,
-                'rawName': info['rawName'],
-                'name': derived_take_name(info['rawName'], selected.name),
-                'embedded': selected_is_skinned,
-                'frameStart': int(round(start)),
-                'frameEnd': int(round(start)) + span,
-                'frameCount': span + 1,
-            })
-        else:
-            issues = []
-            if info['fcurves'] == 0:
-                issues.append('no_fcurves')
-            elif info['targetBones'] and not info['matchedRigs']:
-                missing = sorted(
-                    set(info['targetBones'])
-                    - {
-                        bone.name
-                        for armature in armatures
-                        for bone in armature.data.bones
-                    }
-                )
-                issues.append('missing_target_bones:' + ','.join(missing))
-            elif not info['targetBones'] and not info['objectLevel']:
-                issues.append('unsupported_channels')
-            if issues and not info['matchedRigs']:
-                invalid_actions.append({
-                    'rawName': info['rawName'],
-                    'name': derived_take_name(info['rawName'], selected.name),
-                    'issues': issues,
-                    'targetBones': list(info['targetBones']),
-                })
+    candidates, invalid_actions = collect_selected_actions(
+        action_infos, selected, armatures, belongs_to, selected_is_skinned
+    )
 
     invalid_by_raw = {item['rawName']: item for item in invalid_actions}
     invalid_by_name = {}
     for item in invalid_actions:
         invalid_by_name.setdefault(item['name'], []).append(item)
-
-    def invalid_error(items, requested=None):
-        labels = ', '.join(
-            '"%s" (%s)' % (item['rawName'], '; '.join(item['issues']))
-            for item in items
-        )
-        message = (
-            'FBX action is invalid in armature "%s": %s.'
-            % (selected.name, labels)
-        )
-        if requested is not None:
-            message = (
-                'Requested FBX take "%s" is an invalid action in armature "%s": %s.'
-                % (requested, selected.name, labels)
-            )
-        return BridgeError(
-            'invalid_action',
-            message,
-            remediation='Fix the source action so its F-curves target existing '
-            'bones on the selected armature.',
-            details={
-                'armature': selected.name,
-                'actions': invalid_actions,
-            },
-        )
 
     by_name = {}
     for candidate in candidates:
@@ -939,7 +949,9 @@ def do_import(request):
                     if requested in invalid_by_raw
                     else invalid_by_name[requested]
                 )
-                raise invalid_error(items, requested=requested)
+                raise invalid_action_error(
+                    invalid_actions, selected, items, requested=requested
+                )
             other_rig_matches = []
             for info in action_infos:
                 if belongs_to(info, selected.name):
@@ -1029,7 +1041,7 @@ def do_import(request):
             name = sorted(ambiguous_eligible.keys())[0]
             raise ambiguous_error(name, ambiguous_eligible[name])
         if invalid_actions:
-            raise invalid_error(invalid_actions)
+            raise invalid_action_error(invalid_actions, selected, invalid_actions)
         eligible.sort(key=lambda item: (item['name'], item['rawName']))
         selected_takes = eligible
 
