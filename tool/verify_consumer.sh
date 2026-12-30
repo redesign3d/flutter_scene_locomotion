@@ -2,6 +2,7 @@
 # Resolve the application twice in isolation. No repository lockfile edits.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
+caller="$PWD"
 workspace="$(mktemp -d)"
 trap 'rm -rf "$workspace"' EXIT
 cd "$workspace"
@@ -25,11 +26,13 @@ if [[ "$mode" = "--demo" || "$mode" = "--demo-local" ]]; then
   sed "s|path: \.\.$|path: $root|" "$root/example/pubspec.yaml" > pubspec.yaml
   flags=()
   # Compile the browser workshop ahead of time for a quicker first scene.
-  if [[ "$mode" = "--demo" && "${2:-}" = "--release" ]]; then
+  if [[ "$mode" = "--demo" && "${2:-}" = "--release" ]] ||
+     [[ "$mode" = "--demo-local" && "${3:-}" = "--release" ]]; then
     flags+=(--release)
   fi
   if [[ "$mode" = "--demo-local" ]]; then
     bundle="${2:-$root/build/private-motion/bundle}"
+    [[ "$bundle" = /* ]] || bundle="$caller/$bundle"
     [[ -f "$bundle/library.json" ]] || { echo "Provide an imported Mixamo bundle with library.json" >&2; exit 64; }
     cp -R "$bundle" assets/local
     # Declare each nested Flutter asset folder, without adding private content to Git.

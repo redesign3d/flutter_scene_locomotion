@@ -19,16 +19,32 @@ The importer runs on a development machine. Ship its processed assets to web or 
 
 From the application root with the package resolved, put the skinned file in `source/y_bot.fbx` and takes in `source/actions/`. The command needs Blender for FBX conversion. Set `BLENDER_BIN` or pass `--blender` when the executable is outside the search path.
 
-```sh
-dart run flutter_scene_locomotion:import \
-  --skeleton source/y_bot.fbx \
-  --animations source/actions/ \
-  --profile mixamo \
-  --output assets/motion/ \
-  --dry-run
+Mixamo files often share a take name such as `mixamo.com|Layer0`. Renaming the FBX alone does not resolve `import.clip_id_collision`. Save this as `import.json` in the app root. Use two real files in `source/actions/` (the directory scan skips symlinks). Match their exact names and give each take a unique ID.
+
+```json
+{
+  "schemaVersion": 1,
+  "skeleton": "source/y_bot.fbx",
+  "animations": ["source/actions"],
+  "profile": "mixamo",
+  "output": "assets/motion",
+  "clips": [
+    {"source": "source/actions/Walking.fbx", "clipId": "walk"},
+    {"source": "source/actions/running.fbx", "clipId": "run"}
+  ]
+}
 ```
 
-Review the selected takes and clip IDs. Remove `--dry-run` and the preceding continuation character to publish the bundle. Add `--strict` when an unresolved warning should fail the import. Omitting `--animations` selects the skeleton source for embedded takes. When using `--config`, paths in the configuration resolve relative to the config file, and explicit CLI paths resolve from your working directory.
+```sh
+dart run flutter_scene_locomotion:import --config import.json --dry-run
+dart run flutter_scene_locomotion:import --config import.json
+```
+
+The first command checks selection. Expect two takes and no assets written. The second converts and publishes them. Paths in the config resolve relative to the JSON file. On macOS, if needed, set `export BLENDER_BIN="/Applications/Blender.app/Contents/MacOS/Blender"` first.
+
+Only add `"loop": true` to a clip with matching endpoints. A dry run can succeed while publication rejects a moving take with `loop.seam_too_large`. For a repeating gait, export a compatible in-place cycle and check the seam. Keep one-shot takes non-looping.
+
+For a single embedded GLB, omit `--animations` and choose the matching profile. The default is Mixamo. The workshop knight uses its own joint map and embedded adapter. Passing it through the default importer will report missing joints.
 
 ## Understand the outputs
 
@@ -52,14 +68,22 @@ If your manifest points deeper, declare those directories too. Reopen through `M
 
 ## Preview private motion in the workshop
 
-For a compatible Mixamo set, use the [configuration format](../../doc/import.md#configuration-schema-schemaversion-1) and choose unique clip IDs. From the package checkout put the config in `build/private-motion/config.json`, choose `bundle` as its relative output and run the following on macOS.
+Already imported the files above? From the Locomotion checkout, pass the app’s actual output directory to the launcher.
+
+```sh
+DEVICE=chrome bash tool/verify_consumer.sh --demo-local ../motion_demo/assets/motion --release
+```
+
+Replace `../motion_demo` with the path to your app. Keep private assets out of version control and public web builds.
+
+Alternatively, use the [configuration format](../../doc/import.md#configuration-schema-schemaversion-1) and choose unique clip IDs. From the package checkout put the config in `build/private-motion/config.json`, choose `bundle` as its relative output and run the following on macOS.
 
 ```sh
 dart run flutter_scene_locomotion:import --config build/private-motion/config.json
-bash tool/verify_consumer.sh --demo-local build/private-motion/bundle
+DEVICE=chrome bash tool/verify_consumer.sh --demo-local build/private-motion/bundle --release
 ```
 
-Select **Local Mixamo** and open **Clip library**. Imported takes appear as `local.<id>`. The launcher copies the bundle into a temporary app and declares the nested asset directories there. See the [workshop instructions](../../doc/feature-index.md#use-your-own-mixamo-takes) for the local asset workflow.
+Select **Local Mixamo**, then open **Clip library** after the character reloads. Scroll to the bottom of the take menu. Imported takes appear as `local.<id>`. The launcher copies the bundle into a temporary app and declares the nested asset directories there. See the [workshop instructions](../../doc/feature-index.md#use-your-own-mixamo-takes) for the local asset workflow.
 
 ## Resolve import problems in order
 

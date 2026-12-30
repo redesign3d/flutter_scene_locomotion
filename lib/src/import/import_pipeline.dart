@@ -285,7 +285,7 @@ final class _RunContext {
       'gltfParser': '1',
       'bvhParser': '2',
       'fbxBridge': '2',
-      'skeletonNormalizer': '2',
+      'skeletonNormalizer': '3',
       'rootMotion': '2',
       'loopRepair': '1',
       'contactDetector': '2',
