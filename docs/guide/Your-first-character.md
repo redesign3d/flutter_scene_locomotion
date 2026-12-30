@@ -15,7 +15,7 @@ cp ../flutter_scene_locomotion/example/assets/models/paths.json assets/models/
 cp ../flutter_scene_locomotion/example/lib/actor.dart lib/actor.dart
 ```
 
-Under the existing top-level `flutter` entry in `pubspec.yaml`, add the asset directory. Run `flutter pub get`.
+Find the top-level `flutter:` section near the bottom of `pubspec.yaml`. Add `assets:` alongside `uses-material-design:`, keeping just one of each key. If you already have an asset list, append the directory to it.
 
 ```yaml
 flutter:
@@ -28,7 +28,7 @@ The [rig helper](../../example/lib/actor.dart) reads rest transforms along the p
 
 ## Display the walk
 
-Replace `lib/main.dart` with the following code. Launch with `flutter run -d chrome`.
+Replace the entire contents of `lib/main.dart` with this file. Keep `actor.dart` alongside it.
 
 ```dart
 import 'dart:convert';
@@ -52,6 +52,11 @@ Future<void> main() async {
   final model = await fs.Node.fromGlbBytes(
     await source.load('assets/models/knight.glb'),
   );
+  // The KayKit GLB stores several alternative props in each hand.
+  // Keep the slot joints in the rig and leave both hands empty.
+  model.getChildByName('handslot.l')?.removeAll();
+  model.getChildByName('handslot.r')?.removeAll();
+
   final paths = List<String>.from(
     jsonDecode(await rootBundle.loadString('assets/models/paths.json')),
   );
@@ -92,8 +97,8 @@ class WalkView extends StatefulWidget {
 
 class _WalkViewState extends State<WalkView> {
   final camera = fs.PerspectiveCamera(
-    position: Vector3(1.8, 1.4, 3.4),
-    target: Vector3(0, .9, 0),
+    position: Vector3(2, 1.8, 4),
+    target: Vector3(0, 1.3, 0),
     fovRadiansY: .85,
     fovFar: 100,
   );
@@ -117,6 +122,25 @@ class _WalkViewState extends State<WalkView> {
   }
 }
 ```
+
+## Run in Chrome
+
+From `motion_demo`, after saving both the manifest and the Dart files, run
+
+```sh
+flutter pub get
+flutter run -d chrome
+```
+
+Look for a full-body knight walking in place. Watch the hands and feet alternate while the character stays centered. This example has no floor, controls or camera movement.
+
+| First stride | Opposite foot forward |
+| --- | --- |
+| ![A knight mid-stride with one boot raised](../images/first-walk-1.png) | ![The same knight with arms and legs in the opposite phase](../images/first-walk-2.png) |
+
+*Captured in Chrome using Flutter 3.50.4 and Flutter Scene 0.25.1.*
+
+If Flutter cannot load an asset, check that the paths start at the app's `assets/models/` directory and restart the app after editing the manifest. If you see several swords or a warning about overlapping shields, check the two `removeAll()` calls. They detach only the optional props in this model's hand slots. Removing the slots themselves would break the joint paths in `paths.json`.
 
 ## What is happening?
 
