@@ -64,7 +64,30 @@ The reference collision world uses an upright box swept against oriented slabs w
 
 ## Migration
 
-Existing four-clip users can keep their mixer. New APIs are opt-in. The BVH parser now interprets rotation channels as degrees and invalidates earlier parser cache entries. Legacy radian fixtures explicitly set `BvhImportOptions(radianChannels: true)`. Existing normalized quaternion tracks remain unchanged.
+Existing four-clip users can keep their mixer. New APIs are opt-in. The BVH parser now interprets rotation channels as degrees and invalidates earlier parser cache entries. Existing normalized quaternion tracks remain unchanged. Supply the source axes and units as `basis` and a stable `sourceId`. Both are required parts of the import contract. Legacy radian fixtures explicitly set `radianChannels: true`.
+
+```dart
+import 'package:flutter_scene_locomotion/bvh.dart';
+
+final legacyBvh = BvhImporter.parse(
+  legacyBvhText,
+  options: const BvhImportOptions(
+    sourceId: 'legacy-walk',
+    basis: SourceBasis(
+      rightAxis: '+X',
+      upAxis: '+Y',
+      forwardAxis: '-Z',
+      rightHanded: true,
+      unitScaleMetres: 1.0,
+    ),
+    radianChannels: true,
+  ),
+);
+```
+
+Use `radianChannels: false` (the default) for standard degree channels, and
+replace the example `basis` with the file's actual axes and unit scale. A BVH
+import without `basis` fails with `bvh.missing_basis`.
 
 ### Workshop reach and rewind
 
