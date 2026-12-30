@@ -23,6 +23,9 @@ Build animated characters and props for Flutter Scene with skeletal animation
 graphs, motion matching, layered actions, collision-aware movement and foot IK.
 Use the four-clip mixer for a simple character or compose a custom graph.
 
+[Developer guide](docs/guide/README.md) · [GitHub Wiki](https://github.com/redesign3d/flutter_scene_locomotion/wiki) ·
+[Your first character](docs/guide/Your-first-character.md) · [API reference](docs/guide/API-reference.md)
+
 **Development preview** · [Release status](docs/verification/release.md) ·
 [Feature and command index](doc/feature-index.md) ·
 [Migration guide](doc/migration.md) ·
