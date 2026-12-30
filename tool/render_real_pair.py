@@ -217,12 +217,145 @@ def draw_contacts(buf, contacts, duration, x0, y0, x1, y1):
         rect(buf, int(a), ry, int(b), ry + pitch - SS, col)
 
 
-def render_clip(report, clip_name, outdir):
+REQUIRED_BONES = (
+    "hips",
+    "leftUpperLeg", "leftLowerLeg", "leftFoot",
+    "rightUpperLeg", "rightLowerLeg", "rightFoot",
+    "leftUpperArm", "leftLowerArm", "leftHand",
+    "rightUpperArm", "rightLowerArm", "rightHand",
+)
+
+
+def _finite_number(value, label):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{label} must be a finite number")
+    return float(value)
+
+
+def _validate_clip(report, clip_name):
     if not clip_name or any(c in clip_name for c in "/\\:"):
         raise ValueError("CLIP must be a file name, not a path")
-    clip = next(c for c in report["clips"] if c["clip"] == clip_name)
-    with tempfile.TemporaryDirectory(dir=os.path.abspath(outdir)) as frames:
-        return _render(clip, clip_name, outdir, frames)
+    if not isinstance(report, dict) or not isinstance(report.get("clips"), list):
+        raise ValueError("Report must be a JSON object with a 'clips' list.")
+    clips = report["clips"]
+    available = [
+        clip.get("clip") for clip in clips
+        if isinstance(clip, dict) and isinstance(clip.get("clip"), str)
+    ]
+    clip = next(
+        (clip for clip in clips if isinstance(clip, dict) and clip.get("clip") == clip_name),
+        None,
+    )
+    if clip is None:
+        names = ", ".join(available) if available else "(none)"
+        raise ValueError(
+            f'Clip "{clip_name}" was not found in the report. '
+            f"Available clips: {names}."
+        )
+    telemetry = clip.get("telemetry30Hz")
+    if not isinstance(telemetry, list) or not telemetry:
+        raise ValueError(
+            f'Clip "{clip_name}" has no telemetry30Hz samples. Re-run '
+            "tool/real_pair_probe.dart before rendering."
+        )
+    for index, sample in enumerate(telemetry):
+        if not isinstance(sample, dict):
+            raise ValueError(
+                f'Clip "{clip_name}" telemetry30Hz sample {index} must be an object.'
+            )
+        _finite_number(sample.get("tS"), f'Clip "{clip_name}" sample {index} tS')
+        for side in ("left", "right"):
+            for key in (f"{side}WristRollSourceDeg", f"{side}WristRollTargetDeg"):
+                _finite_number(
+                    sample.get(key),
+                    f'Clip "{clip_name}" sample {index} {key}',
+                )
+        for key in ("sourceJoints", "targetJoints"):
+            joints = sample.get(key)
+            if not isinstance(joints, dict) or not joints:
+                raise ValueError(
+                    f'Clip "{clip_name}" telemetry30Hz sample {index} "{key}" is '
+                    "missing or empty. Re-run tool/real_pair_probe.dart and check "
+                    "its required role diagnostics."
+                )
+            missing = [role for role in REQUIRED_BONES if role not in joints]
+            if missing:
+                bones = ", ".join(sorted(str(role) for role in joints))
+                raise ValueError(
+                    f'Clip "{clip_name}" telemetry30Hz sample {index} "{key}" is '
+                    f"missing required bone role(s): {', '.join(missing)}. "
+                    f"Available bones: {bones}. Required roles: "
+                    f"{', '.join(REQUIRED_BONES)}. Re-run tool/real_pair_probe.dart "
+                    "with role mappings for every required humanoid bone."
+                )
+            for role, position in joints.items():
+                if (
+                    not isinstance(position, (list, tuple))
+                    or len(position) != 3
+                    or any(
+                        isinstance(v, bool)
+                        or not isinstance(v, (int, float))
+                        or not math.isfinite(v)
+                        for v in position
+                    )
+                ):
+                    raise ValueError(
+                        f'Clip "{clip_name}" telemetry30Hz sample {index} '
+                        f'"{key}.{role}" must be three finite numbers.'
+                    )
+    for key in ("contacts", "handContacts"):
+        entries = clip.get(key, [])
+        if not isinstance(entries, list):
+            raise ValueError(f'Clip "{clip_name}" "{key}" must be a list.')
+        for index, entry in enumerate(entries):
+            if not isinstance(entry, dict) or not isinstance(entry.get("kind"), str):
+                raise ValueError(
+                    f'Clip "{clip_name}" {key}[{index}] must have a string "kind".'
+                )
+            start = _finite_number(
+                entry.get("startS"), f'Clip "{clip_name}" {key}[{index}].startS'
+            )
+            end = _finite_number(
+                entry.get("endS"), f'Clip "{clip_name}" {key}[{index}].endS'
+            )
+            if end < start:
+                raise ValueError(
+                    f'Clip "{clip_name}" {key}[{index}] endS is before startS.'
+                )
+            anchor = entry.get("anchor")
+            if (
+                not isinstance(anchor, (list, tuple))
+                or len(anchor) != 3
+                or any(
+                    isinstance(v, bool)
+                    or not isinstance(v, (int, float))
+                    or not math.isfinite(v)
+                    for v in anchor
+                )
+            ):
+                raise ValueError(
+                    f'Clip "{clip_name}" {key}[{index}].anchor must be three '
+                    "finite numbers."
+                )
+    return clip
+
+
+def render_clip(report, clip_name, outdir):
+    clip = _validate_clip(report, clip_name)
+    if os.path.exists(outdir) and not os.path.isdir(outdir):
+        raise ValueError(f'OUTDIR "{outdir}" exists and is not a directory.')
+    created = not os.path.exists(outdir)
+    os.makedirs(outdir, exist_ok=True)
+    try:
+        with tempfile.TemporaryDirectory(dir=os.path.abspath(outdir)) as frames:
+            return _render(clip, clip_name, outdir, frames)
+    except BaseException:
+        if created:
+            try:
+                os.rmdir(outdir)
+            except OSError:
+                pass
+        raise
 
 
 def _render(clip, clip_name, outdir, frames):
@@ -314,12 +447,17 @@ def _render(clip, clip_name, outdir, frames):
 
 def main():
     if len(sys.argv) != 4:
-        raise SystemExit(__doc__)
-    report = json.load(open(sys.argv[1]))
-    clip = sys.argv[2]
-    outdir = sys.argv[3]
-    os.makedirs(outdir, exist_ok=True)
-    print(json.dumps(render_clip(report, clip, outdir), sort_keys=True))
+        print(__doc__.strip(), file=sys.stderr)
+        raise SystemExit(64)
+    report_path, clip, outdir = sys.argv[1:]
+    try:
+        with open(report_path, encoding="utf-8") as handle:
+            report = json.load(handle)
+        result = render_clip(report, clip, outdir)
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f"render_real_pair: {error}", file=sys.stderr)
+        raise SystemExit(2)
+    print(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":

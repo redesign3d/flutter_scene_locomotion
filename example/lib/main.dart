@@ -553,6 +553,7 @@ class _StudioState extends State<Studio> with SingleTickerProviderStateMixin {
                   a.physics.mode == PhysicalMode.resting ? s.recover : null,
                 ),
                 button('Reach switch', a.free ? s.reach : null),
+                button('Cancel reach', a.handle == null ? null : a.cancelReach),
               ],
             ),
             toggle(

@@ -1,5 +1,7 @@
 # Motion workshop guide
 
+See the [baked database recipe](baked_recipe.md) for offline selection, cache budgets and clip reloads.
+
 Run these commands from the repository root on macOS with the pinned Flutter
 SDK and Xcode. The launcher creates a temporary Flutter host, copies the
 bundled example and points the host at the local package. Exit Flutter and

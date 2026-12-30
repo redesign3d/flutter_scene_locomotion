@@ -64,4 +64,42 @@ The reference collision world uses an upright box swept against oriented slabs w
 
 ## Migration
 
-Existing four-clip users can keep their mixer. New APIs are opt-in. The BVH parser now interprets rotation channels as degrees and invalidates earlier parser cache entries. Legacy radian fixtures explicitly set `BvhImportOptions(radianChannels: true)`. Existing normalized quaternion tracks remain unchanged.
+Existing four-clip users can keep their mixer. New APIs are opt-in. The BVH parser now interprets rotation channels as degrees and invalidates earlier parser cache entries. Existing normalized quaternion tracks remain unchanged. Supply the source axes and units as `basis` and a stable `sourceId`. Both are required parts of the import contract. Legacy radian fixtures explicitly set `radianChannels: true`.
+
+```dart
+import 'package:flutter_scene_locomotion/bvh.dart';
+
+final legacyBvh = BvhImporter.parse(
+  legacyBvhText,
+  options: const BvhImportOptions(
+    sourceId: 'legacy-walk',
+    basis: SourceBasis(
+      rightAxis: '+X',
+      upAxis: '+Y',
+      forwardAxis: '-Z',
+      rightHanded: true,
+      unitScaleMetres: 1.0,
+    ),
+    radianChannels: true,
+  ),
+);
+```
+
+Use `radianChannels: false` (the default) for standard degree channels, and
+replace the example `basis` with the file's actual axes and unit scale. A BVH
+import without `basis` fails with `bvh.missing_basis`.
+
+### Workshop reach and rewind
+
+The workshop takes its warp end time from the normalized hand event in
+`interact` → `reach` in the active graph. Changing the imported clip length
+rescales both the event and the warp. The displayed door uses the accepted
+activation count, including when inspecting an earlier frame. It has no
+collision shape. The example integration fixture uses a real blocking solid.
+
+Take a gameplay checkpoint between actions. Restore the host clock, movement
+inputs, world transforms, animation instance, contact state and accepted
+interaction counts together. A host supplying a custom `PhysicsAdapter`
+must also snapshot and restore its solver, body poses and velocities, sleep
+state, ownership and pending impulses before resuming the same step. Rebind
+host sockets and discard events delivered after the checkpoint before replay.

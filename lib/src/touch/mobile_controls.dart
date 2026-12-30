@@ -148,7 +148,7 @@ class _MobileCharacterControlsState extends State<MobileCharacterControls>
       label: label,
       active: active,
       size: size,
-      enabled: widget.enabled && widget.focused,
+      enabled: widget.enabled && widget.focused && foreground,
       press: press,
     );
   }
@@ -363,7 +363,34 @@ class _ControlButton extends StatefulWidget {
 }
 
 class _ControlButtonState extends State<_ControlButton> {
+  final FocusNode _focusNode = FocusNode();
   bool _focused = false, _hovered = false;
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _syncFocus() {
+    if (!mounted) return;
+    final focused = widget.enabled && _focusNode.hasFocus;
+    if (focused != _focused) setState(() => _focused = focused);
+  }
+
+  @override
+  void didUpdateWidget(covariant _ControlButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.enabled) {
+      _focused = false;
+      if (_focusNode.hasFocus) _focusNode.unfocus();
+    }
+  }
+
+  void _tap() {
+    widget.press();
+    _syncFocus();
+  }
 
   KeyEventResult _activate(FocusNode node, KeyEvent event) {
     const keys = [
@@ -375,30 +402,36 @@ class _ControlButtonState extends State<_ControlButton> {
       return KeyEventResult.ignored;
     }
     // Consume repeats too, so WidgetsApp cannot reactivate a held button.
-    if (event is KeyDownEvent) widget.press();
+    if (event is KeyDownEvent) _tap();
     return KeyEventResult.handled;
   }
 
   @override
   Widget build(BuildContext context) {
     final active = widget.active == true;
-    final highlighted = _focused || _hovered;
+    final focused = widget.enabled && _focused;
+    final highlighted = focused || _hovered;
     return Semantics(
       button: true,
       label: widget.label,
       toggled: widget.active,
-      onTap: widget.press,
+      focused: widget.enabled ? focused : null,
+      onFocus: widget.enabled ? _focusNode.requestFocus : null,
+      onTap: _tap,
       child: ExcludeSemantics(
         child: Focus(
+          focusNode: _focusNode,
           canRequestFocus: widget.enabled,
           onKeyEvent: _activate,
-          onFocusChange: (focused) => setState(() => _focused = focused),
+          onFocusChange: (focused) => setState(
+            () => _focused = focused && widget.enabled,
+          ),
           child: MouseRegion(
             onEnter: (_) => setState(() => _hovered = true),
             onExit: (_) => setState(() => _hovered = false),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: widget.press,
+              onTap: _tap,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   color: active
@@ -409,7 +442,7 @@ class _ControlButtonState extends State<_ControlButton> {
                     color: highlighted
                         ? const Color(0xffffffff)
                         : const Color(0xaaffffff),
-                    width: _focused ? 3 : (_hovered ? 2 : 1),
+                    width: focused ? 3 : (_hovered ? 2 : 1),
                   ),
                   boxShadow: [
                     const BoxShadow(
@@ -417,7 +450,7 @@ class _ControlButtonState extends State<_ControlButton> {
                       blurRadius: 4,
                       offset: Offset(0, 2),
                     ),
-                    if (_focused)
+                    if (focused)
                       const BoxShadow(
                         color: Color(0xcc94e8d8),
                         blurRadius: 6,
