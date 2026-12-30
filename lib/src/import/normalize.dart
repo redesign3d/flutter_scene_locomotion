@@ -2875,10 +2875,11 @@ _RestCorrection? _evaluateCompatibility({
           quatConjugate(quatNormalize(sourceRest.rotation)),
         ),
       );
-      final rotationMatrix = multiplyMatrix4(
-        quatToMatrix4(targetRest.rotation),
-        quatToMatrix4(quatConjugate(quatNormalize(sourceRest.rotation))),
-      );
+      // Root translations are already in the runtime world basis. A change
+      // in hip rest orientation must not rotate travel into the vertical axis.
+      final rotationMatrix = targetJoint.parent < 0
+          ? _identityMatrix4()
+          : quatToMatrix4(qCorrection);
       final rotatedSourceRest = _applyLinear4(
         rotationMatrix,
         sourceRest.translation,
