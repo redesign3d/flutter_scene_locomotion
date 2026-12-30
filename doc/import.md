@@ -864,3 +864,29 @@ distribution checksums come from the official
 [4.2.2](https://download.blender.org/release/Blender4.2/blender-4.2.2.sha256)
 and [5.3.0](https://download.blender.org/release/Blender5.3/blender-5.3.0.sha256)
 release lists.
+
+## Parse a single BVH take from Dart
+
+Import the optional BVH library directly when the caller already owns the
+source text. The importer takes an explicit source identifier, signed axes,
+handedness and the length of one source unit in metres. The source below
+uses the runtime convention of +X right, +Y up, −Z forward and metres.
+
+```dart
+import 'package:flutter_scene_locomotion/bvh.dart';
+
+SourceAsset readStep(String text, {bool legacyRadians = false}) =>
+    BvhImporter.parse(text, options: BvhImportOptions(
+      sourceId: 'step',
+      basis: SourceBasis.runtime,
+      radianChannels: legacyRadians,
+    ));
+```
+
+For centimetre offsets with the same axes, use
+`const SourceBasis(rightAxis: '+X', upAxis: '+Y', forwardAxis: '-Z',
+rightHanded: true, unitScaleMetres: 0.01)`. Keep degree rotations at the
+default. Set the flag only if the original Euler channels were written
+in radians. Rebuild normalized clips after a unit change. A parsed BVH
+supplies animation and a source skeleton. Supply a separate skinned
+character to render it.
