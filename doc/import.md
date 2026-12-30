@@ -890,3 +890,66 @@ default. Set the flag only if the original Euler channels were written
 in radians. Rebuild normalized clips after a unit change. A parsed BVH
 supplies animation and a source skeleton. Supply a separate skinned
 character to render it.
+
+## Paired-take probe and rendering
+
+
+The paired-take probe (`tool/real_pair_probe.dart`) checks the requested files and target skeleton before starting Blender. It checks the source roles after importing the first clip.
+
+- Required source clips default to `walking.fbx`, `running.fbx`,
+  `left turn.fbx`, `stand to cover.fbx`, `cover to stand.fbx`, and
+  `jumping up.fbx`. A missing clip reports the missing file, the required list,
+  and the FBX files available in the source directory. Override the list with
+  `--clips name1,name2,...`.
+- The source and target rigs must map every required humanoid role: `hips`,
+  `leftUpperLeg`, `leftLowerLeg`, `leftFoot`, `rightUpperLeg`,
+  `rightLowerLeg`, `rightFoot`, `leftUpperArm`, `leftLowerArm`, `leftHand`,
+  `rightUpperArm`, `rightLowerArm`, and `rightHand`. Missing roles list the
+  required roles and available joint names. Map custom rigs with
+  `--source-roles <roles.json>` or `--target-roles <roles.json>`, where the JSON
+  object maps each role name to a joint path or unique bone name. Target family
+  defaults to `ue5`. Override it with `--target-family`.
+- Select Blender with `--blender <path>`, a positional `blender` argument, or
+  `BLENDER_BIN`. A positional target scale and `--target-scale` override the
+  default `1.15`.
+
+Each row of the target rig JSON array names a joint with `name`, a
+`parent` name or null for the root, `position` in metres, a local
+`rotation` quaternion in XYZW order and three positive `scale` values.
+For example, a partial target override can be
+`{"hips":"Root/Pelvis","leftHand":"hand_l"}`. Unspecified roles use the
+profile. The calibration pass reuses these overrides. The comparison
+fixture requires the scaled target legs to be at least 20% longer than the
+source legs.
+
+```sh
+dart run tool/real_pair_probe.dart --target-roles roles.json \
+  --clips walking.fbx,running.fbx takes target.json pair.json
+python3 tool/render_real_pair.py pair.json walking.fbx review
+```
+
+The renderer checks the exact clip name, joint roles, timestamps, contact
+anchors and finite joint positions before drawing. It stages rendering
+in a private temporary directory and replaces only the named outputs.
+Keep the input captures and source takes local.
+
+## Isolated stale-action probe
+
+The [probe](../test/import/fbx/stale_curve_probe.py) builds its own rig,
+one valid action and one action targeting a missing bone. Use matching
+Blender 4.2.2 and 5.3.0 binaries. Set `BLENDER_42_BIN` and `BLENDER_53_BIN`
+to their executable paths for the two-version fixture. `BLENDER_BIN` is a
+fallback for the 4.2 path. To isolate one version on a machine configured
+with these variables, run from the repository root and select its executable.
+
+```sh
+"$BLENDER_53_BIN" --background --factory-startup --disable-autoexec \
+  --python-exit-code 1 --python test/import/fbx/stale_curve_probe.py -- \
+  "$PWD/tool/blender/fbx_bridge.py" "$PWD/stale-result.json"
+```
+
+`ValidTake` has a valid channel and matches `StaleRig`. `StaleTake` includes
+`GhostBone`, so enumeration marks it invalid with `missing_target_bones`
+and no matching rig. Selecting it yields `invalid_action` naming the action
+and missing target. Repair the bone path or remove the stale curve in the
+authoring tool before re-exporting.

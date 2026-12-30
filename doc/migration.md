@@ -58,9 +58,49 @@ when discarding incompatible state is intentional. Keep your own rollback copy
 until the replacement succeeds. Register custom nodes and predicates by
 versioned name in `GraphRegistry` before loading a saved graph.
 
-BVH channels use degrees by default. When importing an older radian source
-through the Dart parser, pass `BvhImportOptions(radianChannels: true)` and
-regenerate the affected clips. Clearing a cache alone cannot convert units.
+BVH files carry no axes or units, and standard BVH rotation channels are
+degrees. Pass an explicit `basis` and `sourceId` to the Dart parser. Set
+`radianChannels: true` only for an older source whose channels are already
+radians, and regenerate the affected clips after changing either option.
+Clearing a cache alone cannot convert units.
+
+```dart
+import 'package:flutter_scene_locomotion/bvh.dart';
+
+final walk = BvhImporter.parse(
+  bvhText,
+  options: const BvhImportOptions(
+    sourceId: 'walk-cycle',
+    basis: SourceBasis(
+      rightAxis: '+X',
+      upAxis: '+Y',
+      forwardAxis: '-Z',
+      rightHanded: true,
+      unitScaleMetres: 1.0,
+    ),
+    radianChannels: false,
+  ),
+);
+
+// Older exporter whose rotation channels are radians.
+final legacyWalk = BvhImporter.parse(
+  legacyBvhText,
+  options: const BvhImportOptions(
+    sourceId: 'legacy-walk-cycle',
+    basis: SourceBasis(
+      rightAxis: '+X',
+      upAxis: '+Y',
+      forwardAxis: '-Z',
+      rightHanded: true,
+      unitScaleMetres: 1.0,
+    ),
+    radianChannels: true,
+  ),
+);
+```
+
+Replace the example `basis` with the source file's declared axes and unit scale.
+Omitting it fails with `bvh.missing_basis`.
 
 ## Compare the two controllers
 
