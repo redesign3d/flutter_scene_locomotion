@@ -220,7 +220,7 @@ final class AnimationDebugger {
       'guards': _guards,
       'intervals': _intervals,
       'anchors': _anchors,
-      'pending': {..._misses, ...r.loading.keys}.toList(),
+      'pending': List.filled({..._misses, ...r.loading.keys}.length, 'pending'),
       'events': [for (final e in a.events) e.toJson()],
       'samplesByIndex': sampleIndices,
       'paths': {
@@ -279,7 +279,7 @@ final class AnimationDebugger {
             'assets': _plan.catalog,
             'rig': _plan.rig.fingerprint,
             'seed': seed,
-            'pending': _misses.toList(),
+            'pending': List.filled(_misses.length, 'pending'),
             'steps': [
               for (int i = 0; i < length; i++)
                 _exportFrame(this[i], includeCorrections),
@@ -452,6 +452,17 @@ final class AnimationTrace {
   }
 
   late final GraphData _data;
+  bool _startsMidQualityStride(dynamic quality) {
+    if (quality is! Map) return false;
+    final stride = quality['stride'];
+    if (quality['tier'] == QualityTier.full.name || stride == 1) return false;
+    final fullSample = quality['fullSample'];
+    if (fullSample is bool) return !fullSample;
+    final phase = quality['phase'];
+    if (phase is int) return phase != 0 && quality['cut'] != true;
+    return false;
+  }
+
   int get seed => _data['seed'];
   int get length => _data['steps'].length;
   List<String> get waitingFor => List.unmodifiable(_data['pending']);
@@ -504,6 +515,17 @@ final class AnimationTrace {
       if (length > 0 && this[0]['step'] != actor.stepCount + 1) {
         _bad('trace', 'provide the checkpoint before the first retained step');
       }
+      if (length > 0 &&
+          (throughStep == null || this[0]['step'] <= throughStep) &&
+          _startsMidQualityStride(this[0]['quality'])) {
+        final policy = this[0]['quality'] as Map;
+        return TraceDivergence(
+          this[0]['step'],
+          'quality held state (exact replay unavailable)',
+          'full sample or preserved held state',
+          'starts mid stride at phase ${policy['phase']}',
+        );
+      }
       final debug = AnimationDebugger(actor, capacity: 1, seed: seed);
       for (int i = 0; i < length; i++) {
         final d = this[i], schedule = d['schedule'];
@@ -536,8 +558,8 @@ final class AnimationTrace {
           return TraceDivergence(
             step,
             'pending',
-            d['pending'],
-            _publicValue(debug.waitingFor),
+            (d['pending'] as List?)?.length ?? 0,
+            debug.waitingFor.length,
           );
         }
         final a = d['actual'];

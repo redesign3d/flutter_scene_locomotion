@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
 
+const handContactPhase = .82;
 const speeds = {'walk': 1.5, 'jog': 3.0, 'run': 5.0, 'sprint': 8.0};
 const strides = {
   'walk': 1.77,
@@ -109,7 +110,7 @@ AnimationGraph makeGraph({
               },
               {
                 'id': 'hand',
-                'time': .82,
+                'time': handContactPhase,
                 'normalized': true,
                 'bone': 'RightLowerArm',
               },
@@ -209,7 +210,7 @@ List<MotionClip> workshopTakes(SkeletonDefinition rig) {
     }
 
     double reach(double t) => role == 'reach'
-        ? min(1.0, t / .82)
+        ? min(1.0, t / handContactPhase)
         : role == 'release'
         ? 1 - t
         : 1;

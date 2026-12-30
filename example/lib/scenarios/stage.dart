@@ -90,12 +90,19 @@ class Stage {
     prop.add(
       fs.Node(mesh: fs.Mesh(fs.CuboidGeometry(Vector3(.17, .17, .12)), lamp)),
     );
+    // The presentation follows the accepted activation count, including
+    // scrubbing. No second switch or collision event is emitted by the door.
+    door = fs.Node(name: 'Door hinge')..position = Vector3(.21,-.35,-.2);
+    door.add(box(const V3(1.05,2.1,.075),const V3(.19,.32,.38))
+        ..position = Vector3(.525,0,0));
+    prop..add(door)..add(box(const V3(.095,2.12,.13),const V3(.24,.27,.3))
+        ..position=Vector3(.19,-.35,-.2));
     scene.add(prop);
   }
   final fs.Scene scene;
   final ReferenceWorld world;
   final surfaces = <Solid, fs.Node>{};
-  late final fs.Node prop;
+  late final fs.Node prop, door;
   late final fs.PhysicallyBasedMaterial lamp;
   static fs.Node box(V3 size, V3 color) => fs.Node(
     mesh: fs.Mesh(
@@ -131,6 +138,8 @@ class Stage {
     }
     place(prop, socket);
     prop.visible = showSwitch;
+    final angle = activations.isOdd ? 1.32 : 0.0;
+    door.rotation = door.rotation..setValues(0, sin(angle/2), 0, cos(angle/2));
     lamp.baseColorFactor = activations.isEven
         ? Vector4(1, .32, .045, 1)
         : Vector4(.18, 1, .62, 1);
