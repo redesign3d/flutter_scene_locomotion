@@ -162,6 +162,19 @@ class Playground {
     _reachDuration = 0;
   }
 
+  void cancelReach() => _clearInteraction();
+
+  double get _handPhase {
+    final montage = instance.graph.graph.actions.singleWhere((a) => a.id == 'interact');
+    final events = montage.sections['reach']['events'] as List;
+    final hand = events.singleWhere((e) => e['id'] == 'hand');
+    final time = hand['time'];
+    if (hand['normalized'] != true || time is! num || !(time > 0 && time <= 1)) {
+      throw StateError('Expected one normalized hand marker in interact/reach');
+    }
+    return time.toDouble();
+  }
+
   void door(Placement target) {
     if (!free) return;
     _clearInteraction();
@@ -178,7 +191,7 @@ class Playground {
       WarpWindow(
         'door',
         0,
-        _reachDuration * .82,
+        _reachDuration * _handPhase,
         section: 'reach',
         maxTranslation: 1.2,
         socket: const Placement(V3(-.27, 1.38, -.29)),
