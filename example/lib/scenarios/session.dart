@@ -145,7 +145,7 @@ class Session {
     orbit
       ..yaw = lab ? pi + .52 : arena.actor.rotation.heading
       ..tilt = .22
-      ..radius = 4.3;
+      ..radius = Orbit.defaultRadius;
     devices.yaw = orbit.yaw;
     orbit.follow(arena.actor.position, 0, cut: true);
   }
@@ -330,6 +330,7 @@ class Session {
     place(show.model, shown);
     show.model.visible =
         frame != null || player.quality?.tier != QualityTier.offscreen;
+    stage.keepActorInView(orbit.camera.position, shown.position);
     if (frame != null) {
       frame.copyPose(inspectionPose, source: source);
       player.binding!.commitPose(inspectionPose);

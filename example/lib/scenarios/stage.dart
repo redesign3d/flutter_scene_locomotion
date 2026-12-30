@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:flutter_scene/scene.dart' as fs;
 import 'package:flutter_scene_locomotion/flutter_scene_locomotion.dart';
-import 'package:vector_math/vector_math.dart' show Vector3, Vector4;
+import 'package:vector_math/vector_math.dart' show Ray, Vector3, Vector4;
 
 extension ScenePoint on V3 {
   Vector3 get vector => Vector3(x, y, z);
@@ -55,10 +55,10 @@ class Stage {
         // Recess the underside of an obstacle that sits directly on the floor.
         // Its walkable plane and collision dimensions stay coincident.
         final sink = solid.low.y == 0 ? .02 : 0.0;
-        group.add(
-          box(size + V3.up * sink, color)
-            ..position = (center - V3.up * (sink / 2)).vector,
-        );
+        final mesh = box(size + V3.up * sink, color)
+          ..position = (center - V3.up * (sink / 2)).vector;
+        group.add(mesh);
+        if (solid.id == 'roof' || solid.id == 'wall') _cutaways.add(mesh);
       }
     }
     // One-metre reference lines sit above the contact surface by one mm.
@@ -95,6 +95,7 @@ class Stage {
   final fs.Scene scene;
   final ReferenceWorld world;
   final surfaces = <Solid, fs.Node>{};
+  final _cutaways = <fs.Node>{};
   late final fs.Node prop;
   late final fs.PhysicallyBasedMaterial lamp;
   static fs.Node box(V3 size, V3 color) => fs.Node(
@@ -113,6 +114,28 @@ class Stage {
   );
   static void animate(ReferenceWorld world, double t) {
     world.solids.singleWhere((s) => s.id == 'platform').transform = support(t);
+  }
+
+  /// Cut away only foreground obstacles. The course and its collisions stay
+  /// intact. Include hidden meshes so a blocker stays hidden until clear.
+  void keepActorInView(Vector3 eye, V3 actor) {
+    final blocked = <fs.Node>{};
+    for (final height in const [.1, 1.2, 2.35]) {
+      final direction = (actor + V3.up * height).vector - eye;
+      if (direction.length2 < 1e-8) continue;
+      final hits = scene.raycastAll(
+        Ray.originDirection(eye, direction),
+        maxDistance: direction.length,
+        where: _cutaways.contains,
+        includeInvisible: true,
+      );
+      for (final hit in hits) {
+        blocked.add(hit.node);
+      }
+    }
+    for (final mesh in _cutaways) {
+      mesh.visible = !blocked.contains(mesh);
+    }
   }
 
   void sync(
@@ -139,10 +162,11 @@ class Stage {
 
 class Orbit {
   final camera = fs.PerspectiveCamera(fovRadiansY: .78);
-  double yaw = 0, tilt = .22, radius = 4.3;
+  static const defaultRadius = 5.2;
+  double yaw = 0, tilt = .22, radius = defaultRadius;
   V3 center = V3.up;
   void follow(V3 actor, double dt, {bool cut = false}) {
-    final target = actor + V3.up * .92;
+    final target = actor + V3.up * 1.2;
     center = cut ? target : center.mix(target, 1 - exp(-11 * dt));
     final offset = V3(0, sin(tilt), cos(tilt)).turn(yaw) * radius;
     camera.position.setFrom((center + offset).vector);

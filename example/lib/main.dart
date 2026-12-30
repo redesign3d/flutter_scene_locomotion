@@ -67,7 +67,18 @@ class _Host extends State<WorkshopHost> {
     future: pending,
     builder: (context, snapshot) {
       if (snapshot.connectionState != ConnectionState.done) {
-        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+        return const Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 16),
+                Text('Preparing the character and motion database…'),
+              ],
+            ),
+          ),
+        );
       }
       if (snapshot.hasError) {
         return Scaffold(

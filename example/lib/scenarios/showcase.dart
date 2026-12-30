@@ -250,6 +250,10 @@ class Showcase {
               : 'assets/models/knight.glb',
         ),
       );
+      // KayKit ships the alternative weapons and shields together.
+      // Keep the slot joints for binding, but start the workshop unarmed.
+      root.getChildByName('handslot.l')?.removeAll();
+      root.getChildByName('handslot.r')?.removeAll();
       final rig = actorRig(root, paths);
       final clips = workshopImportedTakes(root, rig);
       fs.Node model = root;

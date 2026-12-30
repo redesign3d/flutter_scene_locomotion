@@ -24,6 +24,10 @@ mode="${1:-}"
 if [[ "$mode" = "--demo" || "$mode" = "--demo-local" ]]; then
   sed "s|path: \.\.$|path: $root|" "$root/example/pubspec.yaml" > pubspec.yaml
   flags=()
+  # Compile the browser workshop ahead of time for a quicker first scene.
+  if [[ "$mode" = "--demo" && "${2:-}" = "--release" ]]; then
+    flags+=(--release)
+  fi
   if [[ "$mode" = "--demo-local" ]]; then
     bundle="${2:-$root/build/private-motion/bundle}"
     [[ -f "$bundle/library.json" ]] || { echo "Provide an imported Mixamo bundle with library.json" >&2; exit 64; }
